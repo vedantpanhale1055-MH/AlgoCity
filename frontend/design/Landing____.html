@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlgoCity — Build a city from your code</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72cd2cfe3089588d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'window-lit': '#FFD66B',
+        'light-background': '#F6F7FB',
+        'light-on-background': '#151826',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#151826',
+        'light-surface-container': '#EEF0F7',
+        'light-surface-container-high': '#E4E7F1',
+        'light-on-surface-variant': '#667089',
+        'light-muted': '#667089',
+        'light-accent': '#5B6CFF',
+        'light-primary': '#4353E8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EBFF',
+        'light-on-primary-container': '#16207A',
+        'light-outline': '#D0D5E2',
+        'light-outline-variant': '#E2E6F0',
+        'light-grey-line': '#9AA3B8',
+        'light-green-line': '#2EB872',
+        'light-gold-line': '#E8A317',
+        'light-fog': '#D9DEEA',
+        'light-success': '#1F8A52',
+        'light-on-success': '#0B0B0B',
+        'light-warning': '#B87D0B',
+        'light-on-warning': '#222222',
+        'light-error': '#D14343',
+        'light-on-error': '#FFFFFF',
+        'dark-background': '#0E1220',
+        'dark-on-background': '#E8EAF3',
+        'dark-surface': '#171C2E',
+        'dark-on-surface': '#E8EAF3',
+        'dark-surface-container': '#1E243B',
+        'dark-surface-container-high': '#252C47',
+        'dark-on-surface-variant': '#8E97B3',
+        'dark-muted': '#8E97B3',
+        'dark-accent': '#7B88FF',
+        'dark-primary': '#7B88FF',
+        'dark-on-primary': '#0E1220',
+        'dark-primary-container': '#262F66',
+        'dark-on-primary-container': '#DCE0FF',
+        'dark-outline': '#2C3450',
+        'dark-outline-variant': '#232A40',
+        'dark-grey-line': '#5A647E',
+        'dark-green-line': '#3DD68C',
+        'dark-gold-line': '#FFC947',
+        'dark-fog': '#232A40',
+        'dark-success': '#3DD68C',
+        'dark-on-success': '#0E1220',
+        'dark-warning': '#FFC947',
+        'dark-on-warning': '#0E1220',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#0E1220',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-slide': '250ms',
+        'building-spawn': '400ms',
+        'line-draw': '600ms',
+        'pulse-travel': '1200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-slide': '0ms',
+        'building-spawn': '0ms',
+        'line-draw': '0ms',
+        'pulse-travel': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'building-spawn': 'ease-out',
+        'line-draw': 'ease-out',
+        'pulse-travel': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes pulseTravel { 0% { stroke-dashoffset: 48; } 100% { stroke-dashoffset: 0; } }
+    @keyframes floatRise { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    .line-pulse { stroke-dasharray: 6 6; animation: pulseTravel 1.2s linear infinite; }
+    .building-rise { transform-box: fill-box; transform-origin: center; animation: floatRise 3.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .line-pulse, .building-rise { animation: none; } }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Landing Top Nav -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-6xl mx-auto px-lg xl:px-xl h-3xl flex items-center justify-between gap-lg">
+        <a href="#top" class="flex items-center gap-sm">
+          <span class="inline-flex items-center justify-center w-2xl h-2xl rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_city</span>
+          </span>
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">AlgoCity</span>
+        </a>
+
+        <nav aria-label="Landing" class="hidden md:flex items-center gap-xl">
+          <a href="#how-it-works" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">How it works</a>
+          <a href="#skyline" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">The skyline</a>
+          <a href="#live-city" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Live city</a>
+        </nav>
+
+        <div class="flex items-center gap-sm">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span data-design-text-token="label-lg">See a live city</span>
+          </button>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-xs px-lg py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">
+            <span data-design-text-token="label-lg">Sign in with GitHub</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="max-w-6xl mx-auto px-lg xl:px-xl py-3xl grid grid-cols-1 lg:grid-cols-2 gap-2xl items-center">
+        <div class="flex flex-col gap-lg">
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-background dark:text-dark-on-background text-balance" data-design-text-token="display-lg">
+            Build a city from your code.
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Every algorithm you solve constructs a building in its district. Optimize your complexity to upgrade huts into skyscrapers, unlock golden landmarks, and watch your skyline grow.
+          </p>
+          <div class="flex flex-wrap items-center gap-md pt-xs">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">code</span>
+              <span data-design-text-token="label-lg">Sign in with GitHub</span>
+            </button>
+            <a href="#live-city" class="inline-flex items-center gap-xs px-lg py-md rounded bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span data-design-text-token="label-lg">See a live city</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+          <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+            Supports Python &amp; JavaScript · No streaks lost when you rest
+          </p>
+        </div>
+
+        <!-- Hero Visual: Looping Miniature City -->
+        <div class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-xl shadow-sm">
+          <svg viewBox="0 0 480 340" class="w-full h-auto" role="img" aria-label="Miniature animated AlgoCity skyline">
+            <polygon points="40,220 240,120 440,220 240,320" class="fill-light-background dark:fill-dark-background stroke-light-outline dark:stroke-dark-outline" stroke-width="1.5"></polygon>
+            <!-- Pulsing Gold & Green Lines -->
+            <path d="M 160,220 L 240,190 L 320,225" class="stroke-light-gold-line dark:stroke-dark-gold-line line-pulse" stroke-width="3" fill="none"></path>
+            <path d="M 240,190 L 250,255" class="stroke-light-green-line dark:stroke-dark-green-line line-pulse" stroke-width="2.5" fill="none"></path>
+            <!-- Building Left: House -->
+            <g>
+              <polygon points="140,220 160,230 160,180 140,170" class="fill-light-surface-container-high dark:fill-dark-surface-container-high stroke-light-outline dark:stroke-dark-outline" stroke-width="1"></polygon>
+              <polygon points="160,230 180,220 180,170 160,180" class="fill-light-surface-container dark:fill-dark-surface-container stroke-light-outline dark:stroke-dark-outline" stroke-width="1"></polygon>
+              <polygon points="138,170 160,154 182,170 160,180" class="fill-light-warning dark:fill-dark-warning opacity-85"></polygon>
+            </g>
+            <!-- Building Center: Landmark Spire -->
+            <g class="building-rise">
+              <polygon points="216,192 240,204 240,94 216,82" class="fill-light-primary dark:fill-dark-primary"></polygon>
+              <polygon points="240,204 264,192 264,82 240,94" class="fill-light-accent dark:fill-dark-accent opacity-85"></polygon>
+              <polygon points="216,82 240,70 264,82 240,94" class="fill-light-gold-line dark:fill-dark-gold-line"></polygon>
+              <polygon points="233,76 240,48 247,76" class="fill-light-gold-line dark:fill-dark-gold-line"></polygon>
+              <rect x="224" y="110" width="6" height="8" rx="1" class="fill-window-lit"></rect>
+              <rect x="224" y="130" width="6" height="8" rx="1" class="fill-window-lit"></rect>
+              <rect x="248" y="110" width="6" height="8" rx="1" class="fill-window-lit"></rect>
+            </g>
+            <!-- Building Right: Tower -->
+            <g>
+              <polygon points="300,225 320,235 320,145 300,135" class="fill-light-green-line dark:fill-dark-green-line"></polygon>
+              <polygon points="320,235 340,225 340,135 320,145" class="fill-light-success dark:fill-dark-success opacity-85"></polygon>
+              <polygon points="300,135 320,125 340,135 320,145" class="fill-light-surface dark:fill-dark-surface stroke-light-green-line dark:stroke-dark-green-line" stroke-width="1"></polygon>
+              <rect x="307" y="154" width="5" height="7" rx="1" class="fill-window-lit"></rect>
+              <rect x="307" y="172" width="5" height="7" rx="1" class="fill-window-lit"></rect>
+            </g>
+            <!-- Ghost Plot -->
+            <polygon points="232,255 250,246 268,255 250,264" class="fill-light-fog dark:fill-dark-fog opacity-70 stroke-light-grey-line dark:stroke-dark-grey-line" stroke-width="1.5" stroke-dasharray="4 3"></polygon>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Section: How it works (3 steps: Solve -> Build -> Share) -->
+      <section id="how-it-works" class="bg-light-surface dark:bg-dark-surface border-y border-light-outline-variant dark:border-dark-outline-variant py-3xl">
+        <div class="max-w-6xl mx-auto px-lg xl:px-xl flex flex-col gap-xl">
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">How it works</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-lg">Turn practice into a living map of what you know.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+            <article class="h-full rounded-md bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant p-xl flex flex-col gap-md">
+              <span class="inline-flex items-center justify-center w-2xl h-2xl rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">terminal</span>
+              </span>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">1. Solve</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                Write Python or JavaScript in a clean workspace with instant test cases and complexity benchmarks.
+              </p>
+            </article>
+
+            <article class="h-full rounded-md bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant p-xl flex flex-col gap-md">
+              <span class="inline-flex items-center justify-center w-2xl h-2xl rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">domain_add</span>
+              </span>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">2. Build</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                Each accepted solution spawns a building in its district. Faster solutions upgrade huts into landmarks connected by gold lines.
+              </p>
+            </article>
+
+            <article class="h-full rounded-md bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant p-xl flex flex-col gap-md">
+              <span class="inline-flex items-center justify-center w-2xl h-2xl rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+              </span>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">3. Share</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                Publish your interactive city URL to showcase your optimization stories and problem-solving depth.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Not a checklist. A skyline. -->
+      <section id="skyline" class="max-w-6xl mx-auto px-lg xl:px-xl py-3xl flex flex-col gap-xl">
+        <div class="flex flex-col gap-xs max-w-2xl">
+          <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Not a checklist. A skyline.</h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-lg">
+            Flat counters forget how you grew. AlgoCity highlights your breakthroughs and connects related ideas.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch">
+          <!-- Before: Flat Checklist -->
+          <div class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-xl flex flex-col gap-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Before · Static list</span>
+            <div class="p-lg rounded bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">312 / 1500 solved</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">20.8%</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+              Every problem looks identical, optimizations are invisible, and missed days reset your motivation.
+            </p>
+          </div>
+
+          <!-- After: AlgoCity Skyline -->
+          <div class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-primary dark:border-dark-primary p-xl flex flex-col gap-md">
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider" data-design-text-token="label-sm">After · Living city</span>
+            <div class="p-lg rounded bg-light-primary-container dark:bg-dark-primary-container flex flex-wrap items-center justify-between gap-sm">
+              <span class="font-title text-title-md text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="title-md">4 Districts · 3 Landmarks · 19 Upgrades</span>
+              <span class="font-mono text-mono-sm text-light-on-primary-container dark:text-dark-on-primary-container tabular-nums" data-design-text-token="mono-sm">O(n²) → O(n)</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+              Built districts stay forever. Unsolved topics wait gently under fog until you are ready to explore them.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sample Public City Embed -->
+      <section id="live-city" class="max-w-6xl mx-auto px-lg xl:px-xl pb-3xl">
+        <div class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-xl flex flex-col md:flex-row items-center justify-between gap-xl">
+          <div class="flex flex-col gap-sm max-w-lg">
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Featured public city</span>
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">@maya_codes · 48 Buildings, 6 Landmarks</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+              Explore a complete Graph District with 12 gold optimization lines and public Python walkthroughs.
+            </p>
+          </div>
+          <a href="../public-city/PublicCity.html" class="inline-flex items-center gap-sm px-xl py-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 shrink-0">
+            <span data-design-text-token="label-lg">See a live city</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant py-xl">
+      <div class="max-w-6xl mx-auto px-lg xl:px-xl flex flex-wrap items-center justify-between gap-md">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">AlgoCity · Reward, not report.</span>
+        <div class="flex items-center gap-lg">
+          <a href="#github" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">GitHub</a>
+          <a href="#about" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">About</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

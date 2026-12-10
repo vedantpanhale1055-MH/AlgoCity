@@ -1,0 +1,8 @@
+{
+  "name": "AlgoCity",
+  "description": "Build an interactive isometric city from your algorithm solutions. Optimize complexity to upgrade huts into landmarks and connect districts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

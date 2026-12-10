@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Schedule II — Problem Workspace — AlgoCity</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72cd2cfe3089588d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'window-lit': '#FFD66B',
+        'light-background': '#F6F7FB',
+        'light-on-background': '#151826',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#151826',
+        'light-surface-container': '#EEF0F7',
+        'light-surface-container-high': '#E4E7F1',
+        'light-on-surface-variant': '#667089',
+        'light-muted': '#667089',
+        'light-accent': '#5B6CFF',
+        'light-primary': '#4353E8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EBFF',
+        'light-on-primary-container': '#16207A',
+        'light-outline': '#D0D5E2',
+        'light-outline-variant': '#E2E6F0',
+        'light-grey-line': '#9AA3B8',
+        'light-green-line': '#2EB872',
+        'light-gold-line': '#E8A317',
+        'light-fog': '#D9DEEA',
+        'light-success': '#1F8A52',
+        'light-on-success': '#0B0B0B',
+        'light-warning': '#B87D0B',
+        'light-on-warning': '#222222',
+        'light-error': '#D14343',
+        'light-on-error': '#FFFFFF',
+        'dark-background': '#0E1220',
+        'dark-on-background': '#E8EAF3',
+        'dark-surface': '#171C2E',
+        'dark-on-surface': '#E8EAF3',
+        'dark-surface-container': '#1E243B',
+        'dark-surface-container-high': '#252C47',
+        'dark-on-surface-variant': '#8E97B3',
+        'dark-muted': '#8E97B3',
+        'dark-accent': '#7B88FF',
+        'dark-primary': '#7B88FF',
+        'dark-on-primary': '#0E1220',
+        'dark-primary-container': '#262F66',
+        'dark-on-primary-container': '#DCE0FF',
+        'dark-outline': '#2C3450',
+        'dark-outline-variant': '#232A40',
+        'dark-grey-line': '#5A647E',
+        'dark-green-line': '#3DD68C',
+        'dark-gold-line': '#FFC947',
+        'dark-fog': '#232A40',
+        'dark-success': '#3DD68C',
+        'dark-on-success': '#0E1220',
+        'dark-warning': '#FFC947',
+        'dark-on-warning': '#0E1220',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#0E1220',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-slide': '250ms',
+        'building-spawn': '400ms',
+        'line-draw': '600ms',
+        'pulse-travel': '1200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-slide': '0ms',
+        'building-spawn': '0ms',
+        'line-draw': '0ms',
+        'pulse-travel': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'building-spawn': 'ease-out',
+        'line-draw': 'ease-out',
+        'pulse-travel': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Workspace Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1600px] mx-auto px-lg h-3xl flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="../problem-list/ProblemList.html" class="inline-flex items-center gap-xs px-sm py-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Problems</span>
+          </a>
+          <span class="text-light-outline dark:text-dark-outline">/</span>
+          <h1 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Course Schedule II</h1>
+          <span class="hidden sm:inline-flex items-center gap-xs px-sm py-xs rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">domain_add</span>
+            You&#39;ll build a Topological Tower
+          </span>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <select aria-label="Select language" class="rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-label text-label-sm text-light-on-surface dark:text-dark-on-surface py-xs pl-md pr-xl">
+            <option>Python 3</option>
+            <option>JavaScript</option>
+          </select>
+          <button type="button" class="px-md py-xs rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            Run
+          </button>
+          <button id="submit-btn" type="button" class="px-lg py-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">
+            Submit
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3-Zone Desktop Workspace -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-[440px_1fr] min-h-[760px]">
+
+      <!-- Left Zone: Statement, Examples, Constraints, Hints -->
+      <section aria-label="Problem statement" class="bg-light-surface dark:bg-dark-surface border-r border-light-outline-variant dark:border-dark-outline-variant p-xl flex flex-col gap-lg overflow-y-auto">
+        <div class="flex items-center gap-sm">
+          <span class="px-sm py-xs rounded bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Medium</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Graph District · Topological Sort</span>
+        </div>
+
+        <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface max-w-prose" data-design-text-token="body-md">
+          There are a total of <code class="font-mono text-mono-sm">numCourses</code> courses you have to take, labeled from <code class="font-mono text-mono-sm">0</code> to <code class="font-mono text-mono-sm">numCourses - 1</code>. Given an array <code class="font-mono text-mono-sm">prerequisites</code> where <code class="font-mono text-mono-sm">[a, b]</code> means you must take <code class="font-mono text-mono-sm">b</code> before <code class="font-mono text-mono-sm">a</code>, return any valid ordering of courses.
+        </p>
+
+        <!-- Example Card -->
+        <div class="p-md rounded bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Example 1</span>
+          <pre class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">Input: numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]
+Output: [0, 2, 1, 3]</pre>
+        </div>
+
+        <!-- Constraints -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Constraints</span>
+          <ul class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant flex flex-col gap-xs">
+            <li>1 &lt;= numCourses &lt;= 2000</li>
+            <li>0 &lt;= prerequisites.length &lt;= numCourses * (numCourses - 1)</li>
+          </ul>
+        </div>
+
+        <!-- Collapsible Hint (with warning) -->
+        <details class="rounded-md bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant p-md">
+          <summary class="cursor-pointer font-label text-label-lg text-light-on-surface dark:text-dark-on-surface flex items-center justify-between">
+            <span>Hint (disables no-hints badge)</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+          </summary>
+          <p class="mt-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Track in-degrees for each node and start a BFS queue with all courses that have in-degree 0.
+          </p>
+        </details>
+      </section>
+
+      <!-- Right Zone: Code Editor (top) + Results Panel (bottom) -->
+      <div class="flex flex-col">
+
+        <!-- Editor Area -->
+        <section aria-label="Code editor" class="flex-1 bg-dark-background text-dark-on-background p-xl font-mono text-mono-md leading-relaxed border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center justify-between pb-md mb-md border-b border-dark-outline-variant">
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">solution.py</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">Auto-saved</span>
+          </div>
+          <pre class="overflow-x-auto text-dark-on-surface">from collections import deque
+
+def findOrder(numCourses: int, prerequisites: list[list[int]]) -&gt; list[int]:
+    adj = [[] for _ in range(numCourses)]
+    indeg = [0] * numCourses
+    for a, b in prerequisites:
+        adj[b].append(a)
+        indeg[a] += 1
+
+    q = deque(i for i in range(numCourses) if indeg[i] == 0)
+    order = []
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in adj[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0:
+                q.append(v)
+    return order if len(order) == numCourses else []</pre>
+        </section>
+
+        <!-- Results Panel: Accepted + Building Constructed! -->
+        <section aria-label="Test results" class="bg-light-surface dark:bg-dark-surface p-xl flex flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-success dark:bg-dark-success text-light-on-success dark:text-dark-on-success font-label text-label-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                Accepted · Building constructed!
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">45 / 45 cases passed</span>
+            </div>
+            <a href="../my-city/MyCity.html" class="inline-flex items-center gap-xs px-md py-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+              <span>View in city</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_city</span>
+            </a>
+          </div>
+
+          <!-- Metrics & Tier Meter -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+            <div class="p-md rounded bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Runtime</span>
+              <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">19 ms · Beats 94%</span>
+            </div>
+            <div class="p-md rounded bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Memory</span>
+              <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">16.1 MB</span>
+            </div>
+            <div class="p-md rounded bg-light-background dark:bg-dark-background border border-light-green-line dark:border-dark-green-line flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tier achieved</span>
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Tower (O(V + E))</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

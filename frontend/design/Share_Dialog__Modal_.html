@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share Your City — AlgoCity</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72cd2cfe3089588d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'window-lit': '#FFD66B',
+        'light-background': '#F6F7FB',
+        'light-on-background': '#151826',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#151826',
+        'light-surface-container': '#EEF0F7',
+        'light-surface-container-high': '#E4E7F1',
+        'light-on-surface-variant': '#667089',
+        'light-muted': '#667089',
+        'light-accent': '#5B6CFF',
+        'light-primary': '#4353E8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EBFF',
+        'light-on-primary-container': '#16207A',
+        'light-outline': '#D0D5E2',
+        'light-outline-variant': '#E2E6F0',
+        'light-grey-line': '#9AA3B8',
+        'light-green-line': '#2EB872',
+        'light-gold-line': '#E8A317',
+        'light-fog': '#D9DEEA',
+        'light-success': '#1F8A52',
+        'light-on-success': '#0B0B0B',
+        'light-warning': '#B87D0B',
+        'light-on-warning': '#222222',
+        'light-error': '#D14343',
+        'light-on-error': '#FFFFFF',
+        'dark-background': '#0E1220',
+        'dark-on-background': '#E8EAF3',
+        'dark-surface': '#171C2E',
+        'dark-on-surface': '#E8EAF3',
+        'dark-surface-container': '#1E243B',
+        'dark-surface-container-high': '#252C47',
+        'dark-on-surface-variant': '#8E97B3',
+        'dark-muted': '#8E97B3',
+        'dark-accent': '#7B88FF',
+        'dark-primary': '#7B88FF',
+        'dark-on-primary': '#0E1220',
+        'dark-primary-container': '#262F66',
+        'dark-on-primary-container': '#DCE0FF',
+        'dark-outline': '#2C3450',
+        'dark-outline-variant': '#232A40',
+        'dark-grey-line': '#5A647E',
+        'dark-green-line': '#3DD68C',
+        'dark-gold-line': '#FFC947',
+        'dark-fog': '#232A40',
+        'dark-success': '#3DD68C',
+        'dark-on-success': '#0E1220',
+        'dark-warning': '#FFC947',
+        'dark-on-warning': '#0E1220',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#0E1220',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-slide': '250ms',
+        'building-spawn': '400ms',
+        'line-draw': '600ms',
+        'pulse-travel': '1200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-slide': '0ms',
+        'building-spawn': '0ms',
+        'line-draw': '0ms',
+        'pulse-travel': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'building-spawn': 'ease-out',
+        'line-draw': 'ease-out',
+        'pulse-travel': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <!-- Modal Backdrop over City -->
+  <div class="min-h-screen flex items-center justify-center p-lg bg-dark-background/70">
+
+    <section role="dialog" aria-modal="true" aria-labelledby="share-title" class="w-full max-w-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-2xl shadow-xl flex flex-col gap-lg">
+
+      <div class="flex items-center justify-between">
+        <h1 id="share-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Share your city</h1>
+        <button type="button" aria-label="Close share dialog" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- OG Card (1200x630) Preview -->
+      <div class="rounded-md bg-dark-background text-dark-on-background border border-dark-outline p-lg flex items-center justify-between gap-lg">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-dark-accent">algocity.dev/u/vedant</span>
+          <span class="font-title text-title-md text-dark-on-surface">@vedant&#39;s AlgoCity</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">24 Buildings · 2 Landmarks · 12d Streak</span>
+        </div>
+        <span class="material-symbols-outlined text-[40px] text-dark-gold-line" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_city</span>
+      </div>
+
+      <!-- Copy Link Row -->
+      <div class="flex items-center gap-sm">
+        <input type="text" readonly value="https://algocity.dev/u/vedant" aria-label="Public city link" class="flex-1 rounded bg-light-background dark:bg-dark-background border border-light-outline dark:border-dark-outline font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface px-md py-sm">
+        <button type="button" class="px-lg py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg shrink-0">
+          Copy link
+        </button>
+      </div>
+
+      <!-- Include Code Toggle -->
+      <label class="flex items-center justify-between gap-md p-md rounded bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+        <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Include public code snippets</span>
+        <input type="checkbox" checked class="h-lg w-lg rounded border-light-outline text-light-primary focus:ring-light-accent">
+      </label>
+
+      <!-- Social & Image Actions -->
+      <div class="grid grid-cols-3 gap-sm pt-xs">
+        <button type="button" class="px-md py-sm rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          Share to LinkedIn
+        </button>
+        <button type="button" class="px-md py-sm rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          Share to X
+        </button>
+        <button type="button" class="px-md py-sm rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          City image
+        </button>
+      </div>
+
+    </section>
+  </div>
+
+
+</body></html>

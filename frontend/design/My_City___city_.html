@@ -1,0 +1,1009 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My City — AlgoCity</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72cd2cfe3089588d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'window-lit': '#FFD66B',
+        'light-background': '#F6F7FB',
+        'light-on-background': '#151826',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#151826',
+        'light-surface-container': '#EEF0F7',
+        'light-surface-container-high': '#E4E7F1',
+        'light-on-surface-variant': '#667089',
+        'light-muted': '#667089',
+        'light-accent': '#5B6CFF',
+        'light-primary': '#4353E8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EBFF',
+        'light-on-primary-container': '#16207A',
+        'light-outline': '#D0D5E2',
+        'light-outline-variant': '#E2E6F0',
+        'light-grey-line': '#9AA3B8',
+        'light-green-line': '#2EB872',
+        'light-gold-line': '#E8A317',
+        'light-fog': '#D9DEEA',
+        'light-success': '#1F8A52',
+        'light-on-success': '#0B0B0B',
+        'light-warning': '#B87D0B',
+        'light-on-warning': '#222222',
+        'light-error': '#D14343',
+        'light-on-error': '#FFFFFF',
+        'dark-background': '#0E1220',
+        'dark-on-background': '#E8EAF3',
+        'dark-surface': '#171C2E',
+        'dark-on-surface': '#E8EAF3',
+        'dark-surface-container': '#1E243B',
+        'dark-surface-container-high': '#252C47',
+        'dark-on-surface-variant': '#8E97B3',
+        'dark-muted': '#8E97B3',
+        'dark-accent': '#7B88FF',
+        'dark-primary': '#7B88FF',
+        'dark-on-primary': '#0E1220',
+        'dark-primary-container': '#262F66',
+        'dark-on-primary-container': '#DCE0FF',
+        'dark-outline': '#2C3450',
+        'dark-outline-variant': '#232A40',
+        'dark-grey-line': '#5A647E',
+        'dark-green-line': '#3DD68C',
+        'dark-gold-line': '#FFC947',
+        'dark-fog': '#232A40',
+        'dark-success': '#3DD68C',
+        'dark-on-success': '#0E1220',
+        'dark-warning': '#FFC947',
+        'dark-on-warning': '#0E1220',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#0E1220',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-slide': '250ms',
+        'building-spawn': '400ms',
+        'line-draw': '600ms',
+        'pulse-travel': '1200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-slide': '0ms',
+        'building-spawn': '0ms',
+        'line-draw': '0ms',
+        'pulse-travel': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'building-spawn': 'ease-out',
+        'line-draw': 'ease-out',
+        'pulse-travel': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @keyframes pulseTravel {
+      0% { stroke-dashoffset: 48; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes landmarkShimmer {
+      0%, 100% { opacity: 0.75; transform: translateY(0px); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    .line-pulse {
+      stroke-dasharray: 6 6;
+      animation: pulseTravel 1.2s linear infinite;
+    }
+
+    .landmark-crown {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: landmarkShimmer 2.4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .line-pulse, .landmark-crown {
+        animation: none;
+      }
+    }
+
+    .city-grid-bg {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(154, 163, 184, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(154, 163, 184, 0.12) 1px, transparent 1px);
+    }
+
+    html.dark .city-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(90, 100, 126, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(90, 100, 126, 0.16) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Global Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1600px] mx-auto px-lg xl:px-xl h-3xl flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-2xl">
+          <!-- Brand Logo -->
+          <a href="../my-city/MyCity.html" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent rounded">
+            <span class="inline-flex items-center justify-center w-2xl h-2xl rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_city</span>
+            </span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight" data-design-text-token="title-md">AlgoCity</span>
+          </a>
+
+          <!-- Primary Nav Links -->
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-xs">
+            <a href="../problem-list/ProblemList.html" class="px-md py-sm rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Problems</span>
+            </a>
+            <a href="../my-city/MyCity.html" aria-current="page" class="px-md py-sm rounded font-label text-label-lg bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+              <span data-design-text-token="label-lg">My City</span>
+            </a>
+            <a href="../daily-challenge/DailyChallenge.html" class="px-md py-sm rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Daily</span>
+            </a>
+            <a href="../leaderboard/Leaderboard.html" class="px-md py-sm rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Leaderboard</span>
+            </a>
+            <a href="../settings/Settings.html" class="px-md py-sm rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Profile</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Global Right Controls -->
+        <div class="flex items-center gap-sm">
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle day and night theme" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent transition-colors duration-state-change ease-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+            <span id="theme-label" class="font-label text-label-sm hidden sm:inline" data-design-text-token="label-sm">Night view</span>
+          </button>
+
+          <a href="../settings/Settings.html" class="inline-flex items-center gap-sm pl-xs pr-md py-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="inline-flex items-center justify-center w-xl h-xl rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">VP</span>
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hidden sm:inline" data-design-text-token="label-sm">@vedant</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- City Header Bar (P5) -->
+    <section aria-label="City summary" class="bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1600px] mx-auto px-lg xl:px-xl py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-wrap items-center gap-md">
+          <div class="flex items-center gap-sm">
+            <h1 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Your City</h1>
+            <span class="hidden sm:inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="w-sm h-sm rounded-full bg-light-green-line dark:bg-dark-green-line"></span>
+              Active today
+            </span>
+          </div>
+
+          <!-- Header Stat Chips -->
+          <div class="flex flex-wrap items-center gap-sm">
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">apartment</span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">24</span>
+              <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Buildings</span>
+            </button>
+
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px] text-light-green-line dark:text-dark-green-line" aria-hidden="true">trending_up</span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">9</span>
+              <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Upgrades</span>
+            </button>
+
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px] text-light-gold-line dark:text-dark-gold-line" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">12d</span>
+              <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Streak</span>
+            </button>
+
+            <!-- Encouraging District Nudge -->
+            <button id="nudge-graph" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="hidden lg:inline-flex items-center gap-xs px-md py-xs rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">explore</span>
+              <span data-design-text-token="label-sm">3 empty plots left in Graph District</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Replay & Share Actions -->
+        <div class="flex items-center gap-sm">
+          <button id="districts-drawer-btn" type="button" class="xl:hidden inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span data-design-text-token="label-lg">Districts</span>
+          </button>
+
+          <button id="replay-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg">Replay</span>
+          </button>
+
+          <button id="share-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-xs px-lg py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ios_share</span>
+            <span data-design-text-token="label-lg">Share</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 3-Column City Workspace -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 xl:grid-cols-[272px_1fr_368px] relative">
+
+      <!-- Left Rail: Districts + Mastery Bars + Legend -->
+      <aside id="districts-rail" aria-label="Districts and legend" class="hidden xl:flex flex-col justify-between gap-xl p-lg bg-light-surface dark:bg-dark-surface border-r border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-lg">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Districts</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 areas</span>
+          </div>
+
+          <div class="flex flex-col gap-sm" role="list">
+            <!-- District 1: Complete -->
+            <button type="button" data-district="arrays" class="district-item text-left p-md rounded-md bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change ease-state-change flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Arrays &amp; Hashing</span>
+                <span class="inline-flex items-center gap-xs font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">
+                  <span class="material-symbols-outlined text-[14px] text-light-gold-line dark:text-dark-gold-line" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  8/8
+                </span>
+              </div>
+              <div class="w-full h-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full w-full rounded-full bg-light-gold-line dark:bg-dark-gold-line"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Landmark · Two Sum Spire</span>
+            </button>
+
+            <!-- District 2: Active Focus -->
+            <button type="button" data-district="graph" class="district-item text-left p-md rounded-md bg-light-primary-container dark:bg-dark-primary-container border border-light-primary dark:border-dark-primary transition-colors duration-state-change ease-state-change flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-lg text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="label-lg">Graph District</span>
+                <span class="font-mono text-mono-sm text-light-on-primary-container dark:text-dark-on-primary-container tabular-nums" data-design-text-token="mono-sm">9/12</span>
+              </div>
+              <div class="w-full h-xs rounded-full bg-light-surface dark:bg-dark-surface overflow-hidden">
+                <div class="h-full w-3/4 rounded-full bg-light-primary dark:bg-dark-primary"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="label-sm">3 empty plots left</span>
+            </button>
+
+            <!-- District 3 -->
+            <button type="button" data-district="dp" class="district-item text-left p-md rounded-md bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change ease-state-change flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">DP &amp; Memoization</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5/10</span>
+              </div>
+              <div class="w-full h-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full w-1/2 rounded-full bg-light-green-line dark:bg-dark-green-line"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">2 optimization upgrades</span>
+            </button>
+
+            <!-- District 4 -->
+            <button type="button" data-district="trees" class="district-item text-left p-md rounded-md bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change ease-state-change flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Trees &amp; Tries</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2/8</span>
+              </div>
+              <div class="w-full h-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full w-1/4 rounded-full bg-light-primary dark:bg-dark-primary"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Growing · 6 plots in fog</span>
+            </button>
+
+            <!-- District 5: Fog -->
+            <button type="button" data-district="greedy" class="district-item text-left p-md rounded-md bg-light-surface dark:bg-dark-surface border border-dashed border-light-outline dark:border-dark-outline hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change ease-state-change flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Greedy &amp; Intervals</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0/6</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Under fog · Solve 1 to clear</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Line & Tier Legend -->
+        <div class="pt-lg border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-md">
+          <h3 class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Map Legend</h3>
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-xl h-0.5 bg-light-grey-line dark:bg-dark-grey-line inline-block"></span>
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Concept link</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <span class="w-xl h-0.5 bg-light-green-line dark:bg-dark-green-line inline-block"></span>
+              <span class="material-symbols-outlined text-[14px] text-light-green-line dark:text-dark-green-line" aria-hidden="true">arrow_upward</span>
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Complexity upgrade</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <span class="w-xl h-0.5 bg-light-gold-line dark:bg-dark-gold-line inline-block"></span>
+              <span class="material-symbols-outlined text-[14px] text-light-gold-line dark:text-dark-gold-line" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Optimal path</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <span class="w-xl border-b-2 border-dotted border-light-grey-line dark:border-dark-grey-line inline-block"></span>
+              <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Ghost plot (unsolved)</span>
+            </div>
+          </div>
+          <div class="pt-xs">
+            <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+              Tiers: Hut → House → Tower → Skyscraper → Landmark
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center: Interactive Isometric City Canvas -->
+      <section aria-label="Interactive city map" class="relative min-h-[620px] xl:min-h-[760px] bg-light-background dark:bg-dark-background city-grid-bg overflow-hidden flex flex-col">
+
+        <!-- Canvas Top-Left Sleep / Status Banner (subtle, warm) -->
+        <div class="absolute top-lg left-lg z-10 flex flex-wrap items-center gap-sm">
+          <div class="inline-flex items-center gap-sm px-md py-xs rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-sm">
+            <span class="w-sm h-sm rounded-full bg-window-lit"></span>
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Graph District · Click any building or line</span>
+          </div>
+        </div>
+
+        <!-- Hover Tooltip (hidden by default) -->
+        <div id="city-tooltip" role="tooltip" class="hidden pointer-events-none absolute z-20 px-md py-sm rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline shadow-md max-w-xs">
+          <p id="tooltip-title" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md"></p>
+          <p id="tooltip-meta" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm"></p>
+        </div>
+
+        <!-- Line Click Popover (hidden by default) -->
+        <div id="line-popover" role="dialog" aria-label="Connection details" class="hidden absolute z-20 top-2xl left-1/2 -translate-x-1/2 w-full max-w-sm rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-lg shadow-lg">
+          <div class="flex items-start justify-between gap-sm mb-sm">
+            <span id="popover-badge" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-success text-light-on-success font-label text-label-sm" data-design-text-token="label-sm">Upgrade</span>
+            <button id="close-popover" type="button" aria-label="Close connection popover" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <h3 id="popover-title" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mb-xs" data-design-text-token="title-md"></h3>
+          <p id="popover-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md"></p>
+        </div>
+
+        <!-- Isometric City SVG Canvas -->
+        <div id="canvas-viewport" class="flex-1 flex items-center justify-center p-lg">
+          <svg id="city-svg" viewBox="0 0 920 640" class="w-full h-auto max-w-[920px] select-none transition-transform duration-state-change ease-state-change" role="img" aria-label="Isometric map of your AlgoCity districts and buildings">
+            <defs>
+              <filter id="glow-window" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="3" result="blur"></feGaussianBlur>
+                <feMerge>
+                  <feMergeNode in="blur"></feMergeNode>
+                  <feMergeNode in="SourceGraphic"></feMergeNode>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Isometric District Platforms -->
+            <!-- Arrays & Hashing Platform (Left) -->
+            <g class="district-platform">
+              <polygon points="180,300 320,230 460,300 320,370" class="fill-light-surface dark:fill-dark-surface stroke-light-outline dark:stroke-dark-outline" stroke-width="1.5"></polygon>
+              <text x="248" y="345" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-[12px]">Arrays &amp; Hashing</text>
+            </g>
+
+            <!-- Graph District Platform (Center Hero) -->
+            <g class="district-platform">
+              <polygon points="340,390 540,290 740,390 540,490" class="fill-light-surface dark:fill-dark-surface stroke-light-primary dark:stroke-dark-primary" stroke-width="2"></polygon>
+              <text x="488" y="468" class="fill-light-primary dark:fill-dark-primary font-label text-[12px] font-medium">Graph District</text>
+            </g>
+
+            <!-- Dynamic Programming Platform (Top Right) -->
+            <g class="district-platform">
+              <polygon points="480,210 620,140 760,210 620,280" class="fill-light-surface dark:fill-dark-surface stroke-light-outline dark:stroke-dark-outline" stroke-width="1.5"></polygon>
+              <text x="562" y="255" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-[12px]">Dynamic Programming</text>
+            </g>
+
+            <!-- Greedy & Intervals Platform (Right, under Fog) -->
+            <g class="district-platform opacity-75">
+              <polygon points="690,330 800,275 900,325 790,380" class="fill-light-fog dark:fill-dark-fog stroke-light-outline dark:stroke-dark-outline" stroke-width="1.5" stroke-dasharray="4 4"></polygon>
+              <text x="742" y="335" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-[11px]">Greedy (Fog)</text>
+            </g>
+
+            <!-- Connection Lines (Concept, Upgrade, Optimal, Ghost) -->
+            <!-- Concept Line: Two Sum Spire -> DFS House -->
+            <g class="city-line cursor-pointer" data-line-id="concept-1">
+              <path d="M 320,290 L 450,380" class="stroke-light-grey-line dark:stroke-dark-grey-line" stroke-width="2.5" fill="none"></path>
+              <path d="M 320,290 L 450,380" stroke="transparent" stroke-width="14" fill="none"></path>
+            </g>
+
+            <!-- Concept Line: DFS House -> BFS Tower -->
+            <g class="city-line cursor-pointer" data-line-id="concept-2">
+              <path d="M 450,380 L 535,365" class="stroke-light-grey-line dark:stroke-dark-grey-line" stroke-width="2.5" fill="none"></path>
+              <path d="M 450,380 L 535,365" stroke="transparent" stroke-width="14" fill="none"></path>
+            </g>
+
+            <!-- Gold Optimal Line: BFS Tower -> Dijkstra Skyscraper -->
+            <g class="city-line cursor-pointer" data-line-id="gold-1">
+              <path d="M 535,365 L 620,330" class="stroke-light-gold-line dark:stroke-dark-gold-line" stroke-width="3.5" fill="none"></path>
+              <path d="M 535,365 L 620,330" class="stroke-window-lit line-pulse" stroke-width="2" fill="none"></path>
+              <path d="M 535,365 L 620,330" stroke="transparent" stroke-width="16" fill="none"></path>
+              <rect x="525" y="324" width="108" height="20" rx="6" class="fill-light-surface dark:fill-dark-surface stroke-light-gold-line dark:stroke-dark-gold-line" stroke-width="1"></rect>
+              <text x="533" y="338" class="fill-light-on-surface dark:fill-dark-on-surface font-mono text-[10px]">O(V²) → O(E log V)</text>
+            </g>
+
+            <!-- Green Upgrade Line: BFS Tower -> Knapsack Tower -->
+            <g class="city-line cursor-pointer" data-line-id="green-1">
+              <path d="M 535,365 L 605,215" class="stroke-light-green-line dark:stroke-dark-green-line" stroke-width="3" fill="none"></path>
+              <path d="M 535,365 L 605,215" stroke="transparent" stroke-width="16" fill="none"></path>
+              <rect x="536" y="274" width="84" height="20" rx="6" class="fill-light-surface dark:fill-dark-surface stroke-light-green-line dark:stroke-dark-green-line" stroke-width="1"></rect>
+              <text x="544" y="288" class="fill-light-on-surface dark:fill-dark-on-surface font-mono text-[10px]">O(2ⁿ) → O(nW)</text>
+            </g>
+
+            <!-- Ghost Dotted Lines -->
+            <path d="M 535,365 L 555,425" class="stroke-light-grey-line dark:stroke-dark-grey-line" stroke-width="2" stroke-dasharray="4 4" fill="none"></path>
+            <path d="M 620,330 L 675,380" class="stroke-light-grey-line dark:stroke-dark-grey-line" stroke-width="2" stroke-dasharray="4 4" fill="none"></path>
+
+            <!-- BUILDING 1: Two Sum Spire (Landmark Tier, Arrays & Hashing) -->
+            <g class="city-building cursor-pointer focus:outline-none" tabindex="0" role="button" aria-label="Two Sum Spire, Landmark tier, solved Feb 18" data-building-id="two-sum">
+              <!-- Base -->
+              <polygon points="295,285 320,272 345,285 320,298" class="fill-light-surface-container-high dark:fill-dark-surface-container-high stroke-light-outline dark:stroke-dark-outline" stroke-width="1"></polygon>
+              <!-- Left Face -->
+              <polygon points="295,285 320,298 320,175 295,162" class="fill-light-primary dark:fill-dark-primary"></polygon>
+              <!-- Right Face -->
+              <polygon points="320,298 345,285 345,162 320,175" class="fill-light-accent dark:fill-dark-accent opacity-85"></polygon>
+              <!-- Roof / Crown -->
+              <polygon points="295,162 320,149 345,162 320,175" class="fill-light-gold-line dark:fill-dark-gold-line"></polygon>
+              <!-- Gold Spire & Shimmer -->
+              <g class="landmark-crown">
+                <polygon points="312,155 320,122 328,155" class="fill-light-gold-line dark:fill-dark-gold-line"></polygon>
+                <circle cx="320" cy="116" r="4" class="fill-window-lit" filter="url(#glow-window)"></circle>
+              </g>
+              <!-- Lit Windows -->
+              <rect x="303" y="190" width="6" height="8" rx="1" class="fill-window-lit"></rect>
+              <rect x="303" y="210" width="6" height="8" rx="1" class="fill-window-lit"></rect>
+              <rect x="303" y="230" width="6" height="8" rx="1" class="fill-window-lit"></rect>
+              <rect x="328" y="190" width="6" height="8" rx="1" class="fill-window-lit"></rect>
+              <rect x="328" y="210" width="6" height="8" rx="1" class="fill-window-lit"></rect>
+              <text x="278" y="316" class="fill-light-on-surface dark:fill-dark-on-surface font-label text-[11px] font-medium">Two Sum Spire</text>
+            </g>
+
+            <!-- BUILDING 2: DFS House (House Tier, Graph District) -->
+            <g class="city-building cursor-pointer focus:outline-none" tabindex="0" role="button" aria-label="DFS House, House tier, solved Feb 26" data-building-id="dfs-house">
+              <polygon points="428,378 450,367 472,378 450,389" class="fill-light-surface-container-high dark:fill-dark-surface-container-high"></polygon>
+              <polygon points="428,378 450,389 450,342 428,331" class="fill-light-surface-container dark:fill-dark-surface-container stroke-light-outline dark:stroke-dark-outline" stroke-width="1"></polygon>
+              <polygon points="450,389 472,378 472,331 450,342" class="fill-light-surface-container-high dark:fill-dark-surface-container-high stroke-light-outline dark:stroke-dark-outline" stroke-width="1"></polygon>
+              <!-- Warm Roof -->
+              <polygon points="425,331 450,314 475,331 450,342" class="fill-light-warning dark:fill-dark-warning opacity-85"></polygon>
+              <rect x="435" y="348" width="6" height="6" rx="1" class="fill-window-lit"></rect>
+              <rect x="457" y="348" width="6" height="6" rx="1" class="fill-window-lit"></rect>
+              <text x="422" y="405" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-[11px]">DFS House</text>
+            </g>
+
+            <!-- BUILDING 3: BFS Tower (Tower Tier, Graph District — SELECTED BY DEFAULT) -->
+            <g id="building-bfs" class="city-building cursor-pointer focus:outline-none" tabindex="0" role="button" aria-label="BFS Tower, Tower tier, solved Mar 3" data-building-id="bfs-tower">
+              <!-- Selection Halo -->
+              <polygon points="508,365 535,351 562,365 535,379" class="fill-none stroke-light-accent dark:stroke-dark-accent" stroke-width="2.5" stroke-dasharray="4 2"></polygon>
+              <!-- Left Face -->
+              <polygon points="514,365 535,375 535,265 514,255" class="fill-light-primary dark:fill-dark-primary"></polygon>
+              <!-- Right Face -->
+              <polygon points="535,375 556,365 556,255 535,265" class="fill-light-accent dark:fill-dark-accent opacity-85"></polygon>
+              <!-- Roof Trim -->
+              <polygon points="514,255 535,245 556,255 535,265" class="fill-light-primary-container dark:fill-dark-primary-container stroke-light-primary dark:stroke-dark-primary" stroke-width="1"></polygon>
+              <!-- Lit Windows -->
+              <rect x="521" y="275" width="6" height="8" rx="1" class="fill-window-lit" filter="url(#glow-window)"></rect>
+              <rect x="521" y="295" width="6" height="8" rx="1" class="fill-window-lit"></rect>
+              <rect x="521" y="315" width="6" height="8" rx="1" class="fill-window-lit"></rect>
+              <rect x="542" y="275" width="6" height="8" rx="1" class="fill-window-lit"></rect>
+              <rect x="542" y="295" width="6" height="8" rx="1" class="fill-window-lit"></rect>
+              <text x="506" y="394" class="fill-light-on-surface dark:fill-dark-on-surface font-label text-[11px] font-semibold">BFS Tower</text>
+            </g>
+
+            <!-- BUILDING 4: Dijkstra Skyscraper (Skyscraper Tier, Graph District) -->
+            <g class="city-building cursor-pointer focus:outline-none" tabindex="0" role="button" aria-label="Dijkstra Skyscraper, Skyscraper tier, solved Mar 7" data-building-id="dijkstra">
+              <polygon points="596,330 620,318 644,330 620,342" class="fill-light-surface-container-high dark:fill-dark-surface-container-high"></polygon>
+              <polygon points="596,330 620,342 620,192 596,180" class="fill-light-primary dark:fill-dark-primary opacity-90"></polygon>
+              <polygon points="620,342 644,330 644,180 620,192" class="fill-light-primary-container dark:fill-dark-primary-container stroke-light-primary dark:stroke-dark-primary" stroke-width="1"></polygon>
+              <polygon points="596,180 620,168 644,180 620,192" class="fill-light-gold-line dark:fill-dark-gold-line"></polygon>
+              <!-- Multi-window glass grid -->
+              <rect x="603" y="200" width="5" height="7" rx="1" class="fill-window-lit"></rect>
+              <rect x="611" y="200" width="5" height="7" rx="1" class="fill-window-lit"></rect>
+              <rect x="603" y="218" width="5" height="7" rx="1" class="fill-window-lit"></rect>
+              <rect x="611" y="218" width="5" height="7" rx="1" class="fill-window-lit"></rect>
+              <rect x="603" y="236" width="5" height="7" rx="1" class="fill-window-lit"></rect>
+              <rect x="611" y="236" width="5" height="7" rx="1" class="fill-window-lit"></rect>
+              <text x="572" y="358" class="fill-light-on-surface dark:fill-dark-on-surface font-label text-[11px] font-medium">Dijkstra Skyscraper</text>
+            </g>
+
+            <!-- BUILDING 5: Knapsack Tower (Tower Tier, Dynamic Programming) -->
+            <g class="city-building cursor-pointer focus:outline-none" tabindex="0" role="button" aria-label="Knapsack Tower, Tower tier, solved Mar 5" data-building-id="knapsack">
+              <polygon points="586,215 605,205 624,215 605,225" class="fill-light-surface-container-high dark:fill-dark-surface-container-high"></polygon>
+              <polygon points="586,215 605,225 605,135 586,125" class="fill-light-green-line dark:fill-dark-green-line opacity-90"></polygon>
+              <polygon points="605,225 624,215 624,125 605,135" class="fill-light-success dark:fill-dark-success opacity-80"></polygon>
+              <polygon points="586,125 605,115 624,125 605,135" class="fill-light-surface dark:fill-dark-surface stroke-light-green-line dark:stroke-dark-green-line" stroke-width="1.5"></polygon>
+              <rect x="592" y="145" width="5" height="7" rx="1" class="fill-window-lit"></rect>
+              <rect x="592" y="163" width="5" height="7" rx="1" class="fill-window-lit"></rect>
+              <text x="562" y="242" class="fill-light-on-surface dark:fill-dark-on-surface font-label text-[11px] font-medium">Knapsack Tower</text>
+            </g>
+
+            <!-- GHOST BUILDING 1: Course Schedule II -->
+            <g class="city-ghost cursor-pointer focus:outline-none" tabindex="0" role="button" aria-label="Course Schedule II ghost plot, click to preview" data-ghost-id="course-schedule">
+              <polygon points="536,425 555,415 574,425 555,435" class="fill-light-fog dark:fill-dark-fog opacity-60 stroke-light-grey-line dark:stroke-dark-grey-line" stroke-width="1.5" stroke-dasharray="4 3"></polygon>
+              <polygon points="536,425 555,435 555,375 536,365" class="fill-light-fog dark:fill-dark-fog opacity-40 stroke-light-grey-line dark:stroke-dark-grey-line" stroke-width="1.5" stroke-dasharray="4 3"></polygon>
+              <polygon points="555,435 574,425 574,365 555,375" class="fill-light-fog dark:fill-dark-fog opacity-30 stroke-light-grey-line dark:stroke-dark-grey-line" stroke-width="1.5" stroke-dasharray="4 3"></polygon>
+              <text x="514" y="450" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-[11px]">Course Schedule II (Ghost)</text>
+            </g>
+
+            <!-- GHOST BUILDING 2: Word Ladder -->
+            <g class="city-ghost cursor-pointer focus:outline-none" tabindex="0" role="button" aria-label="Word Ladder ghost plot, click to preview" data-ghost-id="word-ladder">
+              <polygon points="656,380 675,370 694,380 675,390" class="fill-light-fog dark:fill-dark-fog opacity-60 stroke-light-grey-line dark:stroke-dark-grey-line" stroke-width="1.5" stroke-dasharray="4 3"></polygon>
+              <polygon points="656,380 675,390 675,342 656,332" class="fill-light-fog dark:fill-dark-fog opacity-40 stroke-light-grey-line dark:stroke-dark-grey-line" stroke-width="1.5" stroke-dasharray="4 3"></polygon>
+              <polygon points="675,390 694,380 694,332 675,342" class="fill-light-fog dark:fill-dark-fog opacity-30 stroke-light-grey-line dark:stroke-dark-grey-line" stroke-width="1.5" stroke-dasharray="4 3"></polygon>
+              <text x="642" y="405" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-label text-[11px]">Word Ladder (Ghost)</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Ghost Preview Card (hidden until a ghost plot is clicked) -->
+        <div id="ghost-preview" class="hidden absolute bottom-lg left-lg z-20 w-full max-w-xs">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline p-lg shadow-lg flex flex-col gap-sm">
+            <header class="flex items-start justify-between gap-sm">
+              <div>
+                <h3 id="ghost-title" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Course Schedule II</h3>
+                <p id="ghost-builds" class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Builds: Topological Tower</p>
+              </div>
+              <button id="close-ghost" type="button" aria-label="Close ghost preview" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+              </button>
+            </header>
+            <p id="ghost-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+              Connects your BFS Tower to the Graph District skyline.
+            </p>
+            <footer class="flex items-center justify-end gap-sm pt-xs">
+              <button type="button" class="inline-flex items-center justify-center px-md py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">
+                <span data-design-text-token="label-lg">Open problem</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Canvas Bottom-Left Zoom Controls -->
+        <div class="absolute bottom-lg left-lg z-10 flex items-center gap-xs p-xs rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-sm" id="zoom-controls">
+          <button id="zoom-in" type="button" aria-label="Zoom in" class="w-2xl h-2xl inline-flex items-center justify-center rounded hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          </button>
+          <button id="zoom-out" type="button" aria-label="Zoom out" class="w-2xl h-2xl inline-flex items-center justify-center rounded hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+          </button>
+          <button id="zoom-reset" type="button" aria-label="Reset zoom" class="px-sm h-2xl inline-flex items-center justify-center rounded hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+            100%
+          </button>
+        </div>
+
+        <!-- Canvas Bottom-Right Minimap -->
+        <div aria-label="City minimap" class="hidden sm:flex flex-col gap-xs absolute bottom-lg right-lg z-10 w-36 p-sm rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Minimap</span>
+            <span class="w-sm h-sm rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          </div>
+          <div class="relative h-16 rounded-sm bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+            <div class="absolute top-2 left-3 w-3 h-3 rounded-sm bg-light-gold-line dark:bg-dark-gold-line"></div>
+            <div class="absolute top-5 left-10 w-10 h-6 rounded-sm border border-light-primary dark:border-dark-primary bg-light-primary-container dark:bg-dark-primary-container opacity-70"></div>
+            <div class="absolute top-2 right-5 w-4 h-4 rounded-sm bg-light-green-line dark:bg-dark-green-line opacity-80"></div>
+            <div class="absolute bottom-2 right-2 w-4 h-4 rounded-sm bg-light-fog dark:bg-dark-fog"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Rail: P6 Building Detail Panel -->
+      <aside aria-label="Building detail panel" class="bg-light-surface dark:bg-dark-surface border-t xl:border-t-0 xl:border-l border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col gap-lg">
+        <!-- Building Header -->
+        <div class="flex items-start justify-between gap-sm">
+          <div class="flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h2 id="detail-name" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">BFS Tower</h2>
+              <span id="detail-tier" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">domain</span>
+                <span data-design-text-token="label-sm">Tower</span>
+              </span>
+            </div>
+            <a id="detail-problem" href="../problem-workspace/ProblemWorkspace.html" class="inline-flex items-center gap-xs font-body text-body-md text-light-primary dark:text-dark-primary hover:underline">
+              <span>Binary Tree Level Order Traversal</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="grid grid-cols-2 gap-sm">
+          <div class="p-md rounded bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Runtime</span>
+            <span id="detail-runtime" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">18 ms</span>
+          </div>
+          <div class="p-md rounded bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Memory</span>
+            <span id="detail-memory" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">14.2 MB</span>
+          </div>
+          <div class="p-md rounded bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Complexity</span>
+            <span id="detail-complexity" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">O(V + E)</span>
+          </div>
+          <div class="p-md rounded bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Solved</span>
+            <span id="detail-date" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">Mar 3</span>
+          </div>
+        </div>
+
+        <!-- Optimization Story Card (Before / After) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-success dark:bg-dark-success text-light-on-success dark:text-dark-on-success font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_up</span>
+              Optimization story
+            </span>
+            <div class="inline-flex rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-xs gap-xs">
+              <button id="diff-after" type="button" class="px-sm py-xs rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">After</button>
+              <button id="diff-before" type="button" class="px-sm py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Before</button>
+            </div>
+          </div>
+          <p id="detail-story" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+            You optimized this from <span class="font-mono text-mono-sm">O(n²)</span> to <span class="font-mono text-mono-sm">O(V + E)</span> by replacing array shifting with a pointer queue.
+          </p>
+        </article>
+
+        <!-- Read-only Code Viewer -->
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Solution · Python 3</span>
+            <button id="copy-code-btn" type="button" class="inline-flex items-center gap-xs font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">content_copy</span>
+              <span id="copy-code-label">Copy</span>
+            </button>
+          </div>
+          <pre id="detail-code" class="p-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface overflow-x-auto leading-relaxed">from collections import deque
+
+def levelOrder(root):
+    if not root:
+        return []
+    q, res = deque([root]), []
+    while q:
+        level = [q.popleft() for _ in range(len(q))]
+        res.append([n.val for n in level])
+        for n in level:
+            if n.left: q.append(n.left)
+            if n.right: q.append(n.right)
+    return res</pre>
+        </div>
+
+        <!-- Connections: Built on / Led to -->
+        <div class="flex flex-col gap-sm pt-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Built on</span>
+            <div class="flex flex-wrap items-center justify-end gap-xs">
+              <button type="button" data-select-building="dfs-house" class="px-sm py-xs rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">DFS House</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Led to</span>
+            <div class="flex flex-wrap items-center justify-end gap-xs">
+              <button type="button" data-select-building="dijkstra" class="px-sm py-xs rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Dijkstra Skyscraper</button>
+              <button type="button" data-select-building="knapsack" class="px-sm py-xs rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Knapsack Tower</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visibility Toggle & Primary Actions -->
+        <div class="mt-auto pt-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Public code on profile</span>
+            <button id="visibility-toggle" type="button" role="switch" aria-checked="true" class="relative inline-flex h-xl w-2xl items-center rounded-full bg-light-primary dark:bg-dark-primary transition-colors duration-state-change ease-state-change">
+              <span id="visibility-knob" class="inline-block h-lg w-lg transform translate-x-md rounded-full bg-light-on-primary dark:bg-dark-on-primary transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-sm">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent">
+              <span data-design-text-token="label-lg">Re-solve</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent">
+              <span data-design-text-token="label-lg">Open problem</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const buildings = {
+        'bfs-tower': {
+          name: 'BFS Tower',
+          tier: 'Tower',
+          problem: 'Binary Tree Level Order Traversal',
+          runtime: '18 ms',
+          memory: '14.2 MB',
+          complexity: 'O(V + E)',
+          date: 'Mar 3',
+          story: 'You optimized this from O(n²) to O(V + E) by replacing array shifting with a pointer queue.',
+          codeAfter: `from collections import deque\n\ndef levelOrder(root):\n    if not root:\n        return []\n    q, res = deque([root]), []\n    while q:\n        level = [q.popleft() for _ in range(len(q))]\n        res.append([n.val for n in level])\n        for n in level:\n            if n.left: q.append(n.left)\n            if n.right: q.append(n.right)\n    return res`,
+          codeBefore: `def levelOrder(root):\n    if not root:\n        return []\n    q, res = [root], []\n    while q:\n        level = [q.pop(0) for _ in range(len(q))]\n        res.append([n.val for n in level])\n    return res`
+        },
+        'two-sum': {
+          name: 'Two Sum Spire',
+          tier: 'Landmark',
+          problem: 'Two Sum',
+          runtime: '11 ms',
+          memory: '15.0 MB',
+          complexity: 'O(n)',
+          date: 'Feb 18',
+          story: 'You upgraded this to a Landmark by replacing the nested loop with a single-pass hash map.',
+          codeAfter: `def twoSum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        if target - x in seen:\n            return [seen[target - x], i]\n        seen[x] = i`,
+          codeBefore: `def twoSum(nums, target):\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                return [i, j]`
+        },
+        'dfs-house': {
+          name: 'DFS House',
+          tier: 'House',
+          problem: 'Number of Islands',
+          runtime: '44 ms',
+          memory: '16.8 MB',
+          complexity: 'O(R × C)',
+          date: 'Feb 26',
+          story: 'Clean flood-fill traversal. Re-solve with iterative BFS or Union-Find to unlock Tower tier.',
+          codeAfter: `def numIslands(grid):\n    def sink(r, c):\n        if 0 <= r < len(grid) and 0 <= c < len(grid[0]) and grid[r][c] == '1':\n            grid[r][c] = '0'\n            for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)):\n                sink(r + dr, c + dc)\n    return sum(grid[r][c] == '1' and not sink(r, c) for r in range(len(grid)) for c in range(len(grid[0])))`,
+          codeBefore: `# Initial recursive solution`
+        },
+        'dijkstra': {
+          name: 'Dijkstra Skyscraper',
+          tier: 'Skyscraper',
+          problem: 'Network Delay Time',
+          runtime: '22 ms',
+          memory: '15.4 MB',
+          complexity: 'O(E log V)',
+          date: 'Mar 7',
+          story: 'You optimized this from O(V²) to O(E log V) using a binary min-heap priority queue.',
+          codeAfter: `import heapq\n\ndef networkDelayTime(times, n, k):\n    adj = {i: [] for i in range(1, n + 1)}\n    for u, v, w in times:\n        adj[u].append((v, w))\n    pq, dist = [(0, k)], {}\n    while pq:\n        d, u = heapq.heappop(pq)\n        if u in dist: continue\n        dist[u] = d\n        for v, w in adj[u]:\n            if v not in dist:\n                heapq.heappush(pq, (d + w, v))\n    return max(dist.values()) if len(dist) == n else -1`,
+          codeBefore: `# Bellman-Ford O(V * E) baseline`
+        },
+        'knapsack': {
+          name: 'Knapsack Tower',
+          tier: 'Tower',
+          problem: 'Partition Equal Subset Sum',
+          runtime: '29 ms',
+          memory: '13.9 MB',
+          complexity: 'O(nW)',
+          date: 'Mar 5',
+          story: 'You optimized this from O(2ⁿ) recursion to 1D bottom-up dynamic programming.',
+          codeAfter: `def canPartition(nums):\n    total = sum(nums)\n    if total % 2: return False\n    target = total // 2\n    dp = {0}\n    for x in nums:\n        dp |= {s + x for s in dp if s + x <= target}\n    return target in dp`,
+          codeBefore: `# Exponential backtracking baseline`
+        }
+      };
+
+      const lines = {
+        'concept-1': {
+          badge: 'Concept link',
+          title: 'Arrays & Hashing → DFS House',
+          desc: 'Hash-set visited tracking from Arrays & Hashing powers your Graph traversal.'
+        },
+        'concept-2': {
+          badge: 'Concept link',
+          title: 'DFS House → BFS Tower',
+          desc: 'Moving from depth-first recursion to level-by-level breadth-first queues.'
+        },
+        'gold-1': {
+          badge: 'Optimal path',
+          title: 'BFS Tower → Dijkstra Skyscraper',
+          desc: 'Weighted shortest paths: upgrading unweighted BFS to a min-heap priority queue cut complexity from O(V²) to O(E log V).'
+        },
+        'green-1': {
+          badge: 'Complexity upgrade',
+          title: 'BFS Tower → Knapsack Tower',
+          desc: 'State-space memoization reduced exponential branching O(2ⁿ) down to O(nW).'
+        }
+      };
+
+      const ghosts = {
+        'course-schedule': {
+          title: 'Course Schedule II',
+          builds: 'Builds: Topological Tower',
+          desc: 'Connects your BFS Tower to the Graph District skyline.'
+        },
+        'word-ladder': {
+          title: 'Word Ladder',
+          builds: 'Builds: Bidirectional Spire',
+          desc: 'Extends your Dijkstra Skyscraper with two-ended BFS.'
+        }
+      };
+
+      let currentId = 'bfs-tower';
+      let zoom = 1;
+
+      function selectBuilding(id) {
+        const b = buildings[id];
+        if (!b) return;
+        currentId = id;
+        document.getElementById('detail-name').textContent = b.name;
+        document.getElementById('detail-tier').querySelector('[data-design-text-token]').textContent = b.tier;
+        document.getElementById('detail-problem').querySelector('span').textContent = b.problem;
+        document.getElementById('detail-runtime').textContent = b.runtime;
+        document.getElementById('detail-memory').textContent = b.memory;
+        document.getElementById('detail-complexity').textContent = b.complexity;
+        document.getElementById('detail-date').textContent = b.date;
+        document.getElementById('detail-story').textContent = b.story;
+        document.getElementById('detail-code').textContent = b.codeAfter;
+      }
+
+      document.querySelectorAll('.city-building').forEach((el) => {
+        el.addEventListener('click', () => selectBuilding(el.dataset.buildingId));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectBuilding(el.dataset.buildingId);
+          }
+        });
+        el.addEventListener('mouseenter', (e) => {
+          const b = buildings[el.dataset.buildingId];
+          if (!b) return;
+          const tip = document.getElementById('city-tooltip');
+          document.getElementById('tooltip-title').textContent = b.name;
+          document.getElementById('tooltip-meta').textContent = `${b.problem} · ${b.runtime} · ${b.date}`;
+          tip.classList.remove('hidden');
+          const rect = el.getBoundingClientRect();
+          const parentRect = document.getElementById('canvas-viewport').getBoundingClientRect();
+          tip.style.left = Math.max(16, rect.left - parentRect.left) + 'px';
+          tip.style.top = Math.max(16, rect.top - parentRect.top - 56) + 'px';
+        });
+        el.addEventListener('mouseleave', () => {
+          document.getElementById('city-tooltip').classList.add('hidden');
+        });
+      });
+
+      document.querySelectorAll('[data-select-building]').forEach((btn) => {
+        btn.addEventListener('click', () => selectBuilding(btn.dataset.selectBuilding));
+      });
+
+      // Line popover
+      document.querySelectorAll('.city-line').forEach((el) => {
+        el.addEventListener('click', () => {
+          const info = lines[el.dataset.lineId];
+          if (!info) return;
+          document.getElementById('popover-badge').textContent = info.badge;
+          document.getElementById('popover-title').textContent = info.title;
+          document.getElementById('popover-desc').textContent = info.desc;
+          document.getElementById('line-popover').classList.remove('hidden');
+        });
+      });
+      document.getElementById('close-popover').addEventListener('click', () => {
+        document.getElementById('line-popover').classList.add('hidden');
+      });
+
+      // Ghost preview
+      document.querySelectorAll('.city-ghost').forEach((el) => {
+        el.addEventListener('click', () => {
+          const g = ghosts[el.dataset.ghostId];
+          if (!g) return;
+          document.getElementById('ghost-title').textContent = g.title;
+          document.getElementById('ghost-builds').textContent = g.builds;
+          document.getElementById('ghost-desc').textContent = g.desc;
+          document.getElementById('ghost-preview').classList.remove('hidden');
+        });
+      });
+      document.getElementById('close-ghost').addEventListener('click', () => {
+        document.getElementById('ghost-preview').classList.add('hidden');
+      });
+
+      // Before / After toggle
+      document.getElementById('diff-before').addEventListener('click', () => {
+        const b = buildings[currentId];
+        if (b) document.getElementById('detail-code').textContent = b.codeBefore;
+      });
+      document.getElementById('diff-after').addEventListener('click', () => {
+        const b = buildings[currentId];
+        if (b) document.getElementById('detail-code').textContent = b.codeAfter;
+      });
+
+      // Copy code
+      document.getElementById('copy-code-btn').addEventListener('click', () => {
+        const label = document.getElementById('copy-code-label');
+        label.textContent = 'Copied';
+        setTimeout(() => { label.textContent = 'Copy'; }, 1500);
+      });
+
+      // Visibility toggle
+      const visBtn = document.getElementById('visibility-toggle');
+      const visKnob = document.getElementById('visibility-knob');
+      visBtn.addEventListener('click', () => {
+        const isChecked = visBtn.getAttribute('aria-checked') === 'true';
+        visBtn.setAttribute('aria-checked', String(!isChecked));
+        visKnob.classList.toggle('translate-x-md', !isChecked);
+        visKnob.classList.toggle('translate-x-xs', isChecked);
+      });
+
+      // Zoom controls
+      const svg = document.getElementById('city-svg');
+      const resetBtn = document.getElementById('zoom-reset');
+      function applyZoom() {
+        svg.style.transform = `scale(${zoom})`;
+        resetBtn.textContent = `${Math.round(zoom * 100)}%`;
+      }
+      document.getElementById('zoom-in').addEventListener('click', () => {
+        zoom = Math.min(1.4, zoom + 0.1);
+        applyZoom();
+      });
+      document.getElementById('zoom-out').addEventListener('click', () => {
+        zoom = Math.max(0.8, zoom - 0.1);
+        applyZoom();
+      });
+      resetBtn.addEventListener('click', () => {
+        zoom = 1;
+        applyZoom();
+      });
+
+      // Theme toggle (Day / Night)
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        themeLabel.textContent = isDark ? 'Day view' : 'Night view';
+      });
+    })();
+  </script>
+
+
+</body></html>

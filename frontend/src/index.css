@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-window-lit: #FFD66B;
+
+  --color-light-background: #F6F7FB;
+  --color-light-on-background: #151826;
+  --color-light-surface: #FFFFFF;
+  --color-light-on-surface: #151826;
+  --color-light-surface-container: #EEF0F7;
+  --color-light-surface-container-high: #E4E7F1;
+  --color-light-on-surface-variant: #667089;
+  --color-light-muted: #667089;
+  --color-light-accent: #5B6CFF;
+  --color-light-primary: #4353E8;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #E8EBFF;
+  --color-light-on-primary-container: #16207A;
+  --color-light-outline: #D0D5E2;
+  --color-light-outline-variant: #E2E6F0;
+  --color-light-grey-line: #9AA3B8;
+  --color-light-green-line: #2EB872;
+  --color-light-gold-line: #E8A317;
+  --color-light-fog: #D9DEEA;
+  --color-light-success: #1F8A52;
+  --color-light-on-success: #FFFFFF;
+  --color-light-warning: #B87D0B;
+  --color-light-on-warning: #222222;
+  --color-light-error: #D14343;
+  --color-light-on-error: #FFFFFF;
+
+  --color-dark-background: #0E1220;
+  --color-dark-on-background: #E8EAF3;
+  --color-dark-surface: #171C2E;
+  --color-dark-on-surface: #E8EAF3;
+  --color-dark-surface-container: #1E243B;
+  --color-dark-surface-container-high: #252C47;
+  --color-dark-on-surface-variant: #8E97B3;
+  --color-dark-muted: #8E97B3;
+  --color-dark-accent: #7B88FF;
+  --color-dark-primary: #7B88FF;
+  --color-dark-on-primary: #0E1220;
+  --color-dark-primary-container: #262F66;
+  --color-dark-on-primary-container: #DCE0FF;
+  --color-dark-outline: #2C3450;
+  --color-dark-outline-variant: #232A40;
+  --color-dark-grey-line: #5A647E;
+  --color-dark-green-line: #3DD68C;
+  --color-dark-gold-line: #FFC947;
+  --color-dark-fog: #232A40;
+  --color-dark-success: #3DD68C;
+  --color-dark-on-success: #0E1220;
+  --color-dark-warning: #FFC947;
+  --color-dark-on-warning: #0E1220;
+  --color-dark-error: #FF6B6B;
+  --color-dark-on-error: #0E1220;
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-title: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@keyframes pulseTravel {
+  0% { stroke-dashoffset: 48; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes floatRise {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes landmarkShimmer {
+  0%, 100% { opacity: 0.78; transform: translateY(0px); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+
+@keyframes buildingSpawn {
+  0% { opacity: 0; transform: translateY(12px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.line-pulse {
+  stroke-dasharray: 6 6;
+  animation: pulseTravel 1.2s linear infinite;
+}
+
+.building-rise {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: floatRise 3.2s ease-in-out infinite;
+}
+
+.landmark-crown {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: landmarkShimmer 2.4s ease-in-out infinite;
+}
+
+.building-spawn-anim {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: buildingSpawn 400ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-pulse,
+  .building-rise,
+  .landmark-crown,
+  .building-spawn-anim {
+    animation: none;
+  }
+}
+
+.city-grid-bg {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(154, 163, 184, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(154, 163, 184, 0.12) 1px, transparent 1px);
+}
+
+html.dark .city-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(90, 100, 126, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(90, 100, 126, 0.16) 1px, transparent 1px);
+}

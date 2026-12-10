@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@vedant&#39;s City — AlgoCity</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72cd2cfe3089588d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'window-lit': '#FFD66B',
+        'light-background': '#F6F7FB',
+        'light-on-background': '#151826',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#151826',
+        'light-surface-container': '#EEF0F7',
+        'light-surface-container-high': '#E4E7F1',
+        'light-on-surface-variant': '#667089',
+        'light-muted': '#667089',
+        'light-accent': '#5B6CFF',
+        'light-primary': '#4353E8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EBFF',
+        'light-on-primary-container': '#16207A',
+        'light-outline': '#D0D5E2',
+        'light-outline-variant': '#E2E6F0',
+        'light-grey-line': '#9AA3B8',
+        'light-green-line': '#2EB872',
+        'light-gold-line': '#E8A317',
+        'light-fog': '#D9DEEA',
+        'light-success': '#1F8A52',
+        'light-on-success': '#0B0B0B',
+        'light-warning': '#B87D0B',
+        'light-on-warning': '#222222',
+        'light-error': '#D14343',
+        'light-on-error': '#FFFFFF',
+        'dark-background': '#0E1220',
+        'dark-on-background': '#E8EAF3',
+        'dark-surface': '#171C2E',
+        'dark-on-surface': '#E8EAF3',
+        'dark-surface-container': '#1E243B',
+        'dark-surface-container-high': '#252C47',
+        'dark-on-surface-variant': '#8E97B3',
+        'dark-muted': '#8E97B3',
+        'dark-accent': '#7B88FF',
+        'dark-primary': '#7B88FF',
+        'dark-on-primary': '#0E1220',
+        'dark-primary-container': '#262F66',
+        'dark-on-primary-container': '#DCE0FF',
+        'dark-outline': '#2C3450',
+        'dark-outline-variant': '#232A40',
+        'dark-grey-line': '#5A647E',
+        'dark-green-line': '#3DD68C',
+        'dark-gold-line': '#FFC947',
+        'dark-fog': '#232A40',
+        'dark-success': '#3DD68C',
+        'dark-on-success': '#0E1220',
+        'dark-warning': '#FFC947',
+        'dark-on-warning': '#0E1220',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#0E1220',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-slide': '250ms',
+        'building-spawn': '400ms',
+        'line-draw': '600ms',
+        'pulse-travel': '1200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-slide': '0ms',
+        'building-spawn': '0ms',
+        'line-draw': '0ms',
+        'pulse-travel': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'building-spawn': 'ease-out',
+        'line-draw': 'ease-out',
+        'pulse-travel': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Visitor Header -->
+    <header class="bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-6xl mx-auto px-lg xl:px-xl py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <span class="inline-flex items-center justify-center w-2xl h-2xl rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-title text-title-md">VP</span>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-sm">
+              <h1 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">@vedant</h1>
+              <span class="px-sm py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">24 Buildings · 2 Landmarks</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Building clean graph &amp; DP skylines in Python · 12d streak</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm">
+          <button type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[18px] text-light-gold-line dark:text-dark-gold-line" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">celebration</span>
+            <span>Cheer (14)</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+            <span>Copy link</span>
+          </button>
+          <a href="../onboarding/Onboarding.html" class="inline-flex items-center gap-xs px-lg py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">
+            <span>Build your own city</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-lg xl:px-xl py-xl flex flex-col gap-xl">
+
+      <!-- Badges Strip -->
+      <div class="flex flex-wrap items-center gap-sm">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Earned badges:</span>
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[14px] text-light-gold-line dark:text-dark-gold-line" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+          District Architect
+        </span>
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[14px] text-light-green-line dark:text-dark-green-line" aria-hidden="true">bolt</span>
+          10x Optimizer
+        </span>
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[14px] text-light-primary dark:text-dark-primary" aria-hidden="true">local_fire_department</span>
+          7-Day Builder
+        </span>
+      </div>
+
+      <!-- Read-Only Public City Canvas -->
+      <section aria-label="Public city canvas" class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-xl flex flex-col items-center justify-center min-h-[360px]">
+        <svg viewBox="0 0 760 360" class="w-full max-w-3xl h-auto" role="img" aria-label="Read-only isometric city of @vedant">
+          <polygon points="100,220 380,85 660,220 380,340" class="fill-light-background dark:fill-dark-background stroke-light-outline dark:stroke-dark-outline" stroke-width="1.5"></polygon>
+          <path d="M 240,210 L 380,185 L 510,220" class="stroke-light-gold-line dark:stroke-dark-gold-line" stroke-width="3.5" fill="none"></path>
+          <path d="M 380,185 L 430,145" class="stroke-light-green-line dark:stroke-dark-green-line" stroke-width="3" fill="none"></path>
+          <!-- Landmark -->
+          <polygon points="218,210 240,221 240,120 218,109" class="fill-light-primary dark:fill-dark-primary"></polygon>
+          <polygon points="240,221 262,210 262,109 240,120" class="fill-light-accent dark:fill-dark-accent opacity-85"></polygon>
+          <polygon points="218,109 240,98 262,109 240,120" class="fill-light-gold-line dark:fill-dark-gold-line"></polygon>
+          <!-- Tower -->
+          <polygon points="358,185 380,196 380,105 358,94" class="fill-light-primary dark:fill-dark-primary"></polygon>
+          <polygon points="380,196 402,185 402,94 380,105" class="fill-light-accent dark:fill-dark-accent opacity-85"></polygon>
+          <!-- Skyscraper -->
+          <polygon points="488,220 510,231 510,135 488,124" class="fill-light-green-line dark:fill-dark-green-line"></polygon>
+          <polygon points="510,231 532,220 532,124 510,135" class="fill-light-success dark:fill-dark-success opacity-80"></polygon>
+        </svg>
+      </section>
+
+      <!-- Highlights Row: Top 3 Optimizations -->
+      <section aria-label="Top optimizations" class="flex flex-col gap-md">
+        <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Top optimization stories</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col gap-sm">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Dijkstra Skyscraper</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">O(V²) → O(E log V) · 22 ms</span>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Switched to a binary min-heap priority queue for sparse graphs.</p>
+          </article>
+          <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col gap-sm">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">BFS Tower</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">O(n²) → O(V + E) · 18 ms</span>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Replaced list pop(0) with collections.deque for O(1) pops.</p>
+          </article>
+          <article class="h-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col gap-sm">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Knapsack Tower</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">O(2ⁿ) → O(nW) · 29 ms</span>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance">Collapsed 2D DP table into a 1D reachable-sum set.</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

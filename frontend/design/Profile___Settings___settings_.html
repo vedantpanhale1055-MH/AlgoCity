@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Settings — AlgoCity</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72cd2cfe3089588d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'window-lit': '#FFD66B',
+        'light-background': '#F6F7FB',
+        'light-on-background': '#151826',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#151826',
+        'light-surface-container': '#EEF0F7',
+        'light-surface-container-high': '#E4E7F1',
+        'light-on-surface-variant': '#667089',
+        'light-muted': '#667089',
+        'light-accent': '#5B6CFF',
+        'light-primary': '#4353E8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EBFF',
+        'light-on-primary-container': '#16207A',
+        'light-outline': '#D0D5E2',
+        'light-outline-variant': '#E2E6F0',
+        'light-grey-line': '#9AA3B8',
+        'light-green-line': '#2EB872',
+        'light-gold-line': '#E8A317',
+        'light-fog': '#D9DEEA',
+        'light-success': '#1F8A52',
+        'light-on-success': '#0B0B0B',
+        'light-warning': '#B87D0B',
+        'light-on-warning': '#222222',
+        'light-error': '#D14343',
+        'light-on-error': '#FFFFFF',
+        'dark-background': '#0E1220',
+        'dark-on-background': '#E8EAF3',
+        'dark-surface': '#171C2E',
+        'dark-on-surface': '#E8EAF3',
+        'dark-surface-container': '#1E243B',
+        'dark-surface-container-high': '#252C47',
+        'dark-on-surface-variant': '#8E97B3',
+        'dark-muted': '#8E97B3',
+        'dark-accent': '#7B88FF',
+        'dark-primary': '#7B88FF',
+        'dark-on-primary': '#0E1220',
+        'dark-primary-container': '#262F66',
+        'dark-on-primary-container': '#DCE0FF',
+        'dark-outline': '#2C3450',
+        'dark-outline-variant': '#232A40',
+        'dark-grey-line': '#5A647E',
+        'dark-green-line': '#3DD68C',
+        'dark-gold-line': '#FFC947',
+        'dark-fog': '#232A40',
+        'dark-success': '#3DD68C',
+        'dark-on-success': '#0E1220',
+        'dark-warning': '#FFC947',
+        'dark-on-warning': '#0E1220',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#0E1220',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-slide': '250ms',
+        'building-spawn': '400ms',
+        'line-draw': '600ms',
+        'pulse-travel': '1200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-slide': '0ms',
+        'building-spawn': '0ms',
+        'line-draw': '0ms',
+        'pulse-travel': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'building-spawn': 'ease-out',
+        'line-draw': 'ease-out',
+        'pulse-travel': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Top Nav Shell -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1600px] mx-auto px-lg xl:px-xl h-3xl flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-2xl">
+          <a href="../my-city/MyCity.html" class="flex items-center gap-sm rounded">
+            <span class="inline-flex items-center justify-center w-2xl h-2xl rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_city</span>
+            </span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">AlgoCity</span>
+          </a>
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-xs">
+            <a href="../problem-list/ProblemList.html" class="px-md py-sm rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span data-design-text-token="label-lg">Problems</span>
+            </a>
+            <a href="../my-city/MyCity.html" class="px-md py-sm rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span data-design-text-token="label-lg">My City</span>
+            </a>
+            <a href="../daily-challenge/DailyChallenge.html" class="px-md py-sm rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span data-design-text-token="label-lg">Daily</span>
+            </a>
+            <a href="../leaderboard/Leaderboard.html" class="px-md py-sm rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span data-design-text-token="label-lg">Leaderboard</span>
+            </a>
+            <a href="../settings/Settings.html" aria-current="page" class="px-md py-sm rounded font-label text-label-lg bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+              <span data-design-text-token="label-lg">Profile</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <a href="../settings/Settings.html" class="inline-flex items-center gap-sm pl-xs pr-md py-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="inline-flex items-center justify-center w-xl h-xl rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">VP</span>
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hidden sm:inline" data-design-text-token="label-sm">@vedant</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-lg xl:px-xl py-2xl flex flex-col gap-xl">
+
+      <div>
+        <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Profile &amp; Settings</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Manage your GitHub identity, coding defaults, and public city privacy.</p>
+      </div>
+
+      <!-- Account (GitHub) -->
+      <section class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-xl flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <span class="inline-flex items-center justify-center w-2xl h-2xl rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-title text-title-md">VP</span>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Vedant Panhale (@vedant)</span>
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Connected via GitHub</span>
+          </div>
+        </div>
+        <button type="button" class="px-md py-sm rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          Sign out
+        </button>
+      </section>
+
+      <!-- Preferred Language -->
+      <section class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-xl flex items-center justify-between gap-md">
+        <div class="flex flex-col">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Preferred language</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Pre-selected when you open a new problem.</p>
+        </div>
+        <select aria-label="Preferred language" class="rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-sm pl-md pr-2xl">
+          <option selected>Python 3</option>
+          <option>JavaScript</option>
+        </select>
+      </section>
+
+      <!-- Privacy -->
+      <section class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-xl flex flex-col gap-lg">
+        <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Privacy</h2>
+
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex flex-col">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Public city page (/u/vedant)</span>
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Allow recruiters and friends to explore your skyline.</span>
+          </div>
+          <input type="checkbox" checked aria-label="Public city page" class="h-lg w-lg rounded border-light-outline text-light-primary focus:ring-light-accent">
+        </div>
+
+        <div class="flex items-center justify-between gap-md pt-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-col">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Default code visibility</span>
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Show accepted solutions on your public city by default.</span>
+          </div>
+          <input type="checkbox" checked aria-label="Default code visibility" class="h-lg w-lg rounded border-light-outline text-light-primary focus:ring-light-accent">
+        </div>
+      </section>
+
+      <!-- Notifications -->
+      <section class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-xl flex items-center justify-between gap-md">
+        <div class="flex flex-col">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Daily reminder</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Gentle nudge when a new Daily Challenge opens.</p>
+        </div>
+        <input type="checkbox" aria-label="Daily reminder" class="h-lg w-lg rounded border-light-outline text-light-primary focus:ring-light-accent">
+      </section>
+
+      <!-- Delete Account (isolated at bottom) -->
+      <section class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-error dark:border-dark-error p-xl flex items-center justify-between gap-md">
+        <div class="flex flex-col">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Delete account</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Permanently remove your city, buildings, and submissions.</p>
+        </div>
+        <button type="button" class="px-md py-sm rounded bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error font-label text-label-lg shrink-0">
+          Delete account
+        </button>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

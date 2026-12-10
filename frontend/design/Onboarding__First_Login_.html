@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to AlgoCity — Onboarding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72cd2cfe3089588d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'window-lit': '#FFD66B',
+        'light-background': '#F6F7FB',
+        'light-on-background': '#151826',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#151826',
+        'light-surface-container': '#EEF0F7',
+        'light-surface-container-high': '#E4E7F1',
+        'light-on-surface-variant': '#667089',
+        'light-muted': '#667089',
+        'light-accent': '#5B6CFF',
+        'light-primary': '#4353E8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EBFF',
+        'light-on-primary-container': '#16207A',
+        'light-outline': '#D0D5E2',
+        'light-outline-variant': '#E2E6F0',
+        'light-grey-line': '#9AA3B8',
+        'light-green-line': '#2EB872',
+        'light-gold-line': '#E8A317',
+        'light-fog': '#D9DEEA',
+        'light-success': '#1F8A52',
+        'light-on-success': '#0B0B0B',
+        'light-warning': '#B87D0B',
+        'light-on-warning': '#222222',
+        'light-error': '#D14343',
+        'light-on-error': '#FFFFFF',
+        'dark-background': '#0E1220',
+        'dark-on-background': '#E8EAF3',
+        'dark-surface': '#171C2E',
+        'dark-on-surface': '#E8EAF3',
+        'dark-surface-container': '#1E243B',
+        'dark-surface-container-high': '#252C47',
+        'dark-on-surface-variant': '#8E97B3',
+        'dark-muted': '#8E97B3',
+        'dark-accent': '#7B88FF',
+        'dark-primary': '#7B88FF',
+        'dark-on-primary': '#0E1220',
+        'dark-primary-container': '#262F66',
+        'dark-on-primary-container': '#DCE0FF',
+        'dark-outline': '#2C3450',
+        'dark-outline-variant': '#232A40',
+        'dark-grey-line': '#5A647E',
+        'dark-green-line': '#3DD68C',
+        'dark-gold-line': '#FFC947',
+        'dark-fog': '#232A40',
+        'dark-success': '#3DD68C',
+        'dark-on-success': '#0E1220',
+        'dark-warning': '#FFC947',
+        'dark-on-warning': '#0E1220',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#0E1220',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-slide': '250ms',
+        'building-spawn': '400ms',
+        'line-draw': '600ms',
+        'pulse-travel': '1200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-slide': '0ms',
+        'building-spawn': '0ms',
+        'line-draw': '0ms',
+        'pulse-travel': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'building-spawn': 'ease-out',
+        'line-draw': 'ease-out',
+        'pulse-travel': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen flex flex-col items-center justify-center p-lg xl:p-2xl relative overflow-hidden">
+
+    <!-- Subtle Empty City Preview Background (small plot with fog and 2 ghost buildings) -->
+    <div aria-hidden="true" class="w-full max-w-3xl mb-xl rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-lg flex items-center justify-between gap-lg">
+      <div class="flex flex-col gap-xs">
+        <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Your starter plot</span>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Two ghost buildings are waiting in Arrays &amp; Hashing. Solve your first problem to place one.</p>
+      </div>
+      <svg viewBox="0 0 220 110" class="w-48 h-auto shrink-0">
+        <polygon points="15,65 110,18 205,65 110,104" class="fill-light-fog dark:fill-dark-fog opacity-70 stroke-light-outline dark:stroke-dark-outline" stroke-width="1.5" stroke-dasharray="4 3"></polygon>
+        <polygon points="65,65 82,56 99,65 82,74" class="fill-light-surface dark:fill-dark-surface stroke-light-grey-line dark:stroke-dark-grey-line" stroke-width="1.5" stroke-dasharray="3 3"></polygon>
+        <polygon points="65,65 82,74 82,42 65,33" class="fill-light-surface dark:fill-dark-surface opacity-70 stroke-light-grey-line dark:stroke-dark-grey-line" stroke-width="1" stroke-dasharray="3 3"></polygon>
+        <polygon points="122,55 138,47 154,55 138,63" class="fill-light-surface dark:fill-dark-surface stroke-light-grey-line dark:stroke-dark-grey-line" stroke-width="1.5" stroke-dasharray="3 3"></polygon>
+        <polygon points="122,55 138,63 138,34 122,26" class="fill-light-surface dark:fill-dark-surface opacity-70 stroke-light-grey-line dark:stroke-dark-grey-line" stroke-width="1" stroke-dasharray="3 3"></polygon>
+      </svg>
+    </div>
+
+    <!-- Single Centered Onboarding Card -->
+    <main class="w-full max-w-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-2xl shadow-sm flex flex-col gap-xl">
+
+      <!-- Header + Progress Dots (3) -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-sm">
+          <span class="inline-flex items-center justify-center w-xl h-xl rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_city</span>
+          </span>
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">AlgoCity</span>
+        </div>
+
+        <div class="flex items-center gap-sm" role="progressbar" aria-valuenow="2" aria-valuemin="1" aria-valuemax="3" aria-label="Onboarding step 2 of 3">
+          <span class="w-sm h-sm rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          <span class="w-lg h-sm rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          <span class="w-sm h-sm rounded-full bg-light-outline dark:bg-dark-outline"></span>
+        </div>
+      </div>
+
+      <!-- Step Copy -->
+      <div class="flex flex-col gap-xs">
+        <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Pick your language</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+          We&#39;ll drop you straight into your first starter problem so you can place your first building right away.
+        </p>
+      </div>
+
+      <!-- Language Picker (JS / Python) -->
+      <div class="flex flex-col gap-sm">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Preferred language</span>
+        <div class="grid grid-cols-2 gap-md">
+          <button type="button" data-lang="python" class="lang-opt p-lg rounded-md bg-light-primary-container dark:bg-dark-primary-container border border-light-primary dark:border-dark-primary text-left flex flex-col gap-xs">
+            <span class="font-title text-title-md text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="title-md">Python</span>
+            <span class="font-mono text-mono-sm text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="mono-sm">Python 3.12</span>
+          </button>
+          <button type="button" data-lang="js" class="lang-opt p-lg rounded-md bg-light-background dark:bg-dark-background border border-light-outline-variant dark:border-dark-outline-variant text-left hover:border-light-primary dark:hover:border-dark-primary flex flex-col gap-xs">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">JavaScript</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Node 20</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Goal -->
+      <div class="flex flex-col gap-sm">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Goal (optional)</span>
+        <div class="grid grid-cols-2 gap-md">
+          <button type="button" class="p-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-left hover:border-light-primary dark:hover:border-dark-primary flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">work</span>
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Interview prep</span>
+          </button>
+          <button type="button" class="p-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-left hover:border-light-primary dark:hover:border-dark-primary flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">school</span>
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Learning</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Actions (Skip allowed) -->
+      <div class="flex items-center justify-between gap-md pt-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <button type="button" class="px-md py-sm rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span data-design-text-token="label-lg">Skip for now</span>
+        </button>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-xl py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">
+          <span data-design-text-token="label-lg">Start starter problem</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>
