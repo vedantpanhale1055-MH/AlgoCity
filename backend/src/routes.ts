@@ -2,21 +2,21 @@ import type { FastifyInstance } from 'fastify';
 import type { Db } from './db.js';
 
 const PROBLEM_LIST = `
-  select slug, title, difficulty, district_id as "districtId", topic_tag as "topicTag",
-         short_desc as "shortDesc", builds_name as "buildsName", algorithm_id as "algorithmId",
-         target_tier as "targetTier"
-  from problems`;
+  select p.slug, p.title, p.difficulty, p.district_id as "districtId", d.name as "districtName",
+         p.topic_tag as "topicTag", p.short_desc as "shortDesc", p.builds_name as "buildsName",
+         p.algorithm_id as "algorithmId", p.target_tier as "targetTier"
+  from problems p join districts d on d.id = p.district_id`;
 
 // Optimal solutions are never returned to clients.
 const PROBLEM_DETAIL = `
-  select slug, title, difficulty, district_id as "districtId", topic_tag as "topicTag",
-         short_desc as "shortDesc", statement, example_input as "exampleInput",
-         example_output as "exampleOutput", constraints, hint, builds_name as "buildsName",
-         algorithm_id as "algorithmId", target_tier as "targetTier",
-         starter_python as "starterPython", starter_js as "starterJs",
-         fn_name_js as "fnNameJs", fn_name_py as "fnNamePy",
-         test_cases as "testCases", total_judge_cases as "totalJudgeCases"
-  from problems where slug = $1`;
+  select p.slug, p.title, p.difficulty, p.district_id as "districtId", d.name as "districtName",
+         p.topic_tag as "topicTag", p.short_desc as "shortDesc", p.statement,
+         p.example_input as "exampleInput", p.example_output as "exampleOutput", p.constraints, p.hint,
+         p.builds_name as "buildsName", p.algorithm_id as "algorithmId", p.target_tier as "targetTier",
+         p.starter_python as "starterPython", p.starter_js as "starterJs",
+         p.fn_name_js as "fnNameJs", p.fn_name_py as "fnNamePy",
+         p.test_cases as "testCases", p.total_judge_cases as "totalJudgeCases"
+  from problems p join districts d on d.id = p.district_id where p.slug = $1`;
 
 export function registerRoutes(app: FastifyInstance, db: Db | null) {
   const need = (reply: { code: (n: number) => { send: (b: unknown) => unknown } }) =>
@@ -34,9 +34,9 @@ export function registerRoutes(app: FastifyInstance, db: Db | null) {
     if (!db) return need(reply);
     const where: string[] = [];
     const params: string[] = [];
-    if (req.query.district) { params.push(req.query.district); where.push(`district_id = $${params.length}`); }
-    if (req.query.difficulty) { params.push(req.query.difficulty); where.push(`difficulty = $${params.length}`); }
-    const sql = `${PROBLEM_LIST}${where.length ? ' where ' + where.join(' and ') : ''} order by title`;
+    if (req.query.district) { params.push(req.query.district); where.push(`p.district_id = $${params.length}`); }
+    if (req.query.difficulty) { params.push(req.query.difficulty); where.push(`p.difficulty = $${params.length}`); }
+    const sql = `${PROBLEM_LIST}${where.length ? ' where ' + where.join(' and ') : ''} order by p.title`;
     return (await db.query(sql, params)).rows;
   });
 

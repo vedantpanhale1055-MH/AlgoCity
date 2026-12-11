@@ -1,8 +1,14 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { apiEnabled, apiGet } from '../api';
 import { TopNav } from '../components/TopNav';
 import { useAlgoCity } from '../context/AlgoCityContext';
 import { PROBLEMS } from '../data/cityData';
-import { Difficulty, DistrictId } from '../types/algocity';
+import { Difficulty, DistrictId, Problem } from '../types/algocity';
+
+type ProblemSummary = Pick<
+  Problem,
+  'slug' | 'title' | 'difficulty' | 'districtId' | 'districtName' | 'topicTag' | 'shortDesc' | 'buildsName' | 'targetTier'
+>;
 
 export const ProblemListPage: React.FC = () => {
   const { navigate, buildings } = useAlgoCity();
@@ -10,6 +16,25 @@ export const ProblemListPage: React.FC = () => {
   const [difficultyFilter, setDifficultyFilter] = useState<'all' | Difficulty>('all');
   const [showUnsolved, setShowUnsolved] = useState(true);
   const [showBuilt, setShowBuilt] = useState(true);
+  const [problems, setProblems] = useState<ProblemSummary[]>(PROBLEMS);
+  const [fromApi, setFromApi] = useState(false);
+
+  // Load the catalog from the backend; keep built-in demo data if it is unreachable.
+  useEffect(() => {
+    if (!apiEnabled) return;
+    let cancelled = false;
+    apiGet<ProblemSummary[]>('/problems')
+      .then((rows) => {
+        if (!cancelled && rows.length > 0) {
+          setProblems(rows);
+          setFromApi(true);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const builtBySlug = useMemo(() => {
     const map = new Map<string, (typeof buildings)[number]>();
@@ -18,7 +43,7 @@ export const ProblemListPage: React.FC = () => {
   }, [buildings]);
 
   const filteredProblems = useMemo(() => {
-    return PROBLEMS.filter((p) => {
+    return problems.filter((p) => {
       if (districtFilter !== 'all' && p.districtId !== districtFilter) return false;
       if (difficultyFilter !== 'all' && p.difficulty !== difficultyFilter) return false;
       const isBuilt = builtBySlug.has(p.slug);
@@ -26,11 +51,11 @@ export const ProblemListPage: React.FC = () => {
       if (isBuilt && !showBuilt) return false;
       return true;
     });
-  }, [districtFilter, difficultyFilter, showUnsolved, showBuilt, builtBySlug]);
+  }, [problems, districtFilter, difficultyFilter, showUnsolved, showBuilt, builtBySlug]);
 
   const recommended = useMemo(() => {
-    return PROBLEMS.find((p) => !builtBySlug.has(p.slug)) ?? PROBLEMS[0];
-  }, [builtBySlug]);
+    return problems.find((p) => !builtBySlug.has(p.slug)) ?? problems[0];
+  }, [problems, builtBySlug]);
 
   const districtOptions: { id: 'all' | DistrictId; label: string }[] = [
     { id: 'all', label: 'All districts' },
@@ -155,7 +180,7 @@ export const ProblemListPage: React.FC = () => {
                 Choose what to build next
               </h1>
               <p className="text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Showing {filteredProblems.length} {filteredProblems.length === 1 ? 'problem' : 'problems'} · Graph &amp; DP districts highlighted
+                Showing {filteredProblems.length} {filteredProblems.length === 1 ? 'problem' : 'problems'} · Graph &amp; DP districts highlighted{fromApi ? ' · live from API' : ''}
               </p>
             </div>
           </div>

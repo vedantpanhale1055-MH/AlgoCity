@@ -7,6 +7,7 @@ import React from 'react';
 import { ShareDialogModal } from './components/ShareDialogModal';
 import { TimelapseReplayOverlay } from './components/TimelapseReplayOverlay';
 import { AlgoCityProvider, useAlgoCity } from './context/AlgoCityContext';
+import { AuthProvider } from './context/AuthContext';
 import { BadgesPage } from './pages/BadgesPage';
 import { DailyChallengePage } from './pages/DailyChallengePage';
 import { LandingPage } from './pages/LandingPage';
@@ -45,10 +46,12 @@ const RouteView: React.FC = () => {
 
 export default function App() {
   return (
-    <AlgoCityProvider>
-      <RouteView />
-      <ShareDialogModal />
-      <TimelapseReplayOverlay />
-    </AlgoCityProvider>
+    <AuthProvider>
+      <AlgoCityProvider>
+        <RouteView />
+        <ShareDialogModal />
+        <TimelapseReplayOverlay />
+      </AlgoCityProvider>
+    </AuthProvider>
   );
 }

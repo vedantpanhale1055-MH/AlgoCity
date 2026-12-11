@@ -1,5 +1,6 @@
 import React from 'react';
 import { useAlgoCity } from '../context/AlgoCityContext';
+import { useAuth } from '../context/AuthContext';
 
 interface TopNavProps {
   active?: 'problems' | 'city' | 'daily' | 'leaderboard' | 'profile';
@@ -8,6 +9,7 @@ interface TopNavProps {
 
 export const TopNav: React.FC<TopNavProps> = ({ active, showThemeToggle = true }) => {
   const { navigate, darkMode, toggleDarkMode, settings } = useAlgoCity();
+  const auth = useAuth();
 
   const navItems: { id: TopNavProps['active']; label: string; path: string }[] = [
     { id: 'problems', label: 'Problems', path: '/problems' },
@@ -79,18 +81,57 @@ export const TopNav: React.FC<TopNavProps> = ({ active, showThemeToggle = true }
             </button>
           )}
 
-          <button
-            type="button"
-            onClick={() => navigate('/settings')}
-            className="inline-flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-150 whitespace-nowrap shrink-0"
-          >
-            <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-[12px] font-medium">
-              {settings.initials}
-            </span>
-            <span className="text-[12px] font-medium text-light-on-surface dark:text-dark-on-surface hidden sm:inline">
-              @{settings.handle}
-            </span>
-          </button>
+          {auth.user ? (
+            <>
+              <button
+                type="button"
+                onClick={() => navigate('/settings')}
+                className="inline-flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-150 whitespace-nowrap shrink-0"
+              >
+                {auth.user.avatarUrl ? (
+                  <img src={auth.user.avatarUrl} alt="" className="w-6 h-6 rounded-full" />
+                ) : (
+                  <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-[12px] font-medium">
+                    {auth.user.handle.slice(0, 2).toUpperCase()}
+                  </span>
+                )}
+                <span className="text-[12px] font-medium text-light-on-surface dark:text-dark-on-surface hidden sm:inline">
+                  @{auth.user.handle}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => void auth.signOut()}
+                className="px-3 py-1.5 rounded text-[12px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container whitespace-nowrap shrink-0"
+              >
+                Sign out
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => navigate('/settings')}
+                className="inline-flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-150 whitespace-nowrap shrink-0"
+              >
+                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-[12px] font-medium">
+                  {settings.initials}
+                </span>
+                <span className="text-[12px] font-medium text-light-on-surface dark:text-dark-on-surface hidden sm:inline">
+                  @{settings.handle}
+                </span>
+              </button>
+              {auth.available && !auth.loading && (
+                <button
+                  type="button"
+                  onClick={auth.signIn}
+                  className="px-3 py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-[12px] font-medium whitespace-nowrap shrink-0 hover:opacity-90 transition-opacity"
+                >
+                  Sign in with GitHub
+                </button>
+              )}
+            </>
+          )}
         </div>
       </div>
 
