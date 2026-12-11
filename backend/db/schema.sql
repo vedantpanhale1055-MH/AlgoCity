@@ -59,3 +59,22 @@ create table if not exists badges (
 
 create index if not exists problems_district_idx   on problems (district_id);
 create index if not exists problems_difficulty_idx on problems (difficulty);
+
+-- Users and sessions (GitHub login)
+create table if not exists users (
+  id           uuid primary key default gen_random_uuid(),
+  github_id    bigint not null unique,
+  handle       text not null unique,
+  display_name text not null,
+  avatar_url   text,
+  created_at   timestamptz not null default now()
+);
+
+create table if not exists sessions (
+  id         text primary key,
+  user_id    uuid not null references users(id) on delete cascade,
+  expires_at timestamptz not null,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists sessions_user_idx on sessions (user_id);

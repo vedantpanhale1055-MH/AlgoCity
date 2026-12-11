@@ -1,8 +1,10 @@
 import 'dotenv/config';
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
+import cookie from '@fastify/cookie';
 import { pool } from './db.js';
 import { registerRoutes } from './routes.js';
+import { registerAuth } from './auth.js';
 
 const app = Fastify({ logger: true });
 
@@ -10,6 +12,8 @@ await app.register(cors, {
   origin: (process.env.CORS_ORIGIN ?? 'http://localhost:3000').split(','),
   credentials: true,
 });
+
+await app.register(cookie);
 
 app.get('/health', async () => ({ status: 'ok', service: 'algocity-backend' }));
 
@@ -25,6 +29,7 @@ app.get('/health/db', async (_req, reply) => {
 });
 
 registerRoutes(app, pool);
+registerAuth(app, pool);
 
 const port = Number(process.env.PORT ?? 4000);
 await app.listen({ port, host: '0.0.0.0' });
