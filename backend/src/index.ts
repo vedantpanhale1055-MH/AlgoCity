@@ -2,6 +2,7 @@ import 'dotenv/config';
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import { pool } from './db.js';
+import { registerRoutes } from './routes.js';
 
 const app = Fastify({ logger: true });
 
@@ -22,6 +23,8 @@ app.get('/health/db', async (_req, reply) => {
     return reply.code(503).send({ status: 'db_error' });
   }
 });
+
+registerRoutes(app, pool);
 
 const port = Number(process.env.PORT ?? 4000);
 await app.listen({ port, host: '0.0.0.0' });

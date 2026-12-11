@@ -1,0 +1,716 @@
+{
+  "districts": [
+    {
+      "id": "arrays",
+      "name": "Arrays & Hashing",
+      "subtitle": "Landmark · Two Sum Spire",
+      "totalPlots": 8,
+      "sortOrder": 0
+    },
+    {
+      "id": "graph",
+      "name": "Graph District",
+      "subtitle": "3 empty plots left",
+      "totalPlots": 12,
+      "sortOrder": 1
+    },
+    {
+      "id": "dp",
+      "name": "DP & Memoization",
+      "subtitle": "2 optimization upgrades",
+      "totalPlots": 10,
+      "sortOrder": 2
+    },
+    {
+      "id": "trees",
+      "name": "Trees & Tries",
+      "subtitle": "Growing · 6 plots in fog",
+      "totalPlots": 8,
+      "sortOrder": 3
+    },
+    {
+      "id": "greedy",
+      "name": "Greedy & Intervals",
+      "subtitle": "Under fog · Solve 1 to clear",
+      "totalPlots": 6,
+      "sortOrder": 4
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "topological-tower",
+      "name": "Topological Tower",
+      "districtId": "graph",
+      "problemSlug": "course-schedule-ii"
+    },
+    {
+      "id": "bfs-tower",
+      "name": "BFS Tower",
+      "districtId": "graph",
+      "problemSlug": "binary-tree-level-order"
+    },
+    {
+      "id": "word-ladder",
+      "name": "Bidirectional Spire",
+      "districtId": "graph",
+      "problemSlug": "word-ladder"
+    },
+    {
+      "id": "two-sum",
+      "name": "Two Sum Spire",
+      "districtId": "arrays",
+      "problemSlug": "two-sum"
+    },
+    {
+      "id": "dfs-house",
+      "name": "DFS House",
+      "districtId": "graph",
+      "problemSlug": "number-of-islands"
+    },
+    {
+      "id": "knapsack",
+      "name": "Knapsack Tower",
+      "districtId": "dp",
+      "problemSlug": "partition-equal-subset-sum"
+    },
+    {
+      "id": "interval-pavilion",
+      "name": "Interval Pavilion",
+      "districtId": "greedy",
+      "problemSlug": "merge-intervals"
+    },
+    {
+      "id": "dijkstra",
+      "name": "Dijkstra Skyscraper",
+      "districtId": "graph",
+      "problemSlug": "network-delay-time"
+    }
+  ],
+  "problems": [
+    {
+      "slug": "course-schedule-ii",
+      "title": "Course Schedule II",
+      "difficulty": "Medium",
+      "districtId": "graph",
+      "topicTag": "Topological Sort",
+      "shortDesc": "Find a valid topological ordering of courses given prerequisite pairs.",
+      "statement": "There are a total of numCourses courses you have to take, labeled from 0 to numCourses - 1. Given an array prerequisites where [a, b] means you must take b before a, return any valid ordering of courses. If it is impossible to finish all courses, return an empty array.",
+      "exampleInput": "numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]",
+      "exampleOutput": "[0, 2, 1, 3]",
+      "constraints": [
+        "1 <= numCourses <= 2000",
+        "0 <= prerequisites.length <= numCourses * (numCourses - 1)"
+      ],
+      "hint": "Track in-degrees for each node and start a BFS queue with all courses that have in-degree 0.",
+      "buildsName": "Topological Tower",
+      "algorithmId": "topological-tower",
+      "targetTier": "Tower",
+      "starterPython": "from collections import deque\n\ndef findOrder(numCourses: int, prerequisites: list[list[int]]) -> list[int]:\n    adj = [[] for _ in range(numCourses)]\n    indeg = [0] * numCourses\n    for a, b in prerequisites:\n        adj[b].append(a)\n        indeg[a] += 1\n\n    q = deque(i for i in range(numCourses) if indeg[i] == 0)\n    order = []\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                q.append(v)\n    return order if len(order) == numCourses else []",
+      "optimalPython": "from collections import deque\n\ndef findOrder(numCourses: int, prerequisites: list[list[int]]) -> list[int]:\n    adj = [[] for _ in range(numCourses)]\n    indeg = [0] * numCourses\n    for a, b in prerequisites:\n        adj[b].append(a)\n        indeg[a] += 1\n\n    q = deque(i for i in range(numCourses) if indeg[i] == 0)\n    order = []\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                q.append(v)\n    return order if len(order) == numCourses else []",
+      "starterJs": "function findOrder(numCourses, prerequisites) {\n  const adj = Array.from({ length: numCourses }, () => []);\n  const indeg = Array(numCourses).fill(0);\n  for (const [a, b] of prerequisites) {\n    adj[b].push(a);\n    indeg[a]++;\n  }\n  const q = [];\n  for (let i = 0; i < numCourses; i++) {\n    if (indeg[i] === 0) q.push(i);\n  }\n  const order = [];\n  let head = 0;\n  while (head < q.length) {\n    const u = q[head++];\n    order.push(u);\n    for (const v of adj[u]) {\n      if (--indeg[v] === 0) q.push(v);\n    }\n  }\n  return order.length === numCourses ? order : [];\n}",
+      "optimalJs": "function findOrder(numCourses, prerequisites) {\n  const adj = Array.from({ length: numCourses }, () => []);\n  const indeg = Array(numCourses).fill(0);\n  for (const [a, b] of prerequisites) {\n    adj[b].push(a);\n    indeg[a]++;\n  }\n  const q = [];\n  for (let i = 0; i < numCourses; i++) {\n    if (indeg[i] === 0) q.push(i);\n  }\n  const order = [];\n  let head = 0;\n  while (head < q.length) {\n    const u = q[head++];\n    order.push(u);\n    for (const v of adj[u]) {\n      if (--indeg[v] === 0) q.push(v);\n    }\n  }\n  return order.length === numCourses ? order : [];\n}",
+      "fnNameJs": "findOrder",
+      "fnNamePy": "findOrder",
+      "testCases": [
+        {
+          "label": "Case 1 · Diamond DAG",
+          "inputDisplay": "4, [[1,0],[2,0],[3,1],[3,2]]",
+          "args": [
+            4,
+            [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          ],
+          "expectedDisplay": "[0, 1, 2, 3] (or [0, 2, 1, 3])"
+        },
+        {
+          "label": "Case 2 · Simple pair",
+          "inputDisplay": "2, [[1,0]]",
+          "args": [
+            2,
+            [
+              [
+                1,
+                0
+              ]
+            ]
+          ],
+          "expectedDisplay": "[0, 1]"
+        },
+        {
+          "label": "Case 3 · Cycle detection",
+          "inputDisplay": "2, [[1,0],[0,1]]",
+          "args": [
+            2,
+            [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "expectedDisplay": "[]"
+        }
+      ],
+      "totalJudgeCases": 45
+    },
+    {
+      "slug": "binary-tree-level-order",
+      "title": "Binary Tree Level Order Traversal",
+      "difficulty": "Medium",
+      "districtId": "graph",
+      "topicTag": "Breadth-First Search",
+      "shortDesc": "Return level-by-level node values using breadth-first traversal.",
+      "statement": "Given the root of a binary tree, return the level order traversal of its nodes values (i.e., from left to right, level by level).",
+      "exampleInput": "root = [3,9,20,null,null,15,7]",
+      "exampleOutput": "[[3],[9,20],[15,7]]",
+      "constraints": [
+        "0 <= Number of nodes <= 2000",
+        "-1000 <= Node.val <= 1000"
+      ],
+      "hint": "Use a FIFO deque and measure len(q) at the start of each level.",
+      "buildsName": "BFS Tower",
+      "algorithmId": "bfs-tower",
+      "targetTier": "Skyscraper",
+      "starterPython": "from collections import deque\n\ndef levelOrder(root):\n    if not root:\n        return []\n    q, res = deque([root]), []\n    while q:\n        level = [q.popleft() for _ in range(len(q))]\n        res.append([n.val for n in level])\n        for n in level:\n            if n.left: q.append(n.left)\n            if n.right: q.append(n.right)\n    return res",
+      "optimalPython": "from collections import deque\n\ndef levelOrder(root):\n    if not root:\n        return []\n    q, res = deque([root]), []\n    while q:\n        level = [q.popleft() for _ in range(len(q))]\n        res.append([n.val for n in level])\n        for n in level:\n            if n.left: q.append(n.left)\n            if n.right: q.append(n.right)\n    return res",
+      "starterJs": "function levelOrder(root) {\n  if (!root) return [];\n  const res = [];\n  const q = [root];\n  let head = 0;\n  while (head < q.length) {\n    const size = q.length - head;\n    const level = [];\n    for (let i = 0; i < size; i++) {\n      const node = q[head++];\n      level.push(node.val);\n      if (node.left) q.push(node.left);\n      if (node.right) q.push(node.right);\n    }\n    res.push(level);\n  }\n  return res;\n}",
+      "optimalJs": "function levelOrder(root) {\n  if (!root) return [];\n  const res = [];\n  const q = [root];\n  let head = 0;\n  while (head < q.length) {\n    const size = q.length - head;\n    const level = [];\n    for (let i = 0; i < size; i++) {\n      const node = q[head++];\n      level.push(node.val);\n      if (node.left) q.push(node.left);\n      if (node.right) q.push(node.right);\n    }\n    res.push(level);\n  }\n  return res;\n}",
+      "fnNameJs": "levelOrder",
+      "fnNamePy": "levelOrder",
+      "testCases": [
+        {
+          "label": "Case 1 · Balanced levels",
+          "inputDisplay": "{val:3, left:{val:9}, right:{val:20, left:{val:15}, right:{val:7}}}",
+          "args": [
+            {
+              "val": 3,
+              "left": {
+                "val": 9
+              },
+              "right": {
+                "val": 20,
+                "left": {
+                  "val": 15
+                },
+                "right": {
+                  "val": 7
+                }
+              }
+            }
+          ],
+          "expectedDisplay": "[[3],[9,20],[15,7]]"
+        },
+        {
+          "label": "Case 2 · Single node",
+          "inputDisplay": "{val:1}",
+          "args": [
+            {
+              "val": 1
+            }
+          ],
+          "expectedDisplay": "[[1]]"
+        },
+        {
+          "label": "Case 3 · Empty tree",
+          "inputDisplay": "null",
+          "args": [
+            null
+          ],
+          "expectedDisplay": "[]"
+        }
+      ],
+      "totalJudgeCases": 34
+    },
+    {
+      "slug": "word-ladder",
+      "title": "Word Ladder",
+      "difficulty": "Hard",
+      "districtId": "graph",
+      "topicTag": "Bidirectional BFS",
+      "shortDesc": "Shortest transformation sequence from beginWord to endWord.",
+      "statement": "Given two words, beginWord and endWord, and a dictionary wordList, return the number of words in the shortest transformation sequence from beginWord to endWord, changing only one letter at a time.",
+      "exampleInput": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]",
+      "exampleOutput": "5",
+      "constraints": [
+        "1 <= beginWord.length <= 10",
+        "1 <= wordList.length <= 5000"
+      ],
+      "hint": "Expand from both beginWord and endWord simultaneously, always stepping from the smaller frontier.",
+      "buildsName": "Bidirectional Spire",
+      "algorithmId": "word-ladder",
+      "targetTier": "Landmark",
+      "starterPython": "from collections import deque\n\ndef ladderLength(beginWord: str, endWord: str, wordList: list[str]) -> int:\n    words = set(wordList)\n    if endWord not in words:\n        return 0\n    front, back = {beginWord}, {endWord}\n    steps = 1\n    while front and back:\n        if len(front) > len(back):\n            front, back = back, front\n        nxt = set()\n        for w in front:\n            for i in range(len(w)):\n                for c in 'abcdefghijklmnopqrstuvwxyz':\n                    cand = w[:i] + c + w[i+1:]\n                    if cand in back:\n                        return steps + 1\n                    if cand in words:\n                        words.remove(cand)\n                        nxt.add(cand)\n        front = nxt\n        steps += 1\n    return 0",
+      "optimalPython": "from collections import deque\n\ndef ladderLength(beginWord: str, endWord: str, wordList: list[str]) -> int:\n    words = set(wordList)\n    if endWord not in words:\n        return 0\n    front, back = {beginWord}, {endWord}\n    steps = 1\n    while front and back:\n        if len(front) > len(back):\n            front, back = back, front\n        nxt = set()\n        for w in front:\n            for i in range(len(w)):\n                for c in 'abcdefghijklmnopqrstuvwxyz':\n                    cand = w[:i] + c + w[i+1:]\n                    if cand in back:\n                        return steps + 1\n                    if cand in words:\n                        words.remove(cand)\n                        nxt.add(cand)\n        front = nxt\n        steps += 1\n    return 0",
+      "starterJs": "function ladderLength(beginWord, endWord, wordList) {\n  const words = new Set(wordList);\n  if (!words.has(endWord)) return 0;\n  let front = new Set([beginWord]);\n  let back = new Set([endWord]);\n  let steps = 1;\n  while (front.size && back.size) {\n    if (front.size > back.size) [front, back] = [back, front];\n    const nxt = new Set();\n    for (const w of front) {\n      for (let i = 0; i < w.length; i++) {\n        for (let c = 97; c <= 122; c++) {\n          const cand = w.slice(0, i) + String.fromCharCode(c) + w.slice(i + 1);\n          if (back.has(cand)) return steps + 1;\n          if (words.has(cand)) {\n            words.delete(cand);\n            nxt.add(cand);\n          }\n        }\n      }\n    }\n    front = nxt;\n    steps++;\n  }\n  return 0;\n}",
+      "optimalJs": "function ladderLength(beginWord, endWord, wordList) {\n  const words = new Set(wordList);\n  if (!words.has(endWord)) return 0;\n  let front = new Set([beginWord]);\n  let back = new Set([endWord]);\n  let steps = 1;\n  while (front.size && back.size) {\n    if (front.size > back.size) [front, back] = [back, front];\n    const nxt = new Set();\n    for (const w of front) {\n      for (let i = 0; i < w.length; i++) {\n        for (let c = 97; c <= 122; c++) {\n          const cand = w.slice(0, i) + String.fromCharCode(c) + w.slice(i + 1);\n          if (back.has(cand)) return steps + 1;\n          if (words.has(cand)) {\n            words.delete(cand);\n            nxt.add(cand);\n          }\n        }\n      }\n    }\n    front = nxt;\n    steps++;\n  }\n  return 0;\n}",
+      "fnNameJs": "ladderLength",
+      "fnNamePy": "ladderLength",
+      "testCases": [
+        {
+          "label": "Case 1 · Standard ladder",
+          "inputDisplay": "\"hit\", \"cog\", [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]",
+          "args": [
+            "hit",
+            "cog",
+            [
+              "hot",
+              "dot",
+              "dog",
+              "lot",
+              "log",
+              "cog"
+            ]
+          ],
+          "expectedDisplay": "5"
+        },
+        {
+          "label": "Case 2 · Missing target",
+          "inputDisplay": "\"hit\", \"cog\", [\"hot\",\"dot\",\"dog\",\"lot\",\"log\"]",
+          "args": [
+            "hit",
+            "cog",
+            [
+              "hot",
+              "dot",
+              "dog",
+              "lot",
+              "log"
+            ]
+          ],
+          "expectedDisplay": "0"
+        }
+      ],
+      "totalJudgeCases": 51
+    },
+    {
+      "slug": "two-sum",
+      "title": "Two Sum",
+      "difficulty": "Easy",
+      "districtId": "arrays",
+      "topicTag": "Hash Map",
+      "shortDesc": "Return indices of the two numbers that add up to target.",
+      "statement": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. You may assume each input has exactly one solution.",
+      "exampleInput": "nums = [2,7,11,15], target = 9",
+      "exampleOutput": "[0, 1]",
+      "constraints": [
+        "2 <= nums.length <= 10^4",
+        "-10^9 <= nums[i] <= 10^9"
+      ],
+      "hint": "Store each visited value and its index in a dictionary so you can check (target - x) in O(1).",
+      "buildsName": "Two Sum Spire",
+      "algorithmId": "two-sum",
+      "targetTier": "Landmark",
+      "starterPython": "def twoSum(nums: list[int], target: int) -> list[int]:\n    seen = {}\n    for i, x in enumerate(nums):\n        if target - x in seen:\n            return [seen[target - x], i]\n        seen[x] = i\n    return []",
+      "optimalPython": "def twoSum(nums: list[int], target: int) -> list[int]:\n    seen = {}\n    for i, x in enumerate(nums):\n        if target - x in seen:\n            return [seen[target - x], i]\n        seen[x] = i\n    return []",
+      "starterJs": "function twoSum(nums, target) {\n  const seen = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    const need = target - nums[i];\n    if (seen.has(need)) return [seen.get(need), i];\n    seen.set(nums[i], i);\n  }\n  return [];\n}",
+      "optimalJs": "function twoSum(nums, target) {\n  const seen = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    const need = target - nums[i];\n    if (seen.has(need)) return [seen.get(need), i];\n    seen.set(nums[i], i);\n  }\n  return [];\n}",
+      "fnNameJs": "twoSum",
+      "fnNamePy": "twoSum",
+      "testCases": [
+        {
+          "label": "Case 1 · Basic pair",
+          "inputDisplay": "[2,7,11,15], 9",
+          "args": [
+            [
+              2,
+              7,
+              11,
+              15
+            ],
+            9
+          ],
+          "expectedDisplay": "[0, 1]"
+        },
+        {
+          "label": "Case 2 · Duplicate values",
+          "inputDisplay": "[3,3], 6",
+          "args": [
+            [
+              3,
+              3
+            ],
+            6
+          ],
+          "expectedDisplay": "[0, 1]"
+        },
+        {
+          "label": "Case 3 · Middle pair",
+          "inputDisplay": "[3,2,4], 6",
+          "args": [
+            [
+              3,
+              2,
+              4
+            ],
+            6
+          ],
+          "expectedDisplay": "[1, 2]"
+        }
+      ],
+      "totalJudgeCases": 63
+    },
+    {
+      "slug": "number-of-islands",
+      "title": "Number of Islands",
+      "difficulty": "Medium",
+      "districtId": "graph",
+      "topicTag": "Grid DFS / BFS",
+      "shortDesc": "Count connected land components in a 2D binary grid.",
+      "statement": "Given an m x n 2D binary grid which represents a map of \"1\"s (land) and \"0\"s (water), return the number of islands.",
+      "exampleInput": "grid = [[\"1\",\"1\",\"0\"],[\"1\",\"1\",\"0\"],[\"0\",\"0\",\"1\"]]",
+      "exampleOutput": "2",
+      "constraints": [
+        "1 <= m, n <= 300",
+        "grid[i][j] is \"0\" or \"1\""
+      ],
+      "hint": "Iterate across every cell; whenever you see \"1\", increment the island count and flood-fill its neighbors.",
+      "buildsName": "DFS House",
+      "algorithmId": "dfs-house",
+      "targetTier": "Tower",
+      "starterPython": "from collections import deque\n\ndef numIslands(grid: list[list[str]]) -> int:\n    rows, cols = len(grid), len(grid[0])\n    islands = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == '1':\n                islands += 1\n                q = deque([(r, c)])\n                grid[r][c] = '0'\n                while q:\n                    cr, cc = q.popleft()\n                    for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)):\n                        nr, nc = cr + dr, cc + dc\n                        if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == '1':\n                            grid[nr][nc] = '0'\n                            q.append((nr, nc))\n    return islands",
+      "optimalPython": "from collections import deque\n\ndef numIslands(grid: list[list[str]]) -> int:\n    rows, cols = len(grid), len(grid[0])\n    islands = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == '1':\n                islands += 1\n                q = deque([(r, c)])\n                grid[r][c] = '0'\n                while q:\n                    cr, cc = q.popleft()\n                    for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)):\n                        nr, nc = cr + dr, cc + dc\n                        if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == '1':\n                            grid[nr][nc] = '0'\n                            q.append((nr, nc))\n    return islands",
+      "starterJs": "function numIslands(grid) {\n  let count = 0;\n  for (let r = 0; r < grid.length; r++) {\n    for (let c = 0; c < grid[0].length; c++) {\n      if (grid[r][c] === '1') {\n        count++;\n        const q = [[r, c]];\n        grid[r][c] = '0';\n        while (q.length) {\n          const [cr, cc] = q.shift();\n          for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {\n            const nr = cr + dr, nc = cc + dc;\n            if (nr >= 0 && nc >= 0 && nr < grid.length && nc < grid[0].length && grid[nr][nc] === '1') {\n              grid[nr][nc] = '0';\n              q.push([nr, nc]);\n            }\n          }\n        }\n      }\n    }\n  }\n  return count;\n}",
+      "optimalJs": "function numIslands(grid) {\n  let count = 0;\n  for (let r = 0; r < grid.length; r++) {\n    for (let c = 0; c < grid[0].length; c++) {\n      if (grid[r][c] === '1') {\n        count++;\n        const q = [[r, c]];\n        grid[r][c] = '0';\n        while (q.length) {\n          const [cr, cc] = q.shift();\n          for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {\n            const nr = cr + dr, nc = cc + dc;\n            if (nr >= 0 && nc >= 0 && nr < grid.length && nc < grid[0].length && grid[nr][nc] === '1') {\n              grid[nr][nc] = '0';\n              q.push([nr, nc]);\n            }\n          }\n        }\n      }\n    }\n  }\n  return count;\n}",
+      "fnNameJs": "numIslands",
+      "fnNamePy": "numIslands",
+      "testCases": [
+        {
+          "label": "Case 1 · Two islands",
+          "inputDisplay": "[[\"1\",\"1\",\"0\"],[\"1\",\"1\",\"0\"],[\"0\",\"0\",\"1\"]]",
+          "args": [
+            [
+              [
+                "1",
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ]
+            ]
+          ],
+          "expectedDisplay": "2"
+        },
+        {
+          "label": "Case 2 · Single island",
+          "inputDisplay": "[[\"1\",\"1\"],[\"1\",\"1\"]]",
+          "args": [
+            [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ],
+          "expectedDisplay": "1"
+        }
+      ],
+      "totalJudgeCases": 49
+    },
+    {
+      "slug": "partition-equal-subset-sum",
+      "title": "Partition Equal Subset Sum",
+      "difficulty": "Medium",
+      "districtId": "dp",
+      "topicTag": "1D Dynamic Programming",
+      "shortDesc": "Determine if an array can be partitioned into two subsets with equal sum.",
+      "statement": "Given an integer array nums, return true if you can partition the array into two subsets such that the sum of the elements in both subsets is equal.",
+      "exampleInput": "nums = [1,5,11,5]",
+      "exampleOutput": "true",
+      "constraints": [
+        "1 <= nums.length <= 200",
+        "1 <= nums[i] <= 100"
+      ],
+      "hint": "Compute total / 2 and maintain a set of reachable subset sums.",
+      "buildsName": "Knapsack Tower",
+      "algorithmId": "knapsack",
+      "targetTier": "Skyscraper",
+      "starterPython": "def canPartition(nums: list[int]) -> bool:\n    total = sum(nums)\n    if total % 2:\n        return False\n    target = total // 2\n    dp = {0}\n    for x in nums:\n        dp |= {s + x for s in dp if s + x <= target}\n    return target in dp",
+      "optimalPython": "def canPartition(nums: list[int]) -> bool:\n    total = sum(nums)\n    if total % 2:\n        return False\n    target = total // 2\n    dp = {0}\n    for x in nums:\n        dp |= {s + x for s in dp if s + x <= target}\n    return target in dp",
+      "starterJs": "function canPartition(nums) {\n  const total = nums.reduce((a, b) => a + b, 0);\n  if (total % 2 !== 0) return false;\n  const target = total / 2;\n  const dp = new Set([0]);\n  for (const x of nums) {\n    for (const s of [...dp]) {\n      if (s + x === target) return true;\n      if (s + x < target) dp.add(s + x);\n    }\n  }\n  return dp.has(target);\n}",
+      "optimalJs": "function canPartition(nums) {\n  const total = nums.reduce((a, b) => a + b, 0);\n  if (total % 2 !== 0) return false;\n  const target = total / 2;\n  const dp = new Set([0]);\n  for (const x of nums) {\n    for (const s of [...dp]) {\n      if (s + x === target) return true;\n      if (s + x < target) dp.add(s + x);\n    }\n  }\n  return dp.has(target);\n}",
+      "fnNameJs": "canPartition",
+      "fnNamePy": "canPartition",
+      "testCases": [
+        {
+          "label": "Case 1 · Valid partition",
+          "inputDisplay": "[1,5,11,5]",
+          "args": [
+            [
+              1,
+              5,
+              11,
+              5
+            ]
+          ],
+          "expectedDisplay": "true"
+        },
+        {
+          "label": "Case 2 · Impossible partition",
+          "inputDisplay": "[1,2,3,5]",
+          "args": [
+            [
+              1,
+              2,
+              3,
+              5
+            ]
+          ],
+          "expectedDisplay": "false"
+        }
+      ],
+      "totalJudgeCases": 141
+    },
+    {
+      "slug": "merge-intervals",
+      "title": "Merge Intervals",
+      "difficulty": "Medium",
+      "districtId": "greedy",
+      "topicTag": "Sorting + Sweep",
+      "shortDesc": "Merge all overlapping intervals to clear the fog over Greedy District.",
+      "statement": "Given an array of intervals where intervals[i] = [start_i, end_i], merge all overlapping intervals and return an array of the non-overlapping intervals that cover all the intervals in the input.",
+      "exampleInput": "intervals = [[1,3],[2,6],[8,10],[15,18]]",
+      "exampleOutput": "[[1,6],[8,10],[15,18]]",
+      "constraints": [
+        "1 <= intervals.length <= 10^4",
+        "0 <= start_i <= end_i <= 10^4"
+      ],
+      "hint": "Sort intervals by start time, then compare each start with the last merged end.",
+      "buildsName": "Interval Pavilion",
+      "algorithmId": "interval-pavilion",
+      "targetTier": "Tower",
+      "starterPython": "def merge(intervals: list[list[int]]) -> list[list[int]]:\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for s, e in intervals[1:]:\n        if s <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], e)\n        else:\n            merged.append([s, e])\n    return merged",
+      "optimalPython": "def merge(intervals: list[list[int]]) -> list[list[int]]:\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for s, e in intervals[1:]:\n        if s <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], e)\n        else:\n            merged.append([s, e])\n    return merged",
+      "starterJs": "function merge(intervals) {\n  intervals.sort((a, b) => a[0] - b[0]);\n  const res = [intervals[0].slice()];\n  for (let i = 1; i < intervals.length; i++) {\n    const [s, e] = intervals[i];\n    if (s <= res[res.length - 1][1]) {\n      res[res.length - 1][1] = Math.max(res[res.length - 1][1], e);\n    } else {\n      res.push([s, e]);\n    }\n  }\n  return res;\n}",
+      "optimalJs": "function merge(intervals) {\n  intervals.sort((a, b) => a[0] - b[0]);\n  const res = [intervals[0].slice()];\n  for (let i = 1; i < intervals.length; i++) {\n    const [s, e] = intervals[i];\n    if (s <= res[res.length - 1][1]) {\n      res[res.length - 1][1] = Math.max(res[res.length - 1][1], e);\n    } else {\n      res.push([s, e]);\n    }\n  }\n  return res;\n}",
+      "fnNameJs": "merge",
+      "fnNamePy": "merge",
+      "testCases": [
+        {
+          "label": "Case 1 · Overlapping ranges",
+          "inputDisplay": "[[1,3],[2,6],[8,10],[15,18]]",
+          "args": [
+            [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                8,
+                10
+              ],
+              [
+                15,
+                18
+              ]
+            ]
+          ],
+          "expectedDisplay": "[[1,6],[8,10],[15,18]]"
+        },
+        {
+          "label": "Case 2 · Touching endpoints",
+          "inputDisplay": "[[1,4],[4,5]]",
+          "args": [
+            [
+              [
+                1,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          ],
+          "expectedDisplay": "[[1,5]]"
+        }
+      ],
+      "totalJudgeCases": 170
+    },
+    {
+      "slug": "network-delay-time",
+      "title": "Network Delay Time",
+      "difficulty": "Medium",
+      "districtId": "graph",
+      "topicTag": "Dijkstra Shortest Path",
+      "shortDesc": "Compute minimum time for all network nodes to receive a signal.",
+      "statement": "You are given a network of n nodes, labeled from 1 to n, and directed weighted edges times[i] = (u, v, w). Return the minimum time it takes for all n nodes to receive the signal sent from node k.",
+      "exampleInput": "times = [[2,1,1],[2,3,1],[3,4,1]], n = 4, k = 2",
+      "exampleOutput": "2",
+      "constraints": [
+        "1 <= k <= n <= 100",
+        "1 <= times.length <= 6000"
+      ],
+      "hint": "Use a min-heap priority queue to always expand the closest unvisited node first.",
+      "buildsName": "Dijkstra Skyscraper",
+      "algorithmId": "dijkstra",
+      "targetTier": "Skyscraper",
+      "starterPython": "import heapq\n\ndef networkDelayTime(times, n, k):\n    adj = {i: [] for i in range(1, n + 1)}\n    for u, v, w in times:\n        adj[u].append((v, w))\n    pq, dist = [(0, k)], {}\n    while pq:\n        d, u = heapq.heappop(pq)\n        if u in dist: continue\n        dist[u] = d\n        for v, w in adj[u]:\n            if v not in dist:\n                heapq.heappush(pq, (d + w, v))\n    return max(dist.values()) if len(dist) == n else -1",
+      "optimalPython": "import heapq\n\ndef networkDelayTime(times, n, k):\n    adj = {i: [] for i in range(1, n + 1)}\n    for u, v, w in times:\n        adj[u].append((v, w))\n    pq, dist = [(0, k)], {}\n    while pq:\n        d, u = heapq.heappop(pq)\n        if u in dist: continue\n        dist[u] = d\n        for v, w in adj[u]:\n            if v not in dist:\n                heapq.heappush(pq, (d + w, v))\n    return max(dist.values()) if len(dist) == n else -1",
+      "starterJs": "function networkDelayTime(times, n, k) {\n  const adj = Array.from({ length: n + 1 }, () => []);\n  for (const [u, v, w] of times) adj[u].push([v, w]);\n  const dist = Array(n + 1).fill(Infinity);\n  dist[k] = 0;\n  const pq = [[0, k]];\n  while (pq.length) {\n    pq.sort((a, b) => a[0] - b[0]);\n    const [d, u] = pq.shift();\n    if (d > dist[u]) continue;\n    for (const [v, w] of adj[u]) {\n      if (d + w < dist[v]) {\n        dist[v] = d + w;\n        pq.push([dist[v], v]);\n      }\n    }\n  }\n  const res = Math.max(...dist.slice(1));\n  return res === Infinity ? -1 : res;\n}",
+      "optimalJs": "function networkDelayTime(times, n, k) {\n  const adj = Array.from({ length: n + 1 }, () => []);\n  for (const [u, v, w] of times) adj[u].push([v, w]);\n  const dist = Array(n + 1).fill(Infinity);\n  dist[k] = 0;\n  const pq = [[0, k]];\n  while (pq.length) {\n    pq.sort((a, b) => a[0] - b[0]);\n    const [d, u] = pq.shift();\n    if (d > dist[u]) continue;\n    for (const [v, w] of adj[u]) {\n      if (d + w < dist[v]) {\n        dist[v] = d + w;\n        pq.push([dist[v], v]);\n      }\n    }\n  }\n  const res = Math.max(...dist.slice(1));\n  return res === Infinity ? -1 : res;\n}",
+      "fnNameJs": "networkDelayTime",
+      "fnNamePy": "networkDelayTime",
+      "testCases": [
+        {
+          "label": "Case 1 · Reachable graph",
+          "inputDisplay": "[[2,1,1],[2,3,1],[3,4,1]], 4, 2",
+          "args": [
+            [
+              [
+                2,
+                1,
+                1
+              ],
+              [
+                2,
+                3,
+                1
+              ],
+              [
+                3,
+                4,
+                1
+              ]
+            ],
+            4,
+            2
+          ],
+          "expectedDisplay": "2"
+        },
+        {
+          "label": "Case 2 · Unreachable node",
+          "inputDisplay": "[[1,2,1]], 2, 2",
+          "args": [
+            [
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            2,
+            2
+          ],
+          "expectedDisplay": "-1"
+        }
+      ],
+      "totalJudgeCases": 52
+    }
+  ],
+  "conceptEdges": [
+    {
+      "id": "concept-1",
+      "fromAlgo": "two-sum",
+      "toAlgo": "dfs-house",
+      "title": "Arrays & Hashing → DFS House",
+      "description": "Hash-set visited tracking from Arrays & Hashing powers your Graph traversal."
+    },
+    {
+      "id": "concept-2",
+      "fromAlgo": "dfs-house",
+      "toAlgo": "bfs-tower",
+      "title": "DFS House → BFS Tower",
+      "description": "Moving from depth-first recursion to level-by-level breadth-first queues."
+    },
+    {
+      "id": "gold-1",
+      "fromAlgo": "bfs-tower",
+      "toAlgo": "dijkstra",
+      "title": "BFS Tower → Dijkstra Skyscraper",
+      "description": "Weighted shortest paths: upgrading unweighted BFS to a min-heap priority queue cut complexity from O(V²) to O(E log V)."
+    },
+    {
+      "id": "green-1",
+      "fromAlgo": "bfs-tower",
+      "toAlgo": "knapsack",
+      "title": "BFS Tower → Knapsack Tower",
+      "description": "State-space memoization reduced exponential branching O(2ⁿ) down to O(nW)."
+    }
+  ],
+  "badges": [
+    {
+      "id": "district-architect",
+      "title": "District Architect",
+      "description": "Completed every plot in Arrays & Hashing.",
+      "icon": "workspace_premium",
+      "accent": "primary",
+      "lockedHint": null
+    },
+    {
+      "id": "10x-optimizer",
+      "title": "10x Optimizer",
+      "description": "Upgraded 5 buildings to faster time complexity.",
+      "icon": "bolt",
+      "accent": "green",
+      "lockedHint": null
+    },
+    {
+      "id": "7-day-builder",
+      "title": "7-Day Builder",
+      "description": "Kept your skyline illuminated for 7 consecutive days.",
+      "icon": "local_fire_department",
+      "accent": "gold",
+      "lockedHint": null
+    },
+    {
+      "id": "no-hints",
+      "title": "Solo Surveyor",
+      "description": "Solved 10 problems without opening a hint drawer.",
+      "icon": "explore",
+      "accent": "primary",
+      "lockedHint": null
+    },
+    {
+      "id": "graph-pioneer",
+      "title": "Graph Pioneer",
+      "description": "Fill all 12 plots in Graph District (9/12).",
+      "icon": "lock",
+      "accent": "primary",
+      "lockedHint": "3 plots remaining in Graph District"
+    },
+    {
+      "id": "fog-clearer",
+      "title": "Fog Clearer",
+      "description": "Construct your first building in Greedy & Intervals.",
+      "icon": "lock",
+      "accent": "green",
+      "lockedHint": "Solve Merge Intervals to unlock"
+    }
+  ]
+}
