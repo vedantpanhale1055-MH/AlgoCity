@@ -1424,9 +1424,9 @@ export const PUBLIC_BUILDERS: PublicBuilder[] = [
     ],
   },
   {
-    handle: 'vedant',
-    initials: 'VP',
-    displayName: 'Vedant Panhale',
+    handle: 'demo',
+    initials: 'DB',
+    displayName: 'Demo Builder',
     bio: 'Building clean graph & DP skylines in Python · 12d streak',
     buildingsCount: 24,
     landmarksCount: 2,

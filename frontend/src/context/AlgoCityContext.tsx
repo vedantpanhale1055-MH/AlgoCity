@@ -48,12 +48,12 @@ interface PersistedState {
   builders: PublicBuilder[];
 }
 
-const STORAGE_KEY = 'algocity_state_v1';
+const STORAGE_KEY = 'algocity_state_v2';
 
 const DEFAULT_SETTINGS: UserSettings = {
-  displayName: 'Vedant Panhale',
-  handle: 'vedant',
-  initials: 'VP',
+  displayName: 'Demo Builder',
+  handle: 'demo',
+  initials: 'DB',
   preferredLanguage: 'Python 3',
   goal: 'interview',
   publicCityEnabled: true,
