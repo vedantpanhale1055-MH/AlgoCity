@@ -81,7 +81,7 @@ export function registerAuth(app: FastifyInstance, db: Db | null) {
       [sid, rows[0].id],
     );
     reply.setCookie(SESSION_COOKIE, sid, { ...cookieOpts, maxAge: SESSION_SECONDS });
-    return reply.redirect(frontendUrl);
+    return reply.redirect(`${frontendUrl.replace(/\/$/, '')}/problems`);
   });
 
   app.get('/me', async (req, reply) => {

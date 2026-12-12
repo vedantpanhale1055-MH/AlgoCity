@@ -1,10 +1,18 @@
 import React from 'react';
 import { useAlgoCity } from '../context/AlgoCityContext';
+import { useAuth } from '../context/AuthContext';
 
 export const LandingPage: React.FC = () => {
   const { navigate, signIn, darkMode, toggleDarkMode } = useAlgoCity();
 
+  const auth = useAuth();
+
   const handleGitHubSignIn = () => {
+    // Real GitHub login when a backend is configured; demo onboarding otherwise.
+    if (auth.available) {
+      auth.signIn();
+      return;
+    }
     signIn();
     navigate('/onboarding');
   };
