@@ -2,7 +2,7 @@
 
 A coding practice platform where every algorithm you master becomes a building, and the lines between buildings show how your skills grew from one problem to the next.
 
-**Live demo:** https://frontend-eight-zeta-9k1b8nom55.vercel.app
+**Live demo:** https://algocity-ved.vercel.app
 **Status:** Frontend prototype complete (demo data). Backend in progress.
 
 ---
