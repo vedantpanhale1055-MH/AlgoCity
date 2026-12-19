@@ -5,6 +5,7 @@ import cookie from '@fastify/cookie';
 import { pool } from './db.js';
 import { registerRoutes } from './routes.js';
 import { registerAuth } from './auth.js';
+import cityRoutes from './routes/city.js';
 
 const app = Fastify({ logger: true });
 
@@ -30,6 +31,12 @@ app.get('/health/db', async (_req, reply) => {
 
 registerRoutes(app, pool);
 registerAuth(app, pool);
+
+// city routes (saved progress)
+if (pool) {
+  app.decorate('db', pool);
+  await app.register(cityRoutes);
+}
 
 const port = Number(process.env.PORT ?? 4000);
 await app.listen({ port, host: '0.0.0.0' });
