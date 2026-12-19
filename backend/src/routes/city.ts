@@ -10,7 +10,7 @@ declare module 'fastify' {
 // TODO: replace with real judge (Judge0/Piston). For now the tier is accepted
 // from the client, so it is NOT trustworthy -- do not ship publicly with this.
 async function judge(_code: string, _lang: string, _problemId: string, clientTier: number) {
-  return { tier: Math.max(0, Math.min(3, Math.floor(clientTier) || 0)), runtimeMs: null as number | null };
+  return { tier: Math.max(0, Math.min(5, Math.floor(clientTier) || 0)), runtimeMs: null as number | null };
 }
 
 async function loadCity(db: Db, where: string, val: string) {

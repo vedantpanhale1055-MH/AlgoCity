@@ -1,4 +1,7 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useAuth } from './AuthContext';
+import { getMyCity, submit as submitToServer } from '../lib/cityApi';
+import { runProblemJudge } from '../utils/judge';
 import {
   INITIAL_BADGES,
   INITIAL_BUILDINGS,
@@ -11,6 +14,7 @@ import {
 import {
   BadgeItem,
   Building,
+  BuildingTier,
   ConnectionLine,
   District,
   DistrictId,
@@ -49,6 +53,9 @@ interface PersistedState {
 }
 
 const STORAGE_KEY = 'algocity_state_v2';
+
+const TIER_RANK: Record<BuildingTier, number> = { Hut: 1, House: 2, Tower: 3, Skyscraper: 4, Landmark: 5 };
+const TIER_BY_RANK: BuildingTier[] = ['Hut', 'House', 'Tower', 'Skyscraper', 'Landmark'];
 
 const DEFAULT_SETTINGS: UserSettings = {
   displayName: 'Demo Builder',
@@ -149,6 +156,7 @@ interface AlgoCityContextValue {
 const AlgoCityContext = createContext<AlgoCityContextValue | null>(null);
 
 export const AlgoCityProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const auth = useAuth();
   const [state, setState] = useState<PersistedState>(getInitialPersistedState);
   const [route, setRoute] = useState<string>(() => {
     const path = window.location.pathname || '/';
@@ -159,6 +167,9 @@ export const AlgoCityProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [shareOpen, setShareOpen] = useState(false);
   const [replayOpen, setReplayOpen] = useState(false);
   const [judgeOfflineDemo, setJudgeOfflineDemo] = useState(false);
+
+  const stateRef = useRef(state);
+  stateRef.current = state;
 
   // Sync dark mode class on <html>
   useEffect(() => {
@@ -254,8 +265,9 @@ export const AlgoCityProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }));
   }, []);
 
-  const recordSubmission = useCallback(
-    (slug: string, result: JudgeResult, code: string, language: Language) => {
+  // Applies a passing result to local city state. fromServer = hydrating saved progress (no upgrade count).
+  const applyResult = useCallback(
+    (slug: string, result: JudgeResult, code: string, language: Language, fromServer = false) => {
       if (!result.passed) return;
       const problem = PROBLEMS.find((p) => p.slug === slug);
       if (!problem) return;
@@ -280,7 +292,7 @@ export const AlgoCityProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         if (existingIdx >= 0) {
           const prevB = nextBuildings[existingIdx];
           const upgraded = prevB.tier !== result.tierAchieved;
-          if (upgraded) nextUpgrades += 1;
+          if (upgraded && !fromServer) nextUpgrades += 1;
 
           nextBuildings[existingIdx] = {
             ...prevB,
@@ -428,6 +440,51 @@ export const AlgoCityProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     },
     []
   );
+
+  // Local update, then save to the server when signed in.
+  const recordSubmission = useCallback(
+    (slug: string, result: JudgeResult, code: string, language: Language) => {
+      if (!result.passed) return;
+      applyResult(slug, result, code, language);
+      if (!auth.user) return;
+      const problem = PROBLEMS.find((p) => p.slug === slug);
+      if (!problem) return;
+      submitToServer({
+        problemId: slug,
+        technique: problem.buildsName,
+        language,
+        code,
+        tier: TIER_RANK[result.tierAchieved],
+      }).catch(() => {
+        // Offline / API down: local city still updated.
+      });
+    },
+    [applyResult, auth.user]
+  );
+
+  // Load saved progress once per signed-in user.
+  const hydratedFor = useRef<string | null>(null);
+  useEffect(() => {
+    const uid = auth.user?.id;
+    if (!uid || hydratedFor.current === uid) return;
+    hydratedFor.current = uid;
+    getMyCity()
+      .then(({ buildings: saved }) => {
+        saved.forEach((row) => {
+          const problem = PROBLEMS.find((p) => p.slug === row.problemId);
+          if (!problem) return;
+          const serverTier = TIER_BY_RANK[row.bestTier - 1];
+          if (!serverTier) return;
+          const local = stateRef.current.buildings.find((b) => b.slug === problem.slug);
+          if (local && TIER_RANK[local.tier] >= row.bestTier) return;
+          const base = runProblemJudge(problem, problem.optimalPython, 'Python 3');
+          applyResult(problem.slug, { ...base, passed: true, tierAchieved: serverTier }, problem.optimalPython, 'Python 3', true);
+        });
+      })
+      .catch(() => {
+        hydratedFor.current = null;
+      });
+  }, [auth.user?.id, applyResult]);
 
   const toggleCheer = useCallback((handle: string) => {
     setState((prev) => {
