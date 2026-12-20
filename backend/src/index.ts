@@ -7,6 +7,7 @@ import { registerRoutes } from './routes.js';
 import { registerAuth } from './auth.js';
 import cityRoutes from './routes/city.js';
 import catalogRoutes from './routes/catalog.js';
+import judgeRoutes from './routes/judge.js';
 
 const app = Fastify({ logger: true });
 
@@ -38,6 +39,7 @@ if (pool) {
   app.decorate('db', pool);
   await app.register(cityRoutes);
   await app.register(catalogRoutes);
+  await app.register(judgeRoutes);
 }
 
 const port = Number(process.env.PORT ?? 4000);
