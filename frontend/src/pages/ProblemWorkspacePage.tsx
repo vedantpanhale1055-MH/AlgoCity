@@ -3,12 +3,13 @@ import { useAlgoCity } from '../context/AlgoCityContext';
 import { PROBLEMS } from '../data/cityData';
 import { JudgeResult, Language } from '../types/algocity';
 import { runProblemJudge } from '../utils/judge';
+import { CatalogWorkspacePage } from './CatalogWorkspacePage';
 
 interface ProblemWorkspacePageProps {
   slug: string;
 }
 
-export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({ slug }) => {
+const LegacyWorkspace: React.FC<ProblemWorkspacePageProps> = ({ slug }) => {
   const {
     navigate,
     settings,
@@ -373,3 +374,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({ slug
     </div>
   );
 };
+
+// Built-in demo problems keep the old client-side flow; everything else comes from the problem bank.
+export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({ slug }) =>
+  PROBLEMS.some((p) => p.slug === slug) ? <LegacyWorkspace slug={slug} /> : <CatalogWorkspacePage slug={slug} />;
