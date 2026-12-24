@@ -11,7 +11,7 @@ const primaryButton =
   'px-4 py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-[14px] font-medium hover:opacity-90';
 
 export const MyCityPage: React.FC = () => {
-  const { navigate } = useAlgoCity();
+  const { navigate, setShareOpen } = useAlgoCity();
   const { user, loading: authLoading, available, signIn } = useAuth();
   const { districts, mapHeight, loading, error } = useTopicCity();
 
@@ -40,6 +40,11 @@ export const MyCityPage: React.FC = () => {
               </span>
             )}
           </div>
+          {user && (
+            <button type="button" onClick={() => setShareOpen(true)} className={primaryButton}>
+              Share
+            </button>
+          )}
           {!user && !authLoading && available && (
             <button type="button" onClick={signIn} className={primaryButton}>
               Sign in to see your buildings

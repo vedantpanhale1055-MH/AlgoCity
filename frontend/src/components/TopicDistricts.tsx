@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { apiEnabled, apiGet } from '../api';
 import { useAuth } from '../context/AuthContext';
-import { getMyCity } from '../lib/cityApi';
+import { getCity, getMyCity } from '../lib/cityApi';
 import { CatalogSummary, TIER_NAMES } from '../types/catalogTypes';
 
 export interface TopicPlot {
@@ -25,12 +25,15 @@ const HALF_W = 150;
 const HALF_H = 85;
 const HEIGHTS = [22, 32, 48, 64, 76];
 
-export function useTopicCity() {
+// Without a handle: the signed-in user's city. With one: that builder's public city.
+export function useTopicCity(handle?: string) {
   const { user } = useAuth();
   const [catalog, setCatalog] = useState<CatalogSummary[]>([]);
   const [saved, setSaved] = useState<Map<string, { tier: number; updatedAt: string }>>(new Map());
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(apiEnabled);
+  const [cityLoading, setCityLoading] = useState(Boolean(handle) && apiEnabled);
+  const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     if (!apiEnabled) return;
@@ -46,18 +49,25 @@ export function useTopicCity() {
 
   useEffect(() => {
     setSaved(new Map());
-    if (!user) return;
+    setNotFound(false);
+    if (!apiEnabled || (!handle && !user)) return;
     let cancelled = false;
-    getMyCity()
+    setCityLoading(true);
+    (handle ? getCity(encodeURIComponent(handle)) : getMyCity())
       .then(({ buildings }) => {
         if (cancelled) return;
         setSaved(new Map(buildings.map((b) => [b.problemId, { tier: b.bestTier, updatedAt: b.updatedAt }])));
       })
-      .catch(() => !cancelled && setError(true));
+      .catch((e: Error) => {
+        if (cancelled) return;
+        if (handle && e.message.endsWith('404')) setNotFound(true);
+        else setError(true);
+      })
+      .finally(() => !cancelled && setCityLoading(false));
     return () => {
       cancelled = true;
     };
-  }, [user?.id]);
+  }, [handle, user?.id]);
 
   const districts = useMemo<TopicDistrict[]>(() => {
     // The API already returns problems in curriculum order, so topics keep that order.
@@ -81,7 +91,7 @@ export function useTopicCity() {
   // SVG height needed to fit every row of districts.
   const mapHeight = districts.length ? districts[districts.length - 1].cy + 125 : 300;
 
-  return { districts, mapHeight, loading, error };
+  return { districts, mapHeight, loading: loading || cityLoading, notFound, error };
 }
 
 const diamond = (x: number, y: number, w: number, h: number) =>
