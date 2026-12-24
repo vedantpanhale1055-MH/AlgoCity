@@ -1,133 +1,119 @@
 # 🏙️ AlgoCity: Build a City From Your Code
 
-A coding practice platform where every algorithm you master becomes a building, and the lines between buildings show how your skills grew from one problem to the next.
+A coding practice platform where every problem you solve becomes a building in your own city.
 
 **Live demo:** https://algocity-ved.vercel.app
-**Status:** Frontend prototype complete (demo data). Backend in progress.
-
----
 
 ## Why AlgoCity
 
-DSA practice is an endless checklist. Progress is a bare number ("312 solved"): hard to feel, not worth sharing. AlgoCity turns it into a skyline you can explore and show to recruiters.
-
-- **Buildings** are algorithms you have learned (BFS Tower, Binary Search Lighthouse, DP Power Plant).
-- **Efficiency sets the tier:** Hut → House → Tower → Skyscraper → Landmark.
-- **Concept lines** show how algorithms depend on each other (BFS → Dijkstra, Recursion → Memoization → DP).
-- **Improvement lines** appear when you re-solve and optimize (O(n²) → O(n)).
-- **Ghost buildings** suggest what to solve next.
+DSA practice is an endless checklist, and progress is a bare number. AlgoCity turns it into a city you can explore and share.
 
 ## Features
 
-| Area | Included in prototype |
-|---|---|
-| City | Districts, buildings by tier, concept and improvement lines, ghost buildings, fog |
-| Problems | Problem list, filters, workspace with code editor and results panel |
-| Judge | In-browser demo judge (JavaScript) with tier scoring |
-| Motivation | Daily challenge, streaks, badges, leaderboard |
-| Sharing | Public city page, share dialog, time-lapse replay |
-| UX | Onboarding, settings, dark mode, never-punishing "city sleeps" design |
-
-## Tier Scoring
-
-| Tier | Condition |
-|---|---|
-| Hut | Passes all tests |
-| House | Within 3x of benchmark |
-| Tower | Within 1.5x of benchmark |
-| Skyscraper | Matches benchmark |
-| Landmark | Beats benchmark |
+- **30 original problems** across Array, String and Hash Map, in Python and JavaScript
+- **Server-side judge** with visible examples and hidden test cases
+- **My City:** one district per topic, one plot per problem, saved to your account
+- **GitHub sign-in**
+- **Public city page** at `/u/<handle>`, with a share link
+- **Privacy control:** make your city visible only to you
+- Dark mode
 
 ## Tech Stack
 
-**Frontend (current):** Vite, React 19, TypeScript, Tailwind CSS 4, Motion, Lucide
-
-**Backend (planned):** Node.js + Fastify + TypeScript, PostgreSQL, Redis, Judge0 or Piston (sandboxed execution), GitHub OAuth, server-rendered OG images
-
-**Hosting:** Vercel (frontend); Railway, Render or Fly.io (backend); Neon or Supabase (database)
+| Layer | Tools |
+|---|---|
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS 4 |
+| Backend | Node.js, Fastify, TypeScript |
+| Database | PostgreSQL |
+| Auth | GitHub OAuth, cookie sessions |
+| Hosting | Vercel (frontend), Render (backend) |
 
 ## Project Structure
 
 ```
 AlgoCity/
-├─ frontend/     React app (Vite)
-│  ├─ src/
-│  │  ├─ pages/      Landing, City, Problems, Workspace, Daily, ...
-│  │  ├─ components/ Nav, share dialog, replay overlay, ...
-│  │  ├─ context/    App state (localStorage for now)
-│  │  ├─ data/       Demo city and problem data
-│  │  └─ utils/      Demo judge
-│  └─ design/        Screen references
-├─ backend/      API, database, judge worker (in progress)
-└─ docs/
-   ├─ prd.md     Product requirements
-   ├─ trd.md     Technical requirements
-   └─ design.md  Per-page design spec
+├─ frontend/    React app
+├─ backend/
+│  ├─ src/      API routes, auth, judge
+│  ├─ db/       SQL files, problems, reference solutions
+│  └─ scripts/  Problem import, judge tests
+└─ docs/        PRD, TRD, design spec
 ```
 
-## Getting Started
+## Run Locally
 
-### Prerequisites
-- Node.js 20+
-- npm
+You need Node.js 22+, Python 3, PostgreSQL (with `psql`) and a [GitHub OAuth app](https://github.com/settings/developers) with the callback URL `http://localhost:4000/auth/github/callback`.
 
-### Run the frontend
+### Backend
+
+```bash
+cd backend
+npm install
+cp .env.example .env    # set DATABASE_URL, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET
+```
+
+First-time database setup, on an empty database. Set `DATABASE_URL` in your shell too, and run in this order:
+
+```bash
+npm run db:setup
+psql "$DATABASE_URL" -f db/001_progress.sql
+psql "$DATABASE_URL" -f db/002_tiers.sql
+psql "$DATABASE_URL" -f db/003_problems.sql
+psql "$DATABASE_URL" -f db/004_verdict.sql
+npx tsx scripts/import-problems.ts db/problems.json
+```
+
+In PowerShell, use `$env:DATABASE_URL` in place of `"$DATABASE_URL"`.
+
+> `003_problems.sql` drops and rebuilds the problem tables. Don't run `db:setup` again after it.
+
+```bash
+npm run dev             # http://localhost:4000
+```
+
+### Frontend
+
 ```bash
 cd frontend
 npm install --legacy-peer-deps
-npm run dev
+cp .env.example .env
+npm run dev             # http://localhost:3000
 ```
-Open the URL printed in the terminal.
 
-### Build for production
+### Test the judge
+
 ```bash
-npm run build
-npm run preview
+cd backend
+npx tsx scripts/test-judge.ts
 ```
 
-### Deploy
-The frontend deploys to Vercel with these settings:
-- Root Directory: `frontend`
-- Install Command: `npm install --legacy-peer-deps`
-- Build Command: `npm run build`
-- Output Directory: `dist`
-- `frontend/vercel.json` rewrites all routes to `index.html`
+## Deploy
 
-## Current Limitations (Prototype)
+- **Frontend (Vercel):** root directory `frontend`, install command `npm install --legacy-peer-deps`, output `dist`. `vercel.json` forwards `/api/*` to the backend.
+- **Backend (Render):** root directory `backend`, build `npm install && npm run build`, start `npm start`. Set the variables from `.env.example`, plus `NODE_ENV=production`.
 
-- Data is hardcoded, and progress is saved in the browser's localStorage only.
-- No accounts: every visitor sees the demo user.
-- 8 sample problems; the judge runs JavaScript in the browser with per-problem checks. It is not a secure sandbox.
-- Leaderboard and other builders are sample data.
-- Share links work only for your own browser until the backend exists.
+## Known Limitations
+
+- **The judge is not sandboxed.** It runs submitted code directly on the server. It is off in production unless `ALLOW_UNSAFE_JUDGE=true`; don't enable that on a public site.
+- **Buildings can be faked.** The older `/submit` endpoint trusts the tier sent by the browser.
+- Every accepted solution earns a Tower; performance tiers aren't measured yet.
+- Daily challenge, leaderboard and badges still use sample data.
+- "Delete account" only clears browser data.
 
 ## Roadmap
 
-- [x] Frontend prototype with all core pages
-- [x] Live demo on Vercel
-- [x] PRD, TRD and design docs
-- [ ] Backend scaffold: Fastify, Postgres, `/health`
-- [ ] Schema and seed data (problems, concept edges)
-- [ ] Read endpoints: problems, city, public city
-- [ ] GitHub login
-- [ ] Real sandboxed judge (Judge0 or Piston), JavaScript and Python
-- [ ] Wire frontend to API
-- [ ] Public city pages with OG share cards
-- [ ] Leaderboard and daily challenge on Redis
-- [ ] 15–20 original problems with benchmarks
-- [ ] Tests and CI
+- [ ] Sandboxed judge (Docker or Judge0)
+- [ ] Remove the client-trusted `/submit` endpoint
+- [ ] Real account deletion
+- [ ] Performance-based tiers: Hut → House → Tower → Skyscraper → Landmark
+- [ ] Concept lines between buildings
+- [ ] Real streaks, badges and leaderboard
+- [ ] More topics, tests and CI
 
-## Documentation
+## Docs
 
-- [Product requirements (PRD)](docs/prd.md)
-- [Technical requirements (TRD)](docs/trd.md)
-- [Design spec (per page)](docs/design.md)
-
-## Content Policy
-
-Problems are original or classic algorithm problems. No LeetCode problems are copied.
+[PRD](docs/prd.md) · [TRD](docs/trd.md) · [Design spec](docs/design.md)
 
 ## Author
 
-**Vedant Panhale**
-GitHub: [vedantpanhale1055-MH](https://github.com/vedantpanhale1055-MH) · LinkedIn: [vedant-panhale](https://linkedin.com/in/vedant-panhale)
+**Vedant Panhale**: [GitHub](https://github.com/vedantpanhale1055-MH) · [LinkedIn](https://linkedin.com/in/vedant-panhale)
