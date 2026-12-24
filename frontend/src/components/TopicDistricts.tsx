@@ -30,13 +30,15 @@ export function useTopicCity() {
   const [catalog, setCatalog] = useState<CatalogSummary[]>([]);
   const [saved, setSaved] = useState<Map<string, { tier: number; updatedAt: string }>>(new Map());
   const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(apiEnabled);
 
   useEffect(() => {
     if (!apiEnabled) return;
     let cancelled = false;
     apiGet<{ problems: CatalogSummary[] }>('/catalog')
       .then((res) => !cancelled && setCatalog(res.problems))
-      .catch(() => !cancelled && setError(true));
+      .catch(() => !cancelled && setError(true))
+      .finally(() => !cancelled && setLoading(false));
     return () => {
       cancelled = true;
     };
@@ -72,14 +74,14 @@ export function useTopicCity() {
       plots,
       built: plots.filter((p) => p.tier > 0).length,
       cx: COLUMN_X[i % 3],
-      cy: 670 + Math.floor(i / 3) * 230,
+      cy: 170 + Math.floor(i / 3) * 230,
     }));
   }, [catalog, saved]);
 
-  // SVG height needed to fit the demo map plus the topic rows.
-  const mapHeight = districts.length ? districts[districts.length - 1].cy + 125 : 600;
+  // SVG height needed to fit every row of districts.
+  const mapHeight = districts.length ? districts[districts.length - 1].cy + 125 : 300;
 
-  return { districts, mapHeight, error };
+  return { districts, mapHeight, loading, error };
 }
 
 const diamond = (x: number, y: number, w: number, h: number) =>

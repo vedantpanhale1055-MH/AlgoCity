@@ -100,9 +100,9 @@ export const ProblemListPage: React.FC = () => {
       source: 'catalog',
       complexity: c.expectedComplexity,
     }));
-    const catalogSlugs = new Set(catalog.map((c) => c.slug));
     const fromLegacy: ListItem[] = legacy
-      .filter((p) => !catalogSlugs.has(p.slug))
+      // The built-in demo problems are only a fallback for when the problem bank is unavailable.
+      .filter(() => catalog.length === 0)
       .map((p) => ({
         slug: p.slug,
         title: p.title,
