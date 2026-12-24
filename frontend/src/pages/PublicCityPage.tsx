@@ -57,10 +57,10 @@ export const PublicCityPage: React.FC<{ handle: string }> = ({ handle }) => {
         </main>
       ) : (
         <main className="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 xl:grid-cols-[1fr_368px]">
-          <section aria-label="City map" className="city-grid-bg min-h-[420px] flex items-center justify-center p-4">
+          <section aria-label="City map" className="city-grid-bg min-h-105 flex items-center justify-center p-4">
             <svg
               viewBox={`0 0 940 ${mapHeight}`}
-              className="w-full h-auto max-w-[1100px] select-none"
+              className="w-full h-auto max-w-275 select-none"
               role="group"
               aria-label={`Isometric map of ${name}’s city`}
             >

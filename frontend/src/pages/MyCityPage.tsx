@@ -87,7 +87,7 @@ export const MyCityPage: React.FC = () => {
 
         <section
           aria-label="City map"
-          className="relative min-h-[420px] xl:min-h-[640px] city-grid-bg overflow-hidden flex items-center justify-center p-4"
+          className="relative min-h-105 xl:min-h-160 city-grid-bg overflow-hidden flex items-center justify-center p-4"
         >
           {error && (
             <p role="alert" className="absolute top-4 left-4 right-4 text-[14px] text-light-error dark:text-dark-error">
