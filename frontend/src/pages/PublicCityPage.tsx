@@ -18,7 +18,7 @@ export const PublicCityPage: React.FC<{ handle: string }> = ({ handle }) => {
   const selected = plots.find((p) => p.problem.slug === slug);
 
   const status = notFound
-    ? `No builder called @${name}.`
+    ? `There’s no public city for @${name}.`
     : error
       ? 'Couldn’t load this city. Reload to try again.'
       : loading

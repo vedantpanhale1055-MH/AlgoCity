@@ -22,6 +22,8 @@ async function loadCity(db: Db, where: string, val: string) {
 }
 
 export default async function cityRoutes(app: FastifyInstance) {
+  // Added on startup so a deploy can never run ahead of the database.
+  await app.db.query('ALTER TABLE users ADD COLUMN IF NOT EXISTS public_city boolean NOT NULL DEFAULT true');
   const requireAuth = async (req: FastifyRequest, reply: FastifyReply) => {
     const user = await getSessionUser(app.db, req);
     if (!user) return reply.code(401).send({ error: 'not_signed_in' });
@@ -59,10 +61,24 @@ export default async function cityRoutes(app: FastifyInstance) {
     return { handle: u.handle, buildings: await loadCity(app.db, 'b.user_id = $1', u.id) };
   });
 
+  app.get('/me/privacy', { preHandler: requireAuth }, async (req) => {
+    const { rows } = await app.db.query('SELECT public_city AS "publicCity" FROM users WHERE id = $1', [req.sessionUser!.id]);
+    return rows[0];
+  });
+
+  app.post('/me/privacy', { preHandler: requireAuth }, async (req, reply) => {
+    const { publicCity } = (req.body ?? {}) as { publicCity?: unknown };
+    if (typeof publicCity !== 'boolean') return reply.code(400).send({ error: 'bad_request' });
+    await app.db.query('UPDATE users SET public_city = $1 WHERE id = $2', [publicCity, req.sessionUser!.id]);
+    return { publicCity };
+  });
+
   app.get('/city/:handle', async (req, reply) => {
     const handle = (req.params as { handle: string }).handle.toLowerCase();
-    const u = await app.db.query('SELECT 1 FROM users WHERE handle = $1', [handle]);
-    if (!u.rows.length) return reply.code(404).send({ error: 'not_found' });
+    const u = await app.db.query('SELECT id, public_city FROM users WHERE handle = $1', [handle]);
+    // A private city answers exactly like a missing one, except to its owner.
+    const visible = u.rows.length > 0 && (u.rows[0].public_city || (await getSessionUser(app.db, req))?.id === u.rows[0].id);
+    if (!visible) return reply.code(404).send({ error: 'not_found' });
     return { handle, buildings: await loadCity(app.db, 'u.handle = $1', handle) };
   });
 }

@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { useAlgoCity } from '../context/AlgoCityContext';
 import { useAuth } from '../context/AuthContext';
+import { usePrivacy } from '../lib/usePrivacy';
 
 export const ShareDialogModal: React.FC = () => {
   const { shareOpen, setShareOpen, navigate } = useAlgoCity();
   const { user } = useAuth();
+  const { publicCity } = usePrivacy(shareOpen);
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
 
   if (!shareOpen || !user) return null;
@@ -35,7 +37,11 @@ export const ShareDialogModal: React.FC = () => {
           <h2 id="share-title" className="text-[20px] font-semibold">Share your city</h2>
           <button type="button" onClick={close} aria-label="Close" className="w-8 h-8">✕</button>
         </div>
-        <p className="text-[14px]">Anyone with this link can see your buildings. Your code stays private.</p>
+        <p className="text-[14px]">
+          {publicCity === false
+            ? 'Your city is private, so only you can open this link. Change this in Settings.'
+            : 'Anyone with this link can see your buildings. Your code stays private.'}
+        </p>
         <div className="flex items-center gap-2">
           <input
             readOnly
