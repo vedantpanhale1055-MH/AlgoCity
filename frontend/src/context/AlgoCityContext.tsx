@@ -163,7 +163,7 @@ export const AlgoCityProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return path === '' ? '/' : path;
   });
   const [selectedBuildingId, setSelectedBuildingId] = useState<string>('bfs-tower');
-  const [activeDistrictId, setActiveDistrictId] = useState<DistrictId | null>('graph');
+  const [activeDistrictId, setActiveDistrictId] = useState<DistrictId | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [replayOpen, setReplayOpen] = useState(false);
   const [judgeOfflineDemo, setJudgeOfflineDemo] = useState(false);

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { TopNav } from '../components/TopNav';
+import { TopicDistrictsSvg, TopicPlotPanel, useTopicCity } from '../components/TopicDistricts';
 import { useAlgoCity } from '../context/AlgoCityContext';
 import { Building, ConnectionLine, DistrictId, GhostPlot } from '../types/algocity';
 
@@ -184,6 +185,10 @@ export const MyCityPage: React.FC = () => {
     setReplayOpen,
   } = useAlgoCity();
 
+  const topicCity = useTopicCity();
+  const [topicSlug, setTopicSlug] = useState<string | null>(null);
+  const topicPlot = topicCity.districts.flatMap((d) => d.plots).find((p) => p.problem.slug === topicSlug);
+
   const [zoom, setZoom] = useState(1);
   const [hoveredBuilding, setHoveredBuilding] = useState<{ b: Building; x: number; y: number } | null>(null);
   const [activeLine, setActiveLine] = useState<ConnectionLine | null>(null);
@@ -201,6 +206,7 @@ export const MyCityPage: React.FC = () => {
   const graphRemaining = graphDistrict ? graphDistrict.totalPlots - graphDistrict.solvedCount : 3;
 
   const handleSelectBuilding = (id: string) => {
+    setTopicSlug(null);
     setSelectedBuildingId(id);
     setCodeViewMode('after');
     setActiveLine(null);
@@ -241,11 +247,49 @@ export const MyCityPage: React.FC = () => {
             onClick={() => setActiveDistrictId(null)}
             className="font-mono text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary tabular-nums"
           >
-            {activeDistrictId ? 'Show all' : `${districts.length} areas`}
+            {activeDistrictId ? 'Show all' : `${topicCity.districts.length + districts.length} areas`}
           </button>
         </div>
 
         <div className="flex flex-col gap-2" role="list">
+          {topicCity.error && (
+            <p className="text-[12px] text-light-error dark:text-dark-error">
+              Couldn’t load your saved buildings. Reload to try again.
+            </p>
+          )}
+          {topicCity.districts.map((d) => (
+            <button
+              key={d.id}
+              type="button"
+              onClick={() => {
+                setActiveDistrictId(activeDistrictId === d.id ? null : d.id);
+                setMobileDistrictsOpen(false);
+              }}
+              className={`text-left p-3 rounded-xl border transition-colors flex flex-col gap-1.5 ${
+                activeDistrictId === d.id
+                  ? 'bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border-light-primary dark:border-dark-primary'
+                  : 'bg-light-background dark:bg-dark-background border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary'
+              }`}
+            >
+              <span className="flex items-center justify-between gap-2">
+                <span className="text-[14px] font-medium">{d.name}</span>
+                <span className="font-mono text-[12px] tabular-nums">
+                  {d.built}/{d.plots.length}
+                </span>
+              </span>
+              <span className="w-full h-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <span
+                  className="block h-full rounded-full bg-light-primary dark:bg-dark-primary"
+                  style={{ width: `${(d.built / d.plots.length) * 100}%` }}
+                />
+              </span>
+            </button>
+          ))}
+          {topicCity.districts.length > 0 && (
+            <p className="text-[12px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant pt-2">
+              Demo districts
+            </p>
+          )}
           {districts.map((d) => {
             const isSelected = activeDistrictId === d.id;
             const pct = Math.round((d.solvedCount / d.totalPlots) * 100);
@@ -374,7 +418,7 @@ export const MyCityPage: React.FC = () => {
   );
 
   const activeDistrictName =
-    districts.find((d) => d.id === activeDistrictId)?.name ?? 'All Districts';
+    [...topicCity.districts, ...districts].find((d) => d.id === activeDistrictId)?.name ?? 'All Districts';
 
   return (
     <div className="min-h-screen flex flex-col bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background">
@@ -594,7 +638,7 @@ export const MyCityPage: React.FC = () => {
           {/* Isometric SVG Canvas */}
           <div id="canvas-viewport" className="flex-1 flex items-center justify-center p-4">
             <svg
-              viewBox="0 0 940 600"
+              viewBox={`0 0 940 ${topicCity.mapHeight}`}
               style={{ transform: `scale(${zoom})` }}
               className="w-full h-auto max-w-[920px] select-none transition-transform duration-150 ease-out"
               role="img"
@@ -654,6 +698,18 @@ export const MyCityPage: React.FC = () => {
                   </g>
                 );
               })}
+
+              <TopicDistrictsSvg
+                districts={topicCity.districts}
+                activeId={activeDistrictId}
+                selectedSlug={topicSlug}
+                onSelectDistrict={(id) => setActiveDistrictId(activeDistrictId === id ? null : id)}
+                onSelectPlot={(slug) => {
+                  setTopicSlug(slug);
+                  setActiveLine(null);
+                  setActiveGhost(null);
+                }}
+              />
 
               {/* Connection Lines */}
               {lines.map((line) => (
@@ -738,7 +794,7 @@ export const MyCityPage: React.FC = () => {
                 <IsometricBuildingSvg
                   key={b.id}
                   b={b}
-                  selected={selectedBuilding.id === b.id}
+                  selected={!topicPlot && selectedBuilding.id === b.id}
                   dimmed={activeDistrictId !== null && b.districtId !== activeDistrictId}
                   onSelect={() => handleSelectBuilding(b.id)}
                   onHover={handleHoverBuilding}
@@ -911,6 +967,10 @@ export const MyCityPage: React.FC = () => {
           aria-label="Building detail panel"
           className="bg-light-surface dark:bg-dark-surface border-t xl:border-t-0 xl:border-l border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col gap-4"
         >
+          {topicPlot ? (
+            <TopicPlotPanel plot={topicPlot} onOpen={() => navigate(`/problems/${topicPlot.problem.slug}`)} />
+          ) : (
+            <>
           {/* Building Header */}
           <div className="flex items-start justify-between gap-2">
             <div className="flex flex-col gap-1">
@@ -1128,6 +1188,8 @@ export const MyCityPage: React.FC = () => {
               </button>
             </div>
           </div>
+            </>
+          )}
         </aside>
       </main>
     </div>

@@ -17,7 +17,7 @@ export default async function catalogRoutes(app: FastifyInstance) {
       `SELECT slug, title, difficulty, category, topic, technique, builds_name AS "buildsName",
               kind, statement, expected_complexity AS "expectedComplexity"
          FROM problems ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
-        ORDER BY category, topic, sort_order`, vals);
+        ORDER BY sort_order`, vals);
     return { problems: rows };
   });
 

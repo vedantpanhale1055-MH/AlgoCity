@@ -1,4 +1,4 @@
-export type DistrictId = 'arrays' | 'graph' | 'dp' | 'trees' | 'greedy';
+export type DistrictId = 'arrays' | 'graph' | 'dp' | 'trees' | 'greedy' | `topic:${string}`;
 
 export type BuildingTier = 'Hut' | 'House' | 'Tower' | 'Skyscraper' | 'Landmark';
 
