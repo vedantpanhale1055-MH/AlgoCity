@@ -117,7 +117,7 @@ export const LandingPage: React.FC = () => {
                 onClick={() => navigate('/u/maya_codes')}
                 className="inline-flex items-center gap-1.5 px-4 py-3 rounded bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline text-[14px] font-medium hover:bg-light-surface-container dark:hover:bg-dark-surface-container whitespace-nowrap shrink-0"
               >
-                <span>See a live city</span>
+                <span>See an example city</span>
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   arrow_forward
                 </span>
@@ -331,13 +331,13 @@ export const LandingPage: React.FC = () => {
           <div className="rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex flex-col gap-2 max-w-lg">
               <span className="text-[12px] font-medium text-light-primary dark:text-dark-primary">
-                Featured public city
+                Example city
               </span>
               <h2 className="text-[20px] font-semibold text-light-on-surface dark:text-dark-on-surface">
-                @maya_codes · 48 Buildings, 6 Landmarks
+                @maya_codes · 19 of 30 buildings
               </h2>
               <p className="text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Explore a complete Graph District with 12 gold optimization lines and public Python walkthroughs.
+                See how your city could look after solving problems in Array, String and Hash Map.
               </p>
             </div>
             <button
@@ -345,7 +345,7 @@ export const LandingPage: React.FC = () => {
               onClick={() => navigate('/u/maya_codes')}
               className="inline-flex items-center gap-2 px-6 py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-[14px] font-medium hover:opacity-90 shrink-0"
             >
-              <span>See a live city</span>
+              <span>See an example city</span>
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                 open_in_new
               </span>

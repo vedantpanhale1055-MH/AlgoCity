@@ -20,6 +20,11 @@ export interface TopicDistrict {
   cy: number;
 }
 
+// A made-up city so visitors can see what a filled one looks like. GitHub handles can't
+// contain "_", so this can never collide with a real user.
+export const SAMPLE_HANDLE = 'maya_codes';
+const SAMPLE_BUILT: Record<string, number> = { Array: 8, String: 6, 'Hash Map': 5 };
+
 const COLUMN_X = [160, 470, 780];
 const HALF_W = 150;
 const HALF_H = 85;
@@ -32,7 +37,8 @@ export function useTopicCity(handle?: string) {
   const [saved, setSaved] = useState<Map<string, { tier: number; updatedAt: string }>>(new Map());
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(apiEnabled);
-  const [cityLoading, setCityLoading] = useState(Boolean(handle) && apiEnabled);
+  const isSample = handle === SAMPLE_HANDLE;
+  const [cityLoading, setCityLoading] = useState(Boolean(handle) && !isSample && apiEnabled);
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
@@ -51,6 +57,10 @@ export function useTopicCity(handle?: string) {
     setSaved(new Map());
     setNotFound(false);
     if (!apiEnabled || (!handle && !user)) return;
+    if (isSample) {
+      setCityLoading(false);
+      return;
+    }
     let cancelled = false;
     setCityLoading(true);
     (handle ? getCity(encodeURIComponent(handle)) : getMyCity())
@@ -75,7 +85,9 @@ export function useTopicCity(handle?: string) {
     catalog.forEach((problem) => {
       const row = saved.get(problem.slug);
       const list = byTopic.get(problem.topic) ?? [];
-      list.push({ problem, tier: row?.tier ?? 0, updatedAt: row?.updatedAt });
+      // Every real solve currently earns a Tower (3), so the example shows the same.
+      const sampleTier = list.length < (SAMPLE_BUILT[problem.topic] ?? 0) ? 3 : 0;
+      list.push({ problem, tier: isSample ? sampleTier : row?.tier ?? 0, updatedAt: row?.updatedAt });
       byTopic.set(problem.topic, list);
     });
     return [...byTopic].map(([name, plots], i) => ({
@@ -86,7 +98,7 @@ export function useTopicCity(handle?: string) {
       cx: COLUMN_X[i % 3],
       cy: 170 + Math.floor(i / 3) * 230,
     }));
-  }, [catalog, saved]);
+  }, [catalog, saved, isSample]);
 
   // SVG height needed to fit every row of districts.
   const mapHeight = districts.length ? districts[districts.length - 1].cy + 125 : 300;
@@ -216,7 +228,7 @@ export const TopicPlotPanel: React.FC<{ plot: TopicPlot; onOpen: () => void }> =
     ['Topic', problem.topic],
     ['Difficulty', problem.difficulty],
     ['Target', problem.expectedComplexity ?? 'Not set'],
-    ['Built', updatedAt ? new Date(updatedAt).toLocaleDateString() : 'Not yet'],
+    ['Built', updatedAt ? new Date(updatedAt).toLocaleDateString() : tier ? 'Example' : 'Not yet'],
   ];
   return (
     <>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { TopNav } from '../components/TopNav';
-import { TopicDistrict, TopicDistrictsSvg, TopicPlotPanel, useTopicCity } from '../components/TopicDistricts';
+import { SAMPLE_HANDLE, TopicDistrict, TopicDistrictsSvg, TopicPlotPanel, useTopicCity } from '../components/TopicDistricts';
 import { useAlgoCity } from '../context/AlgoCityContext';
 
 const card = 'bg-light-surface dark:bg-dark-surface border-light-outline-variant dark:border-dark-outline-variant';
@@ -34,6 +34,11 @@ export const PublicCityPage: React.FC<{ handle: string }> = ({ handle }) => {
       <section aria-label="City summary" className={`border-b ${card}`}>
         <div className="max-w-[1600px] mx-auto px-4 xl:px-6 py-3 flex flex-wrap items-baseline gap-3">
           <h1 className="text-[20px] font-semibold">@{name}’s City</h1>
+          {name === SAMPLE_HANDLE && (
+            <span className="px-2 py-0.5 rounded-full text-[12px] font-medium bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+              Example city
+            </span>
+          )}
           {!status && (
             <span className={`text-[14px] tabular-nums ${muted}`}>
               {built} of {plots.length} buildings built
