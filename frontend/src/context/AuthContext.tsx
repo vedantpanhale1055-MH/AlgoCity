@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { apiEnabled, apiGet, apiPost, githubLoginUrl } from '../api';
+import { apiDelete, apiEnabled, apiGet, apiPost, githubLoginUrl } from '../api';
 
 export interface AuthUser {
   id: string;
@@ -15,6 +15,8 @@ interface AuthValue {
   user: AuthUser | null;
   signIn: () => void;
   signOut: () => Promise<void>;
+  /** Permanently deletes the server account. Throws if it fails. */
+  deleteAccount: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthValue>({
@@ -23,6 +25,7 @@ const AuthContext = createContext<AuthValue>({
   user: null,
   signIn: () => {},
   signOut: async () => {},
+  deleteAccount: async () => {},
 });
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -53,8 +56,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
+  const deleteAccount = useCallback(async () => {
+    await apiDelete('/me');
+    setUser(null);
+  }, []);
+
   return (
-    <AuthContext.Provider value={{ available: apiEnabled, loading, user, signIn, signOut }}>
+    <AuthContext.Provider value={{ available: apiEnabled, loading, user, signIn, signOut, deleteAccount }}>
       {children}
     </AuthContext.Provider>
   );

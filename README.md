@@ -97,13 +97,12 @@ npx tsx scripts/test-judge.ts
 - **The judge is not sandboxed.** It runs submitted code directly on the server. It is off in production unless `ALLOW_UNSAFE_JUDGE=true`; don't enable that on a public site.
 - Every accepted solution earns a Tower; performance tiers aren't measured yet.
 - Daily challenge, leaderboard and badges still use sample data.
-- "Delete account" only clears browser data.
 
 ## Roadmap
 
 - [ ] Sandboxed judge (Docker or Judge0)
 - [x] Remove the client-trusted `/submit` endpoint
-- [ ] Real account deletion
+- [x] Real account deletion
 - [ ] Performance-based tiers: Hut → House → Tower → Skyscraper → Landmark
 - [ ] Concept lines between buildings
 - [ ] Real streaks, badges and leaderboard

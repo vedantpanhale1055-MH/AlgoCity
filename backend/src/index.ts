@@ -14,6 +14,7 @@ const app = Fastify({ logger: true });
 await app.register(cors, {
   origin: (process.env.CORS_ORIGIN ?? 'http://localhost:3000').split(','),
   credentials: true,
+  methods: ['GET', 'HEAD', 'POST', 'DELETE'],
 });
 
 await app.register(cookie);

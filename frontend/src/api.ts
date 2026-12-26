@@ -45,3 +45,8 @@ export async function apiPostJson<T>(path: string, body: unknown): Promise<T> {
   }
   return (await res.json()) as T;
 }
+
+export async function apiDelete(path: string): Promise<void> {
+  const res = await fetch(`${BASE}${path}`, { method: 'DELETE', credentials: 'include' });
+  if (!res.ok) throw new Error(`API ${res.status}`);
+}

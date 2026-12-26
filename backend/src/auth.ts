@@ -91,6 +91,16 @@ export function registerAuth(app: FastifyInstance, db: Db | null) {
     return user;
   });
 
+  // Permanent. Sessions, submissions and buildings go with the user (ON DELETE CASCADE).
+  app.delete('/me', async (req, reply) => {
+    if (!db) return reply.code(503).send({ error: 'no_database_configured' });
+    const user = await getSessionUser(db, req);
+    if (!user) return reply.code(401).send({ error: 'not_signed_in' });
+    await db.query('delete from users where id = $1', [user.id]);
+    reply.clearCookie(SESSION_COOKIE, { ...cookieOpts, maxAge: undefined });
+    return { ok: true };
+  });
+
   app.post('/auth/logout', async (req, reply) => {
     const sid = req.cookies[SESSION_COOKIE];
     if (db && sid) await db.query('delete from sessions where id = $1', [sid]);

@@ -6,11 +6,33 @@ import { usePrivacy } from '../lib/usePrivacy';
 import { Language } from '../types/algocity';
 
 export const SettingsPage: React.FC = () => {
-  const { navigate, settings, updateSettings, signOut, resetAllData } = useAlgoCity();
+  const { navigate, settings, updateSettings, resetAllData } = useAlgoCity();
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const { user } = useAuth();
+  const { user, deleteAccount, signOut } = useAuth();
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const privacy = usePrivacy();
   const handle = user?.handle ?? settings.handle;
+
+  const handleSignOut = async () => {
+    try {
+      await signOut();
+    } finally {
+      navigate('/');
+    }
+  };
+
+  const handleDelete = async () => {
+    setDeleting(true);
+    setDeleteError(null);
+    try {
+      if (user) await deleteAccount();
+      resetAllData();
+    } catch {
+      setDeleteError('Could not delete your account. Please try again.');
+      setDeleting(false);
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background">
@@ -70,7 +92,7 @@ export const SettingsPage: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={signOut}
+              onClick={handleSignOut}
               className="px-3 py-2 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-[14px] font-medium text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container"
             >
               Sign out
@@ -188,7 +210,10 @@ export const SettingsPage: React.FC = () => {
           {confirmDelete && (
             <div className="pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
               <span className="text-[14px] text-light-error dark:text-dark-error font-medium">
-                Reset all local city progress and sign out?
+                {deleteError ??
+                  (user
+                    ? 'Delete your account and all saved progress? This cannot be undone.'
+                    : 'Reset all local city progress?')}
               </span>
               <div className="flex items-center gap-2">
                 <button
@@ -200,10 +225,11 @@ export const SettingsPage: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={resetAllData}
+                  onClick={handleDelete}
+                  disabled={deleting}
                   className="px-3 py-1.5 rounded bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error text-[13px] font-medium"
                 >
-                  Confirm reset
+                  {deleting ? 'Deleting…' : user ? 'Confirm delete' : 'Confirm reset'}
                 </button>
               </div>
             </div>
