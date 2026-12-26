@@ -96,7 +96,7 @@ npx tsx scripts/test-judge.ts
 
 - **The judge is not sandboxed.** It runs submitted code directly on the server. It is off in production unless `ALLOW_UNSAFE_JUDGE=true`; don't enable that on a public site.
 - Every accepted solution earns a Tower; performance tiers aren't measured yet.
-- Daily challenge and badges still use sample data.
+- Badges still use sample data.
 
 ## Roadmap
 
