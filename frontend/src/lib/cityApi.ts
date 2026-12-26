@@ -15,8 +15,5 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
   return r.json();
 }
 
-export const submit = (b: { problemId: string; technique: string; language: string; code: string; tier: number }) =>
-  req<{ tier: number; upgraded: boolean }>('/submit', { method: 'POST', body: JSON.stringify(b) });
-
 export const getMyCity = () => req<{ handle: string; buildings: CityBuilding[] }>('/city/me');
 export const getCity = (handle: string) => req<{ handle: string; buildings: CityBuilding[] }>(`/city/${handle}`);

@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useAuth } from './AuthContext';
-import { getMyCity, submit as submitToServer } from '../lib/cityApi';
+import { getMyCity } from '../lib/cityApi';
 import { runProblemJudge } from '../utils/judge';
 import {
   INITIAL_BADGES,
@@ -441,25 +441,12 @@ export const AlgoCityProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     []
   );
 
-  // Local update, then save to the server when signed in.
+  // Demo problems only update local state. Saved progress comes from the server judge.
   const recordSubmission = useCallback(
     (slug: string, result: JudgeResult, code: string, language: Language) => {
-      if (!result.passed) return;
       applyResult(slug, result, code, language);
-      if (!auth.user) return;
-      const problem = PROBLEMS.find((p) => p.slug === slug);
-      if (!problem) return;
-      submitToServer({
-        problemId: slug,
-        technique: problem.buildsName,
-        language,
-        code,
-        tier: TIER_RANK[result.tierAchieved],
-      }).catch(() => {
-        // Offline / API down: local city still updated.
-      });
     },
-    [applyResult, auth.user]
+    [applyResult]
   );
 
   // Load saved progress once per signed-in user.
