@@ -1,13 +1,28 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useAlgoCity } from '../context/AlgoCityContext';
 import { useAuth } from '../context/AuthContext';
+
+// Only redirect on the first visit of a page load, so the logo and Back still reach this page.
+let autoRedirected = false;
 
 export const LandingPage: React.FC = () => {
   const { navigate, signIn, darkMode, toggleDarkMode } = useAlgoCity();
 
   const auth = useAuth();
 
+  useEffect(() => {
+    if (auth.loading || autoRedirected) return;
+    autoRedirected = true;
+    if (auth.user) navigate('/city');
+  }, [auth.loading, auth.user, navigate]);
+
+  const signInLabel = auth.user ? 'Go to my city' : 'Sign in with GitHub';
+
   const handleGitHubSignIn = () => {
+    if (auth.user) {
+      navigate('/city');
+      return;
+    }
     // Real GitHub login when a backend is configured; demo onboarding otherwise.
     if (auth.available) {
       auth.signIn();
@@ -85,7 +100,7 @@ export const LandingPage: React.FC = () => {
               onClick={handleGitHubSignIn}
               className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-[14px] font-medium hover:opacity-90 whitespace-nowrap shrink-0"
             >
-              <span>Sign in with GitHub</span>
+              <span>{signInLabel}</span>
             </button>
           </div>
         </div>
@@ -110,7 +125,7 @@ export const LandingPage: React.FC = () => {
                 <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
                   code
                 </span>
-                <span>Sign in with GitHub</span>
+                <span>{signInLabel}</span>
               </button>
               <button
                 type="button"
