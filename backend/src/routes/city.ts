@@ -41,6 +41,22 @@ export default async function cityRoutes(app: FastifyInstance) {
     return { publicCity };
   });
 
+  // Public cities only. period=week counts buildings built or upgraded in the last 7 days.
+  app.get('/leaderboard', async (req) => {
+    const week = (req.query as { period?: string }).period === 'week';
+    const { rows } = await app.db.query(
+      `SELECT u.id, u.handle, count(*)::int AS buildings,
+              rank() OVER (ORDER BY count(*) DESC, sum(b.best_tier) DESC)::int AS rank
+         FROM buildings b JOIN users u ON u.id = b.user_id
+        WHERE u.public_city ${week ? "AND b.updated_at > now() - interval '7 days'" : ''}
+        GROUP BY u.id, u.handle
+        ORDER BY rank, u.handle`);
+    const uid = (await getSessionUser(app.db, req))?.id;
+    const strip = ({ id: _id, ...r }: any) => r;
+    const mine = rows.find((r: any) => r.id === uid);
+    return { builders: rows.slice(0, 50).map(strip), me: mine ? strip(mine) : null };
+  });
+
   app.get('/city/:handle', async (req, reply) => {
     const handle = (req.params as { handle: string }).handle.toLowerCase();
     const u = await app.db.query('SELECT id, public_city FROM users WHERE handle = $1', [handle]);

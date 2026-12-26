@@ -16,25 +16,13 @@ const LegacyWorkspace: React.FC<ProblemWorkspacePageProps> = ({ slug }) => {
     getCodeDraft,
     saveCodeDraft,
     recordSubmission,
-    buildings,
     judgeOfflineDemo,
   } = useAlgoCity();
 
   const problem = PROBLEMS.find((p) => p.slug === slug) ?? PROBLEMS[0];
   const [language, setLanguage] = useState<Language>(settings.preferredLanguage);
   const [code, setCode] = useState<string>(() => getCodeDraft(problem.slug, settings.preferredLanguage));
-  const [result, setResult] = useState<JudgeResult | null>(() => {
-    // Show pre-solved accepted state for Course Schedule II or existing built building
-    const isBuilt = buildings.some((b) => b.slug === problem.slug);
-    if (isBuilt || problem.slug === 'course-schedule-ii') {
-      return runProblemJudge(
-        problem,
-        getCodeDraft(problem.slug, settings.preferredLanguage),
-        settings.preferredLanguage
-      );
-    }
-    return null;
-  });
+  const [result, setResult] = useState<JudgeResult | null>(null);
   const [modeLabel, setModeLabel] = useState<'run' | 'submit'>('submit');
   const [hintOpened, setHintOpened] = useState(false);
 

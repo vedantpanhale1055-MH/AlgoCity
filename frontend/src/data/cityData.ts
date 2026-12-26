@@ -402,25 +402,9 @@ export const PROBLEMS: Problem[] = [
     fnNamePy: 'findOrder',
     fnNameJs: 'findOrder',
     totalJudgeCases: 45,
-    starterPython: `from collections import deque
-
-def findOrder(numCourses: int, prerequisites: list[list[int]]) -> list[int]:
-    adj = [[] for _ in range(numCourses)]
-    indeg = [0] * numCourses
-    for a, b in prerequisites:
-        adj[b].append(a)
-        indeg[a] += 1
-
-    q = deque(i for i in range(numCourses) if indeg[i] == 0)
-    order = []
-    while q:
-        u = q.popleft()
-        order.append(u)
-        for v in adj[u]:
-            indeg[v] -= 1
-            if indeg[v] == 0:
-                q.append(v)
-    return order if len(order) == numCourses else []`,
+    starterPython: `def findOrder(numCourses: int, prerequisites: list[list[int]]) -> list[int]:
+    pass
+`,
     optimalPython: `from collections import deque
 
 def findOrder(numCourses: int, prerequisites: list[list[int]]) -> list[int]:
@@ -441,27 +425,9 @@ def findOrder(numCourses: int, prerequisites: list[list[int]]) -> list[int]:
                 q.append(v)
     return order if len(order) == numCourses else []`,
     starterJs: `function findOrder(numCourses, prerequisites) {
-  const adj = Array.from({ length: numCourses }, () => []);
-  const indeg = Array(numCourses).fill(0);
-  for (const [a, b] of prerequisites) {
-    adj[b].push(a);
-    indeg[a]++;
-  }
-  const q = [];
-  for (let i = 0; i < numCourses; i++) {
-    if (indeg[i] === 0) q.push(i);
-  }
-  const order = [];
-  let head = 0;
-  while (head < q.length) {
-    const u = q[head++];
-    order.push(u);
-    for (const v of adj[u]) {
-      if (--indeg[v] === 0) q.push(v);
-    }
-  }
-  return order.length === numCourses ? order : [];
-}`,
+  
+}
+`,
     optimalJs: `function findOrder(numCourses, prerequisites) {
   const adj = Array.from({ length: numCourses }, () => []);
   const indeg = Array(numCourses).fill(0);
@@ -525,19 +491,9 @@ def findOrder(numCourses: int, prerequisites: list[list[int]]) -> list[int]:
     fnNamePy: 'levelOrder',
     fnNameJs: 'levelOrder',
     totalJudgeCases: 34,
-    starterPython: `from collections import deque
-
-def levelOrder(root):
-    if not root:
-        return []
-    q, res = deque([root]), []
-    while q:
-        level = [q.popleft() for _ in range(len(q))]
-        res.append([n.val for n in level])
-        for n in level:
-            if n.left: q.append(n.left)
-            if n.right: q.append(n.right)
-    return res`,
+    starterPython: `def levelOrder(root):
+    pass
+`,
     optimalPython: `from collections import deque
 
 def levelOrder(root):
@@ -552,23 +508,9 @@ def levelOrder(root):
             if n.right: q.append(n.right)
     return res`,
     starterJs: `function levelOrder(root) {
-  if (!root) return [];
-  const res = [];
-  const q = [root];
-  let head = 0;
-  while (head < q.length) {
-    const size = q.length - head;
-    const level = [];
-    for (let i = 0; i < size; i++) {
-      const node = q[head++];
-      level.push(node.val);
-      if (node.left) q.push(node.left);
-      if (node.right) q.push(node.right);
-    }
-    res.push(level);
-  }
-  return res;
-}`,
+  
+}
+`,
     optimalJs: `function levelOrder(root) {
   if (!root) return [];
   const res = [];
@@ -628,30 +570,9 @@ def levelOrder(root):
     fnNamePy: 'ladderLength',
     fnNameJs: 'ladderLength',
     totalJudgeCases: 51,
-    starterPython: `from collections import deque
-
-def ladderLength(beginWord: str, endWord: str, wordList: list[str]) -> int:
-    words = set(wordList)
-    if endWord not in words:
-        return 0
-    front, back = {beginWord}, {endWord}
-    steps = 1
-    while front and back:
-        if len(front) > len(back):
-            front, back = back, front
-        nxt = set()
-        for w in front:
-            for i in range(len(w)):
-                for c in 'abcdefghijklmnopqrstuvwxyz':
-                    cand = w[:i] + c + w[i+1:]
-                    if cand in back:
-                        return steps + 1
-                    if cand in words:
-                        words.remove(cand)
-                        nxt.add(cand)
-        front = nxt
-        steps += 1
-    return 0`,
+    starterPython: `def ladderLength(beginWord: str, endWord: str, wordList: list[str]) -> int:
+    pass
+`,
     optimalPython: `from collections import deque
 
 def ladderLength(beginWord: str, endWord: str, wordList: list[str]) -> int:
@@ -677,31 +598,9 @@ def ladderLength(beginWord: str, endWord: str, wordList: list[str]) -> int:
         steps += 1
     return 0`,
     starterJs: `function ladderLength(beginWord, endWord, wordList) {
-  const words = new Set(wordList);
-  if (!words.has(endWord)) return 0;
-  let front = new Set([beginWord]);
-  let back = new Set([endWord]);
-  let steps = 1;
-  while (front.size && back.size) {
-    if (front.size > back.size) [front, back] = [back, front];
-    const nxt = new Set();
-    for (const w of front) {
-      for (let i = 0; i < w.length; i++) {
-        for (let c = 97; c <= 122; c++) {
-          const cand = w.slice(0, i) + String.fromCharCode(c) + w.slice(i + 1);
-          if (back.has(cand)) return steps + 1;
-          if (words.has(cand)) {
-            words.delete(cand);
-            nxt.add(cand);
-          }
-        }
-      }
-    }
-    front = nxt;
-    steps++;
-  }
-  return 0;
-}`,
+  
+}
+`,
     optimalJs: `function ladderLength(beginWord, endWord, wordList) {
   const words = new Set(wordList);
   if (!words.has(endWord)) return 0;
@@ -764,12 +663,8 @@ def ladderLength(beginWord: str, endWord: str, wordList: list[str]) -> int:
     fnNameJs: 'twoSum',
     totalJudgeCases: 63,
     starterPython: `def twoSum(nums: list[int], target: int) -> list[int]:
-    seen = {}
-    for i, x in enumerate(nums):
-        if target - x in seen:
-            return [seen[target - x], i]
-        seen[x] = i
-    return []`,
+    pass
+`,
     optimalPython: `def twoSum(nums: list[int], target: int) -> list[int]:
     seen = {}
     for i, x in enumerate(nums):
@@ -778,14 +673,9 @@ def ladderLength(beginWord: str, endWord: str, wordList: list[str]) -> int:
         seen[x] = i
     return []`,
     starterJs: `function twoSum(nums, target) {
-  const seen = new Map();
-  for (let i = 0; i < nums.length; i++) {
-    const need = target - nums[i];
-    if (seen.has(need)) return [seen.get(need), i];
-    seen.set(nums[i], i);
-  }
-  return [];
-}`,
+  
+}
+`,
     optimalJs: `function twoSum(nums, target) {
   const seen = new Map();
   for (let i = 0; i < nums.length; i++) {
@@ -836,25 +726,9 @@ def ladderLength(beginWord: str, endWord: str, wordList: list[str]) -> int:
     fnNamePy: 'numIslands',
     fnNameJs: 'numIslands',
     totalJudgeCases: 49,
-    starterPython: `from collections import deque
-
-def numIslands(grid: list[list[str]]) -> int:
-    rows, cols = len(grid), len(grid[0])
-    islands = 0
-    for r in range(rows):
-        for c in range(cols):
-            if grid[r][c] == '1':
-                islands += 1
-                q = deque([(r, c)])
-                grid[r][c] = '0'
-                while q:
-                    cr, cc = q.popleft()
-                    for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)):
-                        nr, nc = cr + dr, cc + dc
-                        if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == '1':
-                            grid[nr][nc] = '0'
-                            q.append((nr, nc))
-    return islands`,
+    starterPython: `def numIslands(grid: list[list[str]]) -> int:
+    pass
+`,
     optimalPython: `from collections import deque
 
 def numIslands(grid: list[list[str]]) -> int:
@@ -875,28 +749,9 @@ def numIslands(grid: list[list[str]]) -> int:
                             q.append((nr, nc))
     return islands`,
     starterJs: `function numIslands(grid) {
-  let count = 0;
-  for (let r = 0; r < grid.length; r++) {
-    for (let c = 0; c < grid[0].length; c++) {
-      if (grid[r][c] === '1') {
-        count++;
-        const q = [[r, c]];
-        grid[r][c] = '0';
-        while (q.length) {
-          const [cr, cc] = q.shift();
-          for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
-            const nr = cr + dr, nc = cc + dc;
-            if (nr >= 0 && nc >= 0 && nr < grid.length && nc < grid[0].length && grid[nr][nc] === '1') {
-              grid[nr][nc] = '0';
-              q.push([nr, nc]);
-            }
-          }
-        }
-      }
-    }
-  }
-  return count;
-}`,
+  
+}
+`,
     optimalJs: `function numIslands(grid) {
   let count = 0;
   for (let r = 0; r < grid.length; r++) {
@@ -956,14 +811,8 @@ def numIslands(grid: list[list[str]]) -> int:
     fnNameJs: 'canPartition',
     totalJudgeCases: 141,
     starterPython: `def canPartition(nums: list[int]) -> bool:
-    total = sum(nums)
-    if total % 2:
-        return False
-    target = total // 2
-    dp = {0}
-    for x in nums:
-        dp |= {s + x for s in dp if s + x <= target}
-    return target in dp`,
+    pass
+`,
     optimalPython: `def canPartition(nums: list[int]) -> bool:
     total = sum(nums)
     if total % 2:
@@ -974,18 +823,9 @@ def numIslands(grid: list[list[str]]) -> int:
         dp |= {s + x for s in dp if s + x <= target}
     return target in dp`,
     starterJs: `function canPartition(nums) {
-  const total = nums.reduce((a, b) => a + b, 0);
-  if (total % 2 !== 0) return false;
-  const target = total / 2;
-  const dp = new Set([0]);
-  for (const x of nums) {
-    for (const s of [...dp]) {
-      if (s + x === target) return true;
-      if (s + x < target) dp.add(s + x);
-    }
-  }
-  return dp.has(target);
-}`,
+  
+}
+`,
     optimalJs: `function canPartition(nums) {
   const total = nums.reduce((a, b) => a + b, 0);
   if (total % 2 !== 0) return false;
@@ -1035,14 +875,8 @@ def numIslands(grid: list[list[str]]) -> int:
     fnNameJs: 'merge',
     totalJudgeCases: 170,
     starterPython: `def merge(intervals: list[list[int]]) -> list[list[int]]:
-    intervals.sort(key=lambda x: x[0])
-    merged = [intervals[0]]
-    for s, e in intervals[1:]:
-        if s <= merged[-1][1]:
-            merged[-1][1] = max(merged[-1][1], e)
-        else:
-            merged.append([s, e])
-    return merged`,
+    pass
+`,
     optimalPython: `def merge(intervals: list[list[int]]) -> list[list[int]]:
     intervals.sort(key=lambda x: x[0])
     merged = [intervals[0]]
@@ -1053,18 +887,9 @@ def numIslands(grid: list[list[str]]) -> int:
             merged.append([s, e])
     return merged`,
     starterJs: `function merge(intervals) {
-  intervals.sort((a, b) => a[0] - b[0]);
-  const res = [intervals[0].slice()];
-  for (let i = 1; i < intervals.length; i++) {
-    const [s, e] = intervals[i];
-    if (s <= res[res.length - 1][1]) {
-      res[res.length - 1][1] = Math.max(res[res.length - 1][1], e);
-    } else {
-      res.push([s, e]);
-    }
-  }
-  return res;
-}`,
+  
+}
+`,
     optimalJs: `function merge(intervals) {
   intervals.sort((a, b) => a[0] - b[0]);
   const res = [intervals[0].slice()];
@@ -1113,21 +938,9 @@ def numIslands(grid: list[list[str]]) -> int:
     fnNamePy: 'networkDelayTime',
     fnNameJs: 'networkDelayTime',
     totalJudgeCases: 52,
-    starterPython: `import heapq
-
-def networkDelayTime(times, n, k):
-    adj = {i: [] for i in range(1, n + 1)}
-    for u, v, w in times:
-        adj[u].append((v, w))
-    pq, dist = [(0, k)], {}
-    while pq:
-        d, u = heapq.heappop(pq)
-        if u in dist: continue
-        dist[u] = d
-        for v, w in adj[u]:
-            if v not in dist:
-                heapq.heappush(pq, (d + w, v))
-    return max(dist.values()) if len(dist) == n else -1`,
+    starterPython: `def networkDelayTime(times, n, k):
+    pass
+`,
     optimalPython: `import heapq
 
 def networkDelayTime(times, n, k):
@@ -1144,25 +957,9 @@ def networkDelayTime(times, n, k):
                 heapq.heappush(pq, (d + w, v))
     return max(dist.values()) if len(dist) == n else -1`,
     starterJs: `function networkDelayTime(times, n, k) {
-  const adj = Array.from({ length: n + 1 }, () => []);
-  for (const [u, v, w] of times) adj[u].push([v, w]);
-  const dist = Array(n + 1).fill(Infinity);
-  dist[k] = 0;
-  const pq = [[0, k]];
-  while (pq.length) {
-    pq.sort((a, b) => a[0] - b[0]);
-    const [d, u] = pq.shift();
-    if (d > dist[u]) continue;
-    for (const [v, w] of adj[u]) {
-      if (d + w < dist[v]) {
-        dist[v] = d + w;
-        pq.push([dist[v], v]);
-      }
-    }
-  }
-  const res = Math.max(...dist.slice(1));
-  return res === Infinity ? -1 : res;
-}`,
+  
+}
+`,
     optimalJs: `function networkDelayTime(times, n, k) {
   const adj = Array.from({ length: n + 1 }, () => []);
   for (const [u, v, w] of times) adj[u].push([v, w]);
