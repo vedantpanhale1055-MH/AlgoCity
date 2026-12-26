@@ -1,14 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useAuth } from './AuthContext';
-import { getMyCity } from '../lib/cityApi';
-import { runProblemJudge } from '../utils/judge';
 import {
   INITIAL_BADGES,
   INITIAL_BUILDINGS,
   INITIAL_DISTRICTS,
   INITIAL_GHOSTS,
   INITIAL_LINES,
-  PROBLEMS,
   PUBLIC_BUILDERS,
 } from '../data/cityData';
 import {
@@ -140,7 +137,6 @@ interface AlgoCityContextValue {
   toggleBuildingVisibility: (buildingId: string) => void;
   getCodeDraft: (slug: string, lang: Language) => string;
   saveCodeDraft: (slug: string, lang: Language, code: string) => void;
-  recordSubmission: (slug: string, result: JudgeResult, code: string, language: Language) => void;
   builders: PublicBuilder[];
   cheeredHandles: Record<string, boolean>;
   toggleCheer: (handle: string) => void;
@@ -148,8 +144,6 @@ interface AlgoCityContextValue {
   setShareOpen: (open: boolean) => void;
   replayOpen: boolean;
   setReplayOpen: (open: boolean) => void;
-  judgeOfflineDemo: boolean;
-  setJudgeOfflineDemo: (offline: boolean) => void;
   resetAllData: () => void;
 }
 
@@ -166,7 +160,6 @@ export const AlgoCityProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [activeDistrictId, setActiveDistrictId] = useState<DistrictId | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [replayOpen, setReplayOpen] = useState(false);
-  const [judgeOfflineDemo, setJudgeOfflineDemo] = useState(false);
 
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -243,11 +236,7 @@ export const AlgoCityProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const getCodeDraft = useCallback(
     (slug: string, lang: Language) => {
-      const saved = state.codeDrafts[slug]?.[lang];
-      if (saved !== undefined) return saved;
-      const problem = PROBLEMS.find((p) => p.slug === slug);
-      if (!problem) return '';
-      return lang === 'Python 3' ? problem.starterPython : problem.starterJs;
+      return state.codeDrafts[slug]?.[lang] ?? '';
     },
     [state.codeDrafts]
   );
@@ -264,214 +253,6 @@ export const AlgoCityProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       },
     }));
   }, []);
-
-  // Applies a passing result to local city state. fromServer = hydrating saved progress (no upgrade count).
-  const applyResult = useCallback(
-    (slug: string, result: JudgeResult, code: string, language: Language, fromServer = false) => {
-      if (!result.passed) return;
-      const problem = PROBLEMS.find((p) => p.slug === slug);
-      if (!problem) return;
-
-      setState((prev) => {
-        const existingIdx = prev.buildings.findIndex(
-          (b) => b.slug === slug || b.id === problem.buildingId
-        );
-        let nextBuildings = [...prev.buildings];
-        let nextGhosts = [...prev.ghosts];
-        let nextLines = [...prev.lines];
-        let nextDistricts = [...prev.districts];
-        let nextBadges = [...prev.badges];
-        let nextUpgrades = prev.upgradesCount;
-        let nextDailyCompleted = prev.dailyCompleted;
-        let newlySelectedId = problem.buildingId;
-
-        if (slug === 'course-schedule-ii') {
-          nextDailyCompleted = true;
-        }
-
-        if (existingIdx >= 0) {
-          const prevB = nextBuildings[existingIdx];
-          const upgraded = prevB.tier !== result.tierAchieved;
-          if (upgraded && !fromServer) nextUpgrades += 1;
-
-          nextBuildings[existingIdx] = {
-            ...prevB,
-            tier: result.tierAchieved,
-            runtime: `${result.runtimeMs} ms`,
-            memory: result.memoryMb,
-            complexity: result.complexity,
-            date: 'Dec 10',
-            story: upgraded
-              ? `Upgraded to ${result.tierAchieved} tier with ${result.complexity} complexity.`
-              : `Verified ${result.complexity} solution passing all ${result.totalCount} cases.`,
-            codeAfter: language === 'Python 3' ? code : prevB.codeAfter,
-            codeJs: language === 'JavaScript' ? code : prevB.codeJs,
-            height:
-              result.tierAchieved === 'Landmark'
-                ? 135
-                : result.tierAchieved === 'Skyscraper'
-                  ? 150
-                  : result.tierAchieved === 'Tower'
-                    ? 110
-                    : 52,
-          };
-          newlySelectedId = prevB.id;
-        } else {
-          // Promote ghost plot or place new building in its district!
-          const ghostIdx = nextGhosts.findIndex((g) => g.slug === slug);
-          const ghost = ghostIdx >= 0 ? nextGhosts[ghostIdx] : null;
-          if (ghostIdx >= 0) {
-            nextGhosts.splice(ghostIdx, 1);
-          }
-
-          const coordsBySlug: Record<string, { cx: number; cy: number }> = {
-            'course-schedule-ii': { cx: 555, cy: 425 },
-            'word-ladder': { cx: 675, cy: 380 },
-            'merge-intervals': { cx: 790, cy: 325 },
-          };
-          const coords = ghost
-            ? { cx: ghost.cx, cy: ghost.cy }
-            : coordsBySlug[slug] ?? { cx: 495, cy: 405 };
-
-          const newBuilding: Building = {
-            id: problem.buildingId,
-            slug: problem.slug,
-            name: problem.buildsName,
-            tier: result.tierAchieved,
-            districtId: problem.districtId,
-            problemTitle: problem.title,
-            runtime: `${result.runtimeMs} ms`,
-            memory: result.memoryMb,
-            complexity: result.complexity,
-            date: 'Dec 10',
-            story: `Constructed ${problem.buildsName} with an optimal ${result.complexity} solution.`,
-            codeAfter: language === 'Python 3' ? code : problem.optimalPython,
-            codeBefore: '# Initial submission',
-            codeJs: language === 'JavaScript' ? code : problem.optimalJs,
-            isPublic: prev.settings.defaultCodeVisibility,
-            builtOn: slug === 'word-ladder' ? ['dijkstra'] : slug === 'course-schedule-ii' ? ['bfs-tower'] : [],
-            ledTo: [],
-            isNewlyBuilt: true,
-            cx: coords.cx,
-            cy: coords.cy,
-            height:
-              result.tierAchieved === 'Landmark'
-                ? 130
-                : result.tierAchieved === 'Skyscraper'
-                  ? 145
-                  : 100,
-            colorScheme: problem.districtId === 'greedy' ? 'green' : 'primary',
-          };
-
-          nextBuildings.push(newBuilding);
-          newlySelectedId = newBuilding.id;
-
-          if (slug === 'course-schedule-ii') {
-            nextLines.push({
-              id: 'topo-link',
-              fromId: 'bfs-tower',
-              toId: newBuilding.id,
-              x1: 535,
-              y1: 365,
-              x2: coords.cx,
-              y2: coords.cy,
-              kind: 'optimal',
-              badge: 'Optimal path',
-              title: 'BFS Tower → Topological Tower',
-              desc: "Kahn's in-degree BFS extends unweighted traversal into DAG dependency scheduling.",
-              label: 'O(V + E)',
-              labelX: 500,
-              labelY: 392,
-            });
-          } else if (slug === 'word-ladder') {
-            nextLines.push({
-              id: 'ladder-link',
-              fromId: 'dijkstra',
-              toId: newBuilding.id,
-              x1: 620,
-              y1: 330,
-              x2: coords.cx,
-              y2: coords.cy,
-              kind: 'optimal',
-              badge: 'Optimal path',
-              title: 'Dijkstra Skyscraper → Bidirectional Spire',
-              desc: 'Two-ended frontier search shrinks exponential branching in unweighted word graphs.',
-            });
-          }
-
-          nextDistricts = nextDistricts.map((d) => {
-            if (d.id !== problem.districtId) return d;
-            const nextSolved = Math.min(d.totalPlots, d.solvedCount + 1);
-            const remaining = d.totalPlots - nextSolved;
-            return {
-              ...d,
-              solvedCount: nextSolved,
-              isFogged: false,
-              subtitle:
-                remaining === 0
-                  ? `Complete · ${problem.buildsName}`
-                  : d.id === 'greedy'
-                    ? 'Fog cleared · Growing'
-                    : `${remaining} empty plots left`,
-            };
-          });
-
-          if (slug === 'merge-intervals') {
-            nextBadges = nextBadges.map((b) =>
-              b.id === 'fog-clearer'
-                ? { ...b, icon: 'cloud_done', earnedDate: 'Dec 10', lockedHint: undefined }
-                : b
-            );
-          }
-        }
-
-        setSelectedBuildingId(newlySelectedId);
-        return {
-          ...prev,
-          buildings: nextBuildings,
-          ghosts: nextGhosts,
-          lines: nextLines,
-          districts: nextDistricts,
-          badges: nextBadges,
-          upgradesCount: nextUpgrades,
-          dailyCompleted: nextDailyCompleted,
-        };
-      });
-    },
-    []
-  );
-
-  // Demo problems only update local state. Saved progress comes from the server judge.
-  const recordSubmission = useCallback(
-    (slug: string, result: JudgeResult, code: string, language: Language) => {
-      applyResult(slug, result, code, language);
-    },
-    [applyResult]
-  );
-
-  // Load saved progress once per signed-in user.
-  const hydratedFor = useRef<string | null>(null);
-  useEffect(() => {
-    const uid = auth.user?.id;
-    if (!uid || hydratedFor.current === uid) return;
-    hydratedFor.current = uid;
-    getMyCity()
-      .then(({ buildings: saved }) => {
-        saved.forEach((row) => {
-          const problem = PROBLEMS.find((p) => p.slug === row.problemId);
-          if (!problem) return;
-          const serverTier = TIER_BY_RANK[row.bestTier - 1];
-          if (!serverTier) return;
-          const local = stateRef.current.buildings.find((b) => b.slug === problem.slug);
-          if (local && TIER_RANK[local.tier] >= row.bestTier) return;
-          const base = runProblemJudge(problem, problem.optimalPython, 'Python 3');
-          applyResult(problem.slug, { ...base, passed: true, tierAchieved: serverTier }, problem.optimalPython, 'Python 3', true);
-        });
-      })
-      .catch(() => {
-        hydratedFor.current = null;
-      });
-  }, [auth.user?.id, applyResult]);
 
   const toggleCheer = useCallback((handle: string) => {
     setState((prev) => {
@@ -548,7 +329,6 @@ export const AlgoCityProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         toggleBuildingVisibility,
         getCodeDraft,
         saveCodeDraft,
-        recordSubmission,
         builders: state.builders,
         cheeredHandles: state.cheeredHandles,
         toggleCheer,
@@ -556,8 +336,6 @@ export const AlgoCityProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setShareOpen,
         replayOpen,
         setReplayOpen,
-        judgeOfflineDemo,
-        setJudgeOfflineDemo,
         resetAllData,
       }}
     >

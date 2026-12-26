@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useAlgoCity } from '../context/AlgoCityContext';
 
 export const SystemPages: React.FC = () => {
-  const { navigate, setJudgeOfflineDemo } = useAlgoCity();
+  const { navigate } = useAlgoCity();
   const [retrying, setRetrying] = useState(false);
   const [judgeRestored, setJudgeRestored] = useState(false);
 
@@ -11,7 +11,6 @@ export const SystemPages: React.FC = () => {
     setTimeout(() => {
       setRetrying(false);
       setJudgeRestored(true);
-      setJudgeOfflineDemo(false);
     }, 600);
   };
 

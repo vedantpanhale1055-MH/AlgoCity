@@ -15,7 +15,7 @@ import { LeaderboardPage } from './pages/LeaderboardPage';
 import { MyCityPage } from './pages/MyCityPage';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { ProblemListPage } from './pages/ProblemListPage';
-import { ProblemWorkspacePage } from './pages/ProblemWorkspacePage';
+import { CatalogWorkspacePage } from './pages/CatalogWorkspacePage';
 import { PublicCityPage } from './pages/PublicCityPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { SystemPages } from './pages/SystemPages';
@@ -30,7 +30,7 @@ const RouteView: React.FC = () => {
   if (normalized === '/problems') return <ProblemListPage />;
   if (normalized.startsWith('/problems/')) {
     const slug = normalized.slice('/problems/'.length);
-    return <ProblemWorkspacePage slug={slug} />;
+    return <CatalogWorkspacePage slug={slug} />;
   }
   if (normalized === '/daily') return <DailyChallengePage />;
   if (normalized === '/leaderboard') return <LeaderboardPage />;

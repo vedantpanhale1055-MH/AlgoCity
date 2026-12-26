@@ -3,17 +3,11 @@ import { apiEnabled, apiGet } from '../api';
 import { TopNav } from '../components/TopNav';
 import { useAlgoCity } from '../context/AlgoCityContext';
 import { useAuth } from '../context/AuthContext';
-import { PROBLEMS } from '../data/cityData';
 import { getMyCity } from '../lib/cityApi';
-import { Difficulty, Problem } from '../types/algocity';
+import { Difficulty } from '../types/algocity';
 import { CatalogSummary, TIER_NAMES } from '../types/catalogTypes';
 
-type ProblemSummary = Pick<
-  Problem,
-  'slug' | 'title' | 'difficulty' | 'districtId' | 'districtName' | 'topicTag' | 'shortDesc' | 'buildsName' | 'targetTier'
->;
-
-// One row in the list, whether it comes from the problem bank or the built-in demo set.
+// One row in the list.
 interface ListItem {
   slug: string;
   title: string;
@@ -22,7 +16,6 @@ interface ListItem {
   groupLabel: string;
   shortDesc: string;
   buildsName: string;
-  source: 'catalog' | 'legacy';
   complexity?: string | null;
 }
 
@@ -32,13 +25,12 @@ const firstSentence = (text: string) => {
 };
 
 export const ProblemListPage: React.FC = () => {
-  const { navigate, buildings } = useAlgoCity();
+  const { navigate } = useAlgoCity();
   const { user } = useAuth();
   const [groupFilter, setGroupFilter] = useState<string>('all');
   const [difficultyFilter, setDifficultyFilter] = useState<'all' | Difficulty>('all');
   const [showUnsolved, setShowUnsolved] = useState(true);
   const [showBuilt, setShowBuilt] = useState(true);
-  const [legacy, setLegacy] = useState<ProblemSummary[]>(PROBLEMS);
   const [catalog, setCatalog] = useState<CatalogSummary[]>([]);
   const [saved, setSaved] = useState<Map<string, number>>(new Map());
   const [fromApi, setFromApi] = useState(false);
@@ -53,11 +45,6 @@ export const ProblemListPage: React.FC = () => {
           setCatalog(res.problems);
           setFromApi(true);
         }
-      })
-      .catch(() => {});
-    apiGet<ProblemSummary[]>('/problems')
-      .then((rows) => {
-        if (!cancelled && rows.length > 0) setLegacy(rows);
       })
       .catch(() => {});
     return () => {
@@ -82,12 +69,6 @@ export const ProblemListPage: React.FC = () => {
     };
   }, [user?.id]);
 
-  const builtBySlug = useMemo(() => {
-    const map = new Map<string, (typeof buildings)[number]>();
-    buildings.forEach((b) => map.set(b.slug, b));
-    return map;
-  }, [buildings]);
-
   const items: ListItem[] = useMemo(() => {
     const fromCatalog: ListItem[] = catalog.map((c) => ({
       slug: c.slug,
@@ -97,24 +78,10 @@ export const ProblemListPage: React.FC = () => {
       groupLabel: c.topic,
       shortDesc: firstSentence(c.statement),
       buildsName: c.buildsName,
-      source: 'catalog',
       complexity: c.expectedComplexity,
     }));
-    const fromLegacy: ListItem[] = legacy
-      // The built-in demo problems are only a fallback for when the problem bank is unavailable.
-      .filter(() => catalog.length === 0)
-      .map((p) => ({
-        slug: p.slug,
-        title: p.title,
-        difficulty: p.difficulty,
-        groupKey: `legacy:${p.districtId}`,
-        groupLabel: p.districtName,
-        shortDesc: p.shortDesc,
-        buildsName: p.buildsName,
-        source: 'legacy',
-      }));
-    return [...fromCatalog, ...fromLegacy];
-  }, [catalog, legacy]);
+    return fromCatalog;
+  }, [catalog]);
 
   // Sidebar groups: catalog topics under their category, then the demo districts.
   const sidebarGroups = useMemo(() => {
@@ -129,21 +96,10 @@ export const ProblemListPage: React.FC = () => {
         g.options.push({ key: `topic:${c.topic}`, label: c.topic });
       }
     });
-    const demo: { key: string; label: string }[] = [];
-    items
-      .filter((i) => i.source === 'legacy')
-      .forEach((i) => {
-        if (!demo.some((o) => o.key === i.groupKey)) demo.push({ key: i.groupKey, label: i.groupLabel });
-      });
-    if (demo.length > 0) groups.push({ heading: catalog.length > 0 ? 'Classic demo districts' : 'Districts', options: demo });
     return groups;
-  }, [catalog, items]);
+  }, [catalog]);
 
   const builtInfo = (item: ListItem): { tier: string; detail: string } | null => {
-    if (item.source === 'legacy') {
-      const b = builtBySlug.get(item.slug);
-      return b ? { tier: b.tier, detail: `${b.complexity} · ${b.runtime}` } : null;
-    }
     const rank = saved.get(item.slug);
     if (!rank) return null;
     return { tier: TIER_NAMES[rank - 1] ?? 'Tower', detail: item.complexity ?? '' };
@@ -153,17 +109,17 @@ export const ProblemListPage: React.FC = () => {
     return items.filter((p) => {
       if (groupFilter !== 'all' && p.groupKey !== groupFilter) return false;
       if (difficultyFilter !== 'all' && p.difficulty !== difficultyFilter) return false;
-      const isBuilt = p.source === 'legacy' ? builtBySlug.has(p.slug) : saved.has(p.slug);
+      const isBuilt = saved.has(p.slug);
       if (!isBuilt && !showUnsolved) return false;
       if (isBuilt && !showBuilt) return false;
       return true;
     });
-  }, [items, groupFilter, difficultyFilter, showUnsolved, showBuilt, builtBySlug, saved]);
+  }, [items, groupFilter, difficultyFilter, showUnsolved, showBuilt, saved]);
 
   const recommended = useMemo(() => {
-    const isBuilt = (p: ListItem) => (p.source === 'legacy' ? builtBySlug.has(p.slug) : saved.has(p.slug));
+    const isBuilt = (p: ListItem) => saved.has(p.slug);
     return items.find((p) => !isBuilt(p)) ?? items[0];
-  }, [items, builtBySlug, saved]);
+  }, [items, saved]);
 
   const resetFilters = () => {
     setGroupFilter('all');

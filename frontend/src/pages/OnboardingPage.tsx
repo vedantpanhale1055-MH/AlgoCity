@@ -13,7 +13,7 @@ export const OnboardingPage: React.FC = () => {
     if (skipToCity) {
       navigate('/city');
     } else {
-      navigate('/problems/two-sum');
+      navigate('/problems');
     }
   };
 
