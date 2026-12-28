@@ -1,11 +1,19 @@
 // Usage (from backend/):  npx tsx scripts/test-judge.ts
 // Runs known-good solutions (db/solutions.json) against every problem's tests, plus failure-mode checks.
 // Run this after changing the runner (e.g. when swapping in Docker/Judge0): everything must still pass.
+import 'dotenv/config';
 import { readFileSync } from 'node:fs';
-import { runCode, type JudgeProblem, type Language } from '../src/judge/runner.js';
+import { runCode as run, type JudgeProblem, type Language } from '../src/judge/runner.js';
 
 const problems = JSON.parse(readFileSync('db/problems.json', 'utf8')) as any[];
 const solutions = JSON.parse(readFileSync('db/solutions.json', 'utf8')) as Record<Language, Record<string, string>>;
+// The free sandbox plan allows 60 runs a minute, so pace the calls when a key is set.
+const remote = !!process.env.ONLINECOMPILER_API_KEY;
+console.log(remote ? 'Runner: OnlineCompiler sandbox\n' : 'Runner: local (no API key)\n');
+const runCode = async (...args: Parameters<typeof run>) => {
+  if (remote) await new Promise((r) => setTimeout(r, 1100));
+  return run(...args);
+};
 const bySlug = Object.fromEntries(problems.map((p) => [p.slug, p]));
 
 const toProblem = (p: any): JudgeProblem => ({

@@ -7,10 +7,11 @@ const MAX_CODE_CHARS = 20_000;
 const MAX_PARALLEL = 2;       // simultaneous judge processes on this server
 const MIN_GAP_MS = 2_000;     // per-user cooldown between runs
 
-// SAFETY: the interim runner executes user code on this machine, so it is only allowed
-// outside production, or when ALLOW_UNSAFE_JUDGE=true is set on purpose. Swap in the
-// Docker/Judge0 runner, then drop this flag.
-const judgeEnabled = process.env.NODE_ENV !== 'production' || process.env.ALLOW_UNSAFE_JUDGE === 'true';
+// SAFETY: in production, code only runs when a sandbox key is set. Without one the runner
+// executes on this machine, which is allowed only in development.
+const judgeEnabled = !!process.env.ONLINECOMPILER_API_KEY
+  || process.env.NODE_ENV !== 'production'
+  || process.env.ALLOW_UNSAFE_JUDGE === 'true';
 
 // Provisional: every accepted solution earns a Tower (3). Real tiers (brute force vs optimal)
 // need large "performance" tests; add those, then compute 1..5 here.

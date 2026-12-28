@@ -1,14 +1,16 @@
 // Code runner + output comparison.
 //
-// !! INTERIM RUNNER: runs user code as a child process on THIS machine. It is NOT a real sandbox.
-// !! Use it for local development only. Before opening the site to the public, replace runCode()
-// !! with a sandboxed runner (Docker/Judge0). Everything else (routes, tests, verdicts) stays the same.
+// With ONLINECOMPILER_API_KEY set, user code runs in OnlineCompiler.io's sandbox (remote.ts).
+// Without it, code runs as a child process on THIS machine. That is NOT a sandbox: local development only.
 import { spawn } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { runRemote, type RawRun } from './remote.js';
+import { RunnerUnavailable, type Language } from './types.js';
 
-export type Language = 'python' | 'javascript';
+export { RunnerUnavailable, type Language };
+
 export type Compare = 'exact' | 'unordered' | 'unordered_nested';
 export type Verdict =
   | 'Accepted' | 'Wrong Answer' | 'Runtime Error' | 'Time Limit Exceeded' | 'Compile Error';
@@ -31,8 +33,6 @@ export interface CaseResult {
 }
 export interface RunResult { verdict: Verdict; compileError?: string; cases: CaseResult[]; totalMs: number }
 
-export class RunnerUnavailable extends Error {}
-
 const IDENT = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const MAX_STDOUT = 4 * 1024 * 1024;
 
@@ -53,6 +53,13 @@ except Exception:
     pass
 sys.setrecursionlimit(10000)
 job = json.loads(sys.stdin.read())
+limit = job.get("limit")  # ms per test; only sent to the remote sandbox (needs SIGALRM)
+class _TimeUp(BaseException): pass
+if limit:
+    import os, signal
+    sys.stdout = open(os.devnull, "w")  # keep user prints out of the capped output streams
+    def _alarm(*_): raise _TimeUp()
+    signal.signal(signal.SIGALRM, _alarm)
 ns = {"__name__": "__solution__"}
 try:
     exec(compile(job["code"], "solution.py", "exec"), ns)
@@ -83,6 +90,7 @@ def conv(a, t): return build_tree(a) if t == "tree" else a
 for i, inp in enumerate(job["tests"]):
     emit({"start": i})
     try:
+        if limit: signal.setitimer(signal.ITIMER_REAL, limit / 1000)
         t0 = time.perf_counter()
         if job["kind"] == "function":
             res = target(*[conv(a, t) for a, t in zip(inp, job["types"])])
@@ -94,8 +102,12 @@ for i, inp in enumerate(job["tests"]):
                 else:
                     res.append(getattr(obj, op)(*a))
         ms = (time.perf_counter() - t0) * 1000
+        if limit: signal.setitimer(signal.ITIMER_REAL, 0)
         emit({"i": i, "ok": True, "out": res, "ms": round(ms, 3)})
+    except _TimeUp:
+        emit({"tle": i}); break
     except BaseException as e:
+        if limit: signal.setitimer(signal.ITIMER_REAL, 0)
         emit({"i": i, "ok": False, "err": type(e).__name__ + ": " + str(e)[:300]})
 `;
 
@@ -129,11 +141,20 @@ process.stdin.on('end', () => {
     return root;
   };
   const conv = (a, t) => (t === 'tree' ? buildTree(a) : a);
-  job.tests.forEach((inp, i) => {
+  // job.limit (ms per test) is only sent to the remote sandbox
+  const vm = require('node:vm');
+  const limited = (fn) => {
+    if (!job.limit) return fn();
+    globalThis.__case = fn;
+    return vm.runInThisContext('__case()', { timeout: job.limit });
+  };
+  for (let i = 0; i < job.tests.length; i++) {
+    const inp = job.tests[i];
     emit({ start: i });
     try {
       const t0 = process.hrtime.bigint();
       let res;
+      limited(() => {
       if (job.kind === 'function') {
         res = target(...inp.map((a, k) => conv(a, job.types[k])));
       } else {
@@ -143,12 +164,14 @@ process.stdin.on('end', () => {
           else { const r = obj[op](...inp.args[k]); res.push(r === undefined ? null : r); }
         });
       }
+      });
       const ms = Number(process.hrtime.bigint() - t0) / 1e6;
       emit({ i, ok: true, out: res === undefined ? null : res, ms: Math.round(ms * 1000) / 1000 });
     } catch (e) {
+      if (e && e.code === 'ERR_SCRIPT_EXECUTION_TIMEOUT') { emit({ tle: i }); break; }
       emit({ i, ok: false, err: ((e && e.name) || 'Error') + ': ' + String((e && e.message) || e).slice(0, 300) });
     }
-  });
+  }
 });
 `;
 
@@ -171,12 +194,21 @@ export async function runCode(
   if (problem.fnName && !IDENT.test(problem.fnName)) throw new Error('bad function name');
   if (problem.className && !IDENT.test(problem.className)) throw new Error('bad class name');
 
+  const remote = !!process.env.ONLINECOMPILER_API_KEY;
+  const job = JSON.stringify({
+    code, kind: problem.kind, fn: problem.fnName, cls: problem.className,
+    types: problem.paramTypes, tests: tests.map((t) => t.input),
+    ...(remote ? { limit: problem.timeLimitMs + 300 } : {}),
+  });
+  const raw = remote
+    ? await runRemote(language, language === 'python' ? PY_HARNESS : JS_HARNESS, job)
+    : await runLocal(language, job, problem.timeLimitMs);
+  return grade(raw, problem, tests);
+}
+
+async function runLocal(language: Language, job: string, timeLimitMs: number): Promise<RawRun> {
   const dir = await mkdtemp(join(tmpdir(), 'algocity-'));
   try {
-    const job = JSON.stringify({
-      code, kind: problem.kind, fn: problem.fnName, cls: problem.className,
-      types: problem.paramTypes, tests: tests.map((t) => t.input),
-    });
     const [cmd, args] = language === 'python'
       ? [process.platform === 'win32' ? 'python' : 'python3', ['-I', '-c', PY_HARNESS]]
       : [process.execPath, ['--max-old-space-size=256', '-e', JS_HARNESS]];
@@ -184,7 +216,7 @@ export async function runCode(
     const env: NodeJS.ProcessEnv = { PATH: process.env.PATH, HOME: dir, TMPDIR: dir };
     if (process.platform === 'win32') { env.SystemRoot = process.env.SystemRoot; env.TEMP = dir; env.TMP = dir; }
 
-    const raw = await new Promise<{ lines: any[]; stderr: string; killed: 'timeout' | 'output' | null; startedIdx: number }>((resolve, reject) => {
+    return await new Promise<RawRun>((resolve, reject) => {
       const child = spawn(cmd, args, { cwd: dir, env, stdio: ['pipe', 'pipe', 'pipe'] });
       const lines: any[] = [];
       let buf = ''; let stderr = ''; let total = 0;
@@ -207,7 +239,7 @@ export async function runCode(
         while ((nl = buf.indexOf('\n')) >= 0) {
           const line = buf.slice(0, nl); buf = buf.slice(nl + 1);
           let msg: any; try { msg = JSON.parse(line); } catch { continue; }
-          if ('start' in msg) { current = msg.start; arm(problem.timeLimitMs + 300); }
+          if ('start' in msg) { current = msg.start; arm(timeLimitMs + 300); }
           else { if ('i' in msg) arm(8000); lines.push(msg); }
         }
       });
@@ -216,42 +248,44 @@ export async function runCode(
       child.stdin.on('error', () => {});
       child.stdin.end(job);
     });
-
-    const compileMsg = raw.lines.find((l) => 'compile_error' in l);
-    if (compileMsg) return { verdict: 'Compile Error', compileError: compileMsg.compile_error, cases: [], totalMs: 0 };
-    if (raw.lines.length === 0 && !raw.killed && raw.stderr) {
-      return { verdict: 'Compile Error', compileError: raw.stderr.trim().split('\n').slice(-3).join('\n'), cases: [], totalMs: 0 };
-    }
-
-    const results = new Map<number, any>();
-    for (const l of raw.lines) if ('i' in l) results.set(l.i, l);
-
-    const cases: CaseResult[] = []; let totalMs = 0; let stopped = false;
-    for (let i = 0; i < tests.length; i++) {
-      const r = results.get(i);
-      if (stopped) { cases.push({ index: i, status: 'skipped' }); continue; }
-      if (r) {
-        totalMs += r.ms ?? 0;
-        if (!r.ok) cases.push({ index: i, status: 'error', error: r.err, ms: r.ms });
-        else cases.push({
-          index: i, ms: r.ms, output: r.out,
-          status: outputsMatch(problem.compare, r.out, tests[i].expected) ? 'passed' : 'failed',
-        });
-      } else if (raw.killed === 'timeout' && i === raw.startedIdx) {
-        cases.push({ index: i, status: 'timeout' }); stopped = true;
-      } else if (i === raw.startedIdx || raw.startedIdx < 0) {
-        const tail = raw.stderr.trim().split('\n').slice(-1)[0];
-        cases.push({ index: i, status: 'error', error: raw.killed === 'output' ? 'Output limit exceeded' : (tail || 'Process crashed (possibly out of memory)') });
-        stopped = true;
-      } else { cases.push({ index: i, status: 'skipped' }); stopped = true; }
-    }
-
-    const bad = cases.find((c) => c.status !== 'passed' && c.status !== 'skipped');
-    const verdict: Verdict = !bad ? 'Accepted'
-      : bad.status === 'failed' ? 'Wrong Answer'
-      : bad.status === 'timeout' ? 'Time Limit Exceeded' : 'Runtime Error';
-    return { verdict, cases, totalMs };
   } finally {
     rm(dir, { recursive: true, force: true }).catch(() => {});
   }
+}
+
+function grade(raw: RawRun, problem: JudgeProblem, tests: TestCase[]): RunResult {
+  const compileMsg = raw.lines.find((l) => 'compile_error' in l);
+  if (compileMsg) return { verdict: 'Compile Error', compileError: compileMsg.compile_error, cases: [], totalMs: 0 };
+  if (raw.lines.length === 0 && !raw.killed && raw.stderr) {
+    return { verdict: 'Compile Error', compileError: raw.stderr.trim().split('\n').slice(-3).join('\n'), cases: [], totalMs: 0 };
+  }
+
+  const results = new Map<number, any>();
+  for (const l of raw.lines) if ('i' in l) results.set(l.i, l);
+
+  const cases: CaseResult[] = []; let totalMs = 0; let stopped = false;
+  for (let i = 0; i < tests.length; i++) {
+    const r = results.get(i);
+    if (stopped) { cases.push({ index: i, status: 'skipped' }); continue; }
+    if (r) {
+      totalMs += r.ms ?? 0;
+      if (!r.ok) cases.push({ index: i, status: 'error', error: r.err, ms: r.ms });
+      else cases.push({
+        index: i, ms: r.ms, output: r.out,
+        status: outputsMatch(problem.compare, r.out, tests[i].expected) ? 'passed' : 'failed',
+      });
+    } else if (raw.killed === 'timeout' && i === raw.startedIdx) {
+      cases.push({ index: i, status: 'timeout' }); stopped = true;
+    } else if (i === raw.startedIdx || raw.startedIdx < 0) {
+      const tail = raw.stderr.trim().split('\n').slice(-1)[0];
+      cases.push({ index: i, status: 'error', error: raw.killed === 'output' ? 'Output limit exceeded' : (tail || 'Process crashed (possibly out of memory)') });
+      stopped = true;
+    } else { cases.push({ index: i, status: 'skipped' }); stopped = true; }
+  }
+
+  const bad = cases.find((c) => c.status !== 'passed' && c.status !== 'skipped');
+  const verdict: Verdict = !bad ? 'Accepted'
+    : bad.status === 'failed' ? 'Wrong Answer'
+    : bad.status === 'timeout' ? 'Time Limit Exceeded' : 'Runtime Error';
+  return { verdict, cases, totalMs };
 }
