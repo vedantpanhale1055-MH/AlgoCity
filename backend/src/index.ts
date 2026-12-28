@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import { Sentry } from './instrument.js'; // keep first
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import cookie from '@fastify/cookie';
@@ -10,6 +10,16 @@ import catalogRoutes from './routes/catalog.js';
 import judgeRoutes from './routes/judge.js';
 
 const app = Fastify({ logger: true });
+
+// report server errors (not 4xx) to Sentry; must be added before the routes
+app.addHook('onError', async (_req, _reply, err) => {
+  if ((err.statusCode ?? 500) >= 500) Sentry.captureException(err);
+});
+
+// temporary test route, only exists when SENTRY_TEST=true
+if (process.env.SENTRY_TEST === 'true') {
+  app.get('/debug-sentry', async () => { throw new Error('Sentry backend test'); });
+}
 
 await app.register(cors, {
   origin: (process.env.CORS_ORIGIN ?? 'http://localhost:3000').split(','),
@@ -28,6 +38,7 @@ app.get('/health/db', async (_req, reply) => {
     return { status: 'ok' };
   } catch (err) {
     app.log.error(err);
+    Sentry.captureException(err);
     return reply.code(503).send({ status: 'db_error' });
   }
 });

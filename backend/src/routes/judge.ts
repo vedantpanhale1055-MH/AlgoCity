@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import * as Sentry from '@sentry/node';
 import { getSessionUser } from '../auth.js';
 import { runCode, RunnerUnavailable, type JudgeProblem, type Language } from '../judge/runner.js';
 
@@ -66,6 +67,7 @@ export default async function judgeRoutes(app: FastifyInstance) {
     try {
       result = await runCode(language as Language, code, problem, tests);
     } catch (err) {
+      Sentry.captureException(err); // includes sandbox outages and rate limits
       if (err instanceof RunnerUnavailable) return reply.code(503).send({ error: 'judge_unavailable', message: err.message });
       app.log.error(err);
       return reply.code(500).send({ error: 'judge_failed' });
