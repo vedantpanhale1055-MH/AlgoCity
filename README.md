@@ -11,12 +11,13 @@ DSA practice is an endless checklist, and progress is a bare number. AlgoCity tu
 ## Features
 
 - **30 original problems** across Array, String and Hash Map, in Python and JavaScript
-- **Server-side judge** with visible examples and hidden test cases
+- **Sandboxed judge:** code runs in an isolated [OnlineCompiler.io](https://onlinecompiler.io) container, with visible examples and hidden test cases
 - **My City:** one district per topic, one plot per problem, saved to your account
 - **GitHub sign-in**
 - **Public city page** at `/u/<handle>`, with a share link
 - **Privacy control:** make your city visible only to you
 - Dark mode
+- Error monitoring with Sentry
 
 ## Tech Stack
 
@@ -26,6 +27,8 @@ DSA practice is an endless checklist, and progress is a bare number. AlgoCity tu
 | Backend | Node.js, Fastify, TypeScript |
 | Database | PostgreSQL |
 | Auth | GitHub OAuth, cookie sessions |
+| Code execution | OnlineCompiler.io |
+| Monitoring | Sentry |
 | Hosting | Vercel (frontend), Render (backend) |
 
 ## Project Structure
@@ -75,10 +78,20 @@ npm run dev             # http://localhost:4000
 
 ```bash
 cd frontend
-npm install --legacy-peer-deps
+npm install
 cp .env.example .env
 npm run dev             # http://localhost:3000
 ```
+
+### Environment variables
+
+| Variable | Where | Purpose |
+|---|---|---|
+| `ONLINECOMPILER_API_KEY` | Backend | Runs code in the sandbox. Required in production. Without it, code runs directly on your machine (development only). |
+| `SENTRY_DSN` | Backend | Error monitoring (optional) |
+| `SENTRY_TEST` | Backend | `true` adds `GET /debug-sentry` for a test error. Leave unset normally. |
+| `VITE_API_URL` | Frontend | Backend URL |
+| `VITE_SENTRY_DSN` | Frontend | Error monitoring (optional). Open the site with `?sentry-test` to send a test error. |
 
 ### Test the judge
 
@@ -87,20 +100,24 @@ cd backend
 npx tsx scripts/test-judge.ts
 ```
 
+With an API key set, this tests the real sandbox and uses your monthly run quota.
+
 ## Deploy
 
-- **Frontend (Vercel):** root directory `frontend`, install command `npm install --legacy-peer-deps`, output `dist`. `vercel.json` forwards `/api/*` to the backend.
+- **Frontend (Vercel):** root directory `frontend`, install command `npm install`, output `dist`. `vercel.json` forwards `/api/*` to the backend. Add `VITE_SENTRY_DSN` as a Config variable and redeploy.
 - **Backend (Render):** root directory `backend`, build `npm install && npm run build`, start `npm start`. Set the variables from `.env.example`, plus `NODE_ENV=production`.
 
 ## Known Limitations
 
-- **The judge is not sandboxed.** It runs submitted code directly on the server. It is off in production unless `ALLOW_UNSAFE_JUDGE=true`; don't enable that on a public site.
+- Submitted code is sent to OnlineCompiler.io to run, so don't put personal data or secrets in solutions.
+- The sandbox's free plan has rate and monthly limits shared by all users.
 - Every accepted solution earns a Tower; performance tiers aren't measured yet.
 - Badges still use sample data.
 
 ## Roadmap
 
-- [ ] Sandboxed judge (Docker or Judge0)
+- [x] Sandboxed judge
+- [x] Error monitoring
 - [x] Remove the client-trusted `/submit` endpoint
 - [x] Real account deletion
 - [ ] Performance-based tiers: Hut → House → Tower → Skyscraper → Landmark
