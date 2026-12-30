@@ -2,6 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import * as Sentry from '@sentry/node';
 import { getSessionUser } from '../auth.js';
 import { runCode, RunnerUnavailable, type JudgeProblem, type Language } from '../judge/runner.js';
+import { measureTier, type TierResult } from '../judge/perf.js';
 
 const LANGUAGES = new Set<string>(['python', 'javascript']);
 const MAX_CODE_CHARS = 20_000;
@@ -13,10 +14,6 @@ const MIN_GAP_MS = 2_000;     // per-user cooldown between runs
 const judgeEnabled = !!process.env.ONLINECOMPILER_API_KEY
   || process.env.NODE_ENV !== 'production'
   || process.env.ALLOW_UNSAFE_JUDGE === 'true';
-
-// Provisional: every accepted solution earns a Tower (3). Real tiers (brute force vs optimal)
-// need large "performance" tests; add those, then compute 1..5 here.
-const tierFor = (_totalMs: number) => 3;
 
 let running = 0;
 const lastRun = new Map<string, number>();
@@ -64,8 +61,16 @@ export default async function judgeRoutes(app: FastifyInstance) {
 
     running++; busyUsers.add(user.id); lastRun.set(user.id, now);
     let result;
+    let speed: TierResult | undefined;
     try {
       result = await runCode(language as Language, code, problem, tests);
+      if (mode === 'submit' && result.verdict === 'Accepted') {
+        // a failed measurement must not lose an accepted submission
+        speed = await measureTier(slug, language as Language, code, problem).catch((err) => {
+          Sentry.captureException(err);
+          return { tier: 2, measured: false, note: 'Speed could not be measured. Submit again to upgrade.' } as const;
+        });
+      }
     } catch (err) {
       Sentry.captureException(err); // includes sandbox outages and rate limits
       if (err instanceof RunnerUnavailable) return reply.code(503).send({ error: 'judge_unavailable', message: err.message });
@@ -90,7 +95,7 @@ export default async function judgeRoutes(app: FastifyInstance) {
 
     if (mode === 'submit') {
       const accepted = result.verdict === 'Accepted';
-      const tier = accepted ? tierFor(result.totalMs) : 0;
+      const tier = accepted ? speed!.tier : 0;
       await db.query(
         `INSERT INTO submissions (user_id, problem_id, language, code, tier, runtime_ms, verdict)
          VALUES ($1,$2,$3,$4,$5,$6,$7)`,
@@ -106,7 +111,7 @@ export default async function judgeRoutes(app: FastifyInstance) {
            RETURNING best_tier`, [user.id, slug, p.builds_name, tier]);
         upgraded = r.rows.length === 1;
       }
-      out.tier = tier; out.upgraded = upgraded;
+      out.tier = tier; out.upgraded = upgraded; out.tierNote = speed?.note;
     }
     return out;
   });

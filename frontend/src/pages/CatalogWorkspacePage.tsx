@@ -361,6 +361,11 @@ export const CatalogWorkspacePage: React.FC<{ slug: string }> = ({ slug }) => {
                     <span className="text-[16px] font-semibold text-light-on-surface dark:text-dark-on-surface">
                       {TIER_NAMES[result.tier - 1]} {result.upgraded ? '· new best saved' : '· already built at this tier or higher'}
                     </span>
+                    {result.tierNote && (
+                      <span className="text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        {result.tierNote}
+                      </span>
+                    )}
                   </div>
                 ) : null}
 

@@ -52,4 +52,5 @@ export interface JudgeResponse {
   cases: JudgeCase[];
   tier?: number;
   upgraded?: boolean;
+  tierNote?: string;
 }

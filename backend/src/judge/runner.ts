@@ -22,6 +22,7 @@ export interface JudgeProblem {
   paramTypes: string[];
   timeLimitMs: number;
   compare: Compare;
+  quiet?: boolean; // performance runs: don't send large outputs back
 }
 export interface TestCase { input: unknown; expected: unknown; hidden: boolean }
 export interface CaseResult {
@@ -103,7 +104,7 @@ for i, inp in enumerate(job["tests"]):
                     res.append(getattr(obj, op)(*a))
         ms = (time.perf_counter() - t0) * 1000
         if limit: signal.setitimer(signal.ITIMER_REAL, 0)
-        emit({"i": i, "ok": True, "out": res, "ms": round(ms, 3)})
+        emit({"i": i, "ok": True, "out": None if job.get("quiet") else res, "ms": round(ms, 3)})
     except _TimeUp:
         emit({"tle": i}); break
     except BaseException as e:
@@ -166,7 +167,7 @@ process.stdin.on('end', () => {
       }
       });
       const ms = Number(process.hrtime.bigint() - t0) / 1e6;
-      emit({ i, ok: true, out: res === undefined ? null : res, ms: Math.round(ms * 1000) / 1000 });
+      emit({ i, ok: true, out: job.quiet || res === undefined ? null : res, ms: Math.round(ms * 1000) / 1000 });
     } catch (e) {
       if (e && e.code === 'ERR_SCRIPT_EXECUTION_TIMEOUT') { emit({ tle: i }); break; }
       emit({ i, ok: false, err: ((e && e.name) || 'Error') + ': ' + String((e && e.message) || e).slice(0, 300) });
@@ -197,7 +198,7 @@ export async function runCode(
   const remote = !!process.env.ONLINECOMPILER_API_KEY;
   const job = JSON.stringify({
     code, kind: problem.kind, fn: problem.fnName, cls: problem.className,
-    types: problem.paramTypes, tests: tests.map((t) => t.input),
+    types: problem.paramTypes, quiet: problem.quiet, tests: tests.map((t) => t.input),
     ...(remote ? { limit: problem.timeLimitMs + 300 } : {}),
   });
   const raw = remote
