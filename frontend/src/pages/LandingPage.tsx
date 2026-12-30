@@ -114,7 +114,7 @@ export const LandingPage: React.FC = () => {
               Build a city from your code.
             </h1>
             <p className="text-[16px] leading-6 text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
-              Every algorithm you solve constructs a building in its district. Optimize your complexity to upgrade huts into skyscrapers, unlock golden landmarks, and watch your skyline grow.
+              Every algorithm you solve constructs a building in its district. Optimize your complexity to upgrade huts into skyscrapers, and watch your skyline grow.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
@@ -272,7 +272,7 @@ export const LandingPage: React.FC = () => {
                   2. Build
                 </h3>
                 <p className="text-[14px] leading-5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  Each accepted solution spawns a building in its district. Faster solutions upgrade huts into landmarks connected by gold lines.
+                  Each accepted solution spawns a building in its district. Faster solutions upgrade huts into skyscrapers.
                 </p>
               </article>
 
@@ -328,7 +328,7 @@ export const LandingPage: React.FC = () => {
               </span>
               <div className="p-4 rounded bg-light-primary-container dark:bg-dark-primary-container flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[16px] font-semibold text-light-on-primary-container dark:text-dark-on-primary-container">
-                  4 Districts · 3 Landmarks · 19 Upgrades
+                  3 Districts · 19 Buildings
                 </span>
                 <span className="font-mono text-[12px] text-light-on-primary-container dark:text-dark-on-primary-container tabular-nums">
                   O(n²) → O(n)
